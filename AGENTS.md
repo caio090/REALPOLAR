@@ -5,6 +5,8 @@
 > Última revisão: 2026-11-02 (decisões V8).
 > Idioma de trabalho: português brasileiro.
 
+> **ATENÇÃO, 30/11/2026:** a prioridade mudou. O cliente pediu branding primeiro (Fase 1), depois estrutura digital (Fase 2) e só então marketing/prospecção (Fase 3), com contrato antes de cada etapa. A página `index.html` é histórico/referência da Fase 3 e não deve ser alterada sem pedido expresso. Ver `docs/ESTADO_DO_PROJETO.md`, seção 0. As instruções abaixo valem para a página existente.
+
 ## 1. Identidade e finalidade
 
 - **Projeto:** REALPOLAR.

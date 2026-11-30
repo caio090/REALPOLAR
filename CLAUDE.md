@@ -3,6 +3,8 @@
 > Instruções persistentes para o Claude Code neste repositório. Última revisão: 01/11/2026.
 > Este arquivo **não substitui** as fontes abaixo. Leia-as antes de planejar ou editar.
 
+> **ATENÇÃO, 30/11/2026:** a prioridade mudou. O cliente pediu branding primeiro (Fase 1), depois estrutura digital (Fase 2) e só então marketing/prospecção (Fase 3), com contrato antes de cada etapa. A página `index.html` é histórico/referência da Fase 3 e não deve ser alterada sem pedido expresso. Ver `docs/ESTADO_DO_PROJETO.md`, seção 0. As instruções abaixo valem para a página existente.
+
 ## Ordem de leitura obrigatória
 
 1. `AGENTS.md`: regras permanentes, segurança, escopo e publicação.

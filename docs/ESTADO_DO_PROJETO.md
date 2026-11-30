@@ -1,8 +1,32 @@
 # REAL POLAR | Estado do projeto e alinhamento entre agentes
 
-> Atualizado em **02/11/2026**. Documento de trabalho compartilhado para ChatGPT, Claude/Codespaces e colaboradores.
+> Atualizado em **30/11/2026** (seção 0: mudança de direção). Versão anterior: 02/11/2026. Documento de trabalho compartilhado para ChatGPT, Claude/Codespaces e colaboradores.
 > **Leia junto com `AGENTS.md`, `CLAUDE.md` e `docs/AUDITORIA_DESIGN_REALPOLAR.md` antes de editar.** Este registro distingue a proposta, o conceito visual e o que existe de verdade no código.
 > **Status atual V8:** V5 publicada na raiz por PR #4, merge `ec052835b081332112860e9fba22157eefc15d16`. Nesta tarefa, refinamento V8 em `refinamento/proposta-v8`, sem merge ou deploy de produção. Registro atual e testes em [RELATORIO_V8.md](RELATORIO_V8.md). As seções antigas abaixo mantêm o histórico; menções a protótipo e escopos anteriores não descrevem o estado atual.
+
+## 0. Mudança de direção em 30/11/2026 (prevalece sobre as seções abaixo)
+
+**Decidido pelo cliente, registrado pelo responsável do projeto:** a Real Polar pediu que o trabalho seja organizado em três etapas, contratadas separadamente e nesta ordem:
+
+1. **Fase 1 | Branding e posicionamento:** pesquisa, estratégia de marca, identidade verbal e visual, manual e aplicações de exemplo. **Etapa atual, em negociação. Não contratada.**
+2. **Fase 2 | Estrutura digital e materiais:** site, padronização de redes, e-mail e modelos de materiais, depois do branding aprovado.
+3. **Fase 3 | Marketing, mídia e prospecção:** conteúdo, tráfego pago, captação e prospecção, depois das bases prontas.
+
+Condições declaradas: nenhuma atividade começa sem escopo aprovado, cronograma e **contrato assinado**; atenção à LGPD em qualquer coleta de dados.
+
+**Efeito neste repositório:**
+- A página em `index.html` (planos de gestão, simulador, 90 dias) passa a ser **histórico e referência possível da Fase 3**. Ela continua publicada como está, mas não é a oferta vigente nem prova de contratação.
+- Não editar preços, planos ou textos da página atual sem novo pedido expresso.
+- Não criar identidade visual, logo, site ou campanha antes de contrato da fase correspondente.
+- Por pedido expresso do responsável (30/11/2026), a proposta da Fase 1 existe como página em **`/branding/`** (`branding/index.html`), versão de trabalho, investimento "em fechamento". Fica em branch e prévia; **não fazer merge nem deploy sem aprovação**.
+- O repositório e o site são públicos: matriz interna de escopo, custos, histórico de preços, nomes de interlocutores e hipóteses internas **não entram aqui**. Ficam nos arquivos internos da Lokat.
+
+| Camada | Situação em 30/11/2026 |
+| --- | --- |
+| Proposta comercial vigente | Fase 1 (branding) em `/branding/`, versão de trabalho; preço ainda não calculado |
+| Conceito/UX | Página atual congelada como referência de Fase 3 |
+| Código real | `main` em `7f8d12b` (merge do PR #5, V10) |
+| Publicado | V10 em produção; não significa aceite comercial |
 
 ## 1. Objetivo atual, em uma frase
 
@@ -108,6 +132,8 @@ Visual sugerido: fluxo de nós conectados, cartões com rótulos curtos, linhas 
 - **Ponto de entrada para Claude:** ler `CLAUDE.md`, depois `docs/AUDITORIA_DESIGN_REALPOLAR.md` (seção “Brief de execução para o Claude”).
 
 ## 8. Histórico de alterações
+
+- **30/11/2026 | Mudança de direção registrada (Claude Code):** cliente pediu três fases separadas (branding → estrutura digital → marketing/prospecção) e contrato antes de qualquer atividade. **Decidido:** página atual vira histórico/referência da Fase 3; proposta da Fase 1 criada como página de trabalho em `/branding/`, sem preço. **Codado:** `branding/index.html` (HTML/CSS nativos, sem JS e sem dependências) + docs (`docs/ESTADO_DO_PROJETO.md`, `CLAUDE.md`, `AGENTS.md`). **Página `/` intocada.** **Publicado:** nada; só prévia do PR. Branch `proposta/fase1-branding`.
 
 - **03/11/2026 | Domínio curto e publicação da V10 (Claude Code):** **pedido do responsável:** usar um endereço menor, mostrando a versão da prévia `realpolar-proposta-hl76ucgg8` (commit `06cd1ee`: V10 mais a correção do celular). **Verificado:** o projeto `realpolar` (time `caio21`, mesmo repositório) publica a `main` em **https://realpolar.vercel.app**, e o projeto `realpolar-proposta` publica a mesma `main` em https://realpolar-proposta.vercel.app. Antes da publicação, os dois mostravam a V5. **Testado na prévia:** abertura 121/121 e V8 366/366, mais 648 combinações. **Publicado com autorização do responsável:** merge do PR #5 na `main`; os dois endereços passam a mostrar a página da prévia. Configuração da Vercel sem alteração. **Pendente, se desejado:** manter um único projeto oficial ou registrar um domínio próprio.
 
