@@ -6,18 +6,17 @@
 <meta name="color-scheme" content="light" />
 <meta name="robots" content="noindex,nofollow" />
 <meta name="theme-color" content="#0b2132" />
-<title>Real Polar | Fase 1: marca e posicionamento</title>
-<meta name="description" content="Por onde a Real Polar começa: primeiro a marca, depois os canais, depois a constância. Etapas, entregas, montagem do investimento e próximos passos da Fase 1." />
+<title>Real Polar | Marca, canais e constância</title>
+<meta name="description" content="Por onde a Real Polar começa: primeiro a marca, depois os canais, depois a constância. Monte o investimento por nível." />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT@9..144,300..600,0..100&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet" />
 <style>
 /*
-  Direção visual (revisão 2)
-  - O ar é o personagem: um campo de partículas vivo (canvas) atravessa as seções escuras.
-  - Desenhos com traço feito à mão (filtro de deslocamento animado), nada de linha dura de CAD.
-  - Tipografia: Fraunces macia nos títulos e textos de leitura; Manrope no corpo e na interface.
-  - Paleta: azul-marinho e prata da Real Polar; gelo só para ar, ação e aprovação.
+  Direção visual
+  - O ar é o personagem: campo de partículas vivo (canvas) nas seções escuras.
+  - Traço feito à mão (filtro SVG animado). Fraunces nos títulos, Manrope no texto.
+  - Paleta da Real Polar: azul-marinho e prata; gelo só para ar, ação e escolha.
 */
 :root{
   --navy-950:#071826;--navy-900:#0b2132;--navy-800:#123248;--navy-700:#1e4762;--navy-500:#557a94;
@@ -40,7 +39,7 @@ button{font:inherit;color:inherit}
 :focus-visible{outline:3px solid var(--gelo);outline-offset:3px;border-radius:6px}
 .wrap{max-width:var(--max);margin:0 auto;padding:0 var(--g)}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-h1,h2,h3{font-family:var(--serif);font-weight:400;margin:0;font-variation-settings:"SOFT" 100,"opsz" 96;letter-spacing:-.015em}
+h1,h2,h3,h4{font-family:var(--serif);font-weight:400;margin:0;font-variation-settings:"SOFT" 100,"opsz" 96;letter-spacing:-.015em}
 h2{font-size:clamp(36px,5.2vw,64px);line-height:1.04;color:var(--navy-900)}
 h3{font-size:24px;line-height:1.2;color:var(--navy-900);font-variation-settings:"SOFT" 100,"opsz" 36}
 p{margin:0 0 14px}
@@ -52,7 +51,7 @@ p{margin:0 0 14px}
 .progress{position:fixed;top:0;left:0;height:3px;width:100%;background:var(--gelo);transform-origin:0 50%;transform:scaleX(0);z-index:60}
 .topnav{position:fixed;top:0;left:0;right:0;z-index:50;transition:background .4s,box-shadow .4s}
 .topnav .in{max-width:var(--max);margin:0 auto;padding:14px var(--g);display:flex;align-items:center;justify-content:space-between;gap:16px}
-.topnav .brand{font-family:var(--serif);font-size:21px;color:#fff;text-decoration:none;transition:color .4s;font-variation-settings:"SOFT" 100}
+.topnav .brand{font-family:var(--serif);font-size:21px;color:#fff;text-decoration:none;transition:color .4s;font-variation-settings:"SOFT" 100;white-space:nowrap}
 .topnav .brand span{opacity:.6}
 .topnav nav{display:flex;gap:2px}
 .topnav nav a{font-size:14px;font-weight:500;text-decoration:none;color:#cfdce5;padding:8px 12px;border-radius:999px;transition:background .25s,color .4s}
@@ -61,8 +60,8 @@ p{margin:0 0 14px}
 .topnav.solid .brand{color:var(--navy-900)}
 .topnav.solid nav a{color:var(--silver-600)}
 .topnav.solid nav a:hover{background:var(--silver-100);color:var(--navy-900)}
-@media (max-width:900px){.topnav nav{display:none}}
-.topnav .brand{white-space:nowrap}.topnav .xs{display:none}
+.topnav .xs{display:none}
+@media (max-width:960px){.topnav nav{display:none}}
 @media (max-width:560px){.topnav .lg{display:none}.topnav .xs{display:inline}}
 
 .btn{display:inline-flex;align-items:center;gap:10px;border:0;border-radius:999px;padding:15px 24px;font-weight:600;font-size:16px;cursor:pointer;text-decoration:none;transition:background .25s,box-shadow .25s;will-change:transform}
@@ -138,13 +137,15 @@ p{margin:0 0 14px}
 .lvl-tab i{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:13px;background:rgba(255,255,255,.12)}
 .lvl-tab[aria-selected="true"]{background:#fff;color:var(--navy-900)}
 .lvl-tab[aria-selected="true"] i{background:var(--navy-900);color:#fff}
-.lvl-panels{position:relative;min-height:260px}
+.lvl-panels{position:relative;min-height:300px}
 .lvl-panel{position:absolute;inset:0 0 auto 0}
 .lvl-panel h3{color:#fff;font-size:34px;margin-bottom:6px}
 .lvl-panel .when{color:var(--gelo);font-weight:600;font-size:15px;display:block;margin-bottom:12px}
 .lvl-panel p{color:#b9cad6;max-width:44ch}
 .lvl-panel ul{margin:14px 0 0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:8px}
 .lvl-panel li{font-size:14px;padding:6px 13px;border-radius:999px;background:rgba(255,255,255,.06);color:#dbe6ee}
+.lvl-panel .from{display:inline-block;margin-top:16px;font-family:var(--serif);font-size:22px;color:#fff}
+.lvl-panel .from small{font-family:var(--sans);font-size:13px;color:#8fa6b6;margin-left:6px}
 .building{width:100%;height:auto;overflow:visible}
 .building .st{fill:none;stroke:#7fa3bb;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .building .found{fill:#16405b}
@@ -152,19 +153,38 @@ p{margin:0 0 14px}
 .building .glass{fill:rgba(79,191,213,.08);stroke:#7fa3bb;stroke-width:1.6}
 .building .unit{fill:var(--gelo)}
 .building .breath{fill:none;stroke:var(--gelo);stroke-width:2.4;stroke-linecap:round;opacity:.85}
+.building .orbit{fill:none;stroke:var(--gelo);stroke-width:1.6;stroke-dasharray:3 8;stroke-linecap:round;opacity:.7}
 .building text{font-family:var(--serif);font-size:17px;fill:#9fb6c6;font-style:italic}
 .building .num{font-family:var(--sans);font-style:normal;font-weight:700;font-size:14px;fill:var(--navy-950)}
 .building .numbg{fill:#fff}
 @media (max-width:900px){
   .levels .in{grid-template-columns:1fr}
   .levels .art{order:-1;max-width:420px;margin:0 auto}
-  .lvl-panels{min-height:300px}
+  .lvl-panels{min-height:340px}
   .levels.stack .pin{min-height:0;display:block;padding:76px 0 40px}
   .levels.stack .art{position:sticky;top:52px;z-index:3;background:var(--navy-950);padding:10px var(--g) 14px;max-width:none;width:calc(100% + 2*var(--g));margin:0 calc(-1*var(--g));box-shadow:0 14px 18px -10px var(--navy-950)}
   .levels.stack .building{max-width:290px;margin:0 auto}
   .levels.stack .lvl-panels{min-height:0}
   .levels.stack .lvl-panel{position:relative;padding:28px 0 18vh}
 }
+
+/* CONSTÂNCIA */
+.loop{padding:clamp(90px,13vw,160px) 0;background:var(--navy-900);color:#fff;overflow:hidden;position:relative}
+.loop .in{position:relative;z-index:2;display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,5vw,72px);align-items:center}
+.loop h2{color:#fff;margin-bottom:18px}
+.loop .lead{color:#b4c6d3}
+.loop .facts{display:grid;gap:12px;margin-top:26px}
+.loop .facts div{display:grid;grid-template-columns:34px 1fr;gap:12px;align-items:start;color:#d6e2ea;font-size:16px}
+.loop .facts i{width:34px;height:34px;border-radius:50%;background:rgba(79,191,213,.15);color:var(--gelo);display:grid;place-items:center;font-style:normal;font-weight:700;font-size:14px}
+.cycle{width:100%;max-width:520px;margin:0 auto;height:auto}
+.cycle .ring{fill:none;stroke:#3a6580;stroke-width:1.6;stroke-dasharray:2 9;stroke-linecap:round}
+.cycle .node circle{fill:#123248;stroke:#55809b;stroke-width:1.5}
+.cycle .node text{font-family:var(--serif);font-size:17px;fill:#fff;text-anchor:middle}
+.cycle .node .sub{font-family:var(--sans);font-size:11.5px;fill:#8fa6b6}
+.cycle .center{text-anchor:middle}
+.cycle .orbit{transform-origin:260px 260px;animation:spin 16s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media (max-width:900px){.loop .in{grid-template-columns:1fr}}
 
 /* POR ONDE COMEÇAR */
 .start{padding:clamp(90px,13vw,160px) 0;background:var(--silver-50)}
@@ -176,7 +196,7 @@ p{margin:0 0 14px}
 .track .wire .bg{stroke:var(--silver-200)}
 .track .wire .fg{stroke:var(--navy-900);transition:stroke-dashoffset .7s var(--ease)}
 .stp{position:relative;border:0;background:none;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center;padding:0 4px}
-.stp .dot{width:58px;height:58px;border-radius:50%;display:grid;place-items:center;background:#fff;box-shadow:inset 0 0 0 2px var(--silver-200);font-family:var(--serif);font-size:22px;color:var(--silver-600);transition:background .35s,box-shadow .35s,color .35s;will-change:transform}
+.stp .dot{width:58px;height:58px;border-radius:50%;display:grid;place-items:center;background:#fff;box-shadow:inset 0 0 0 2px var(--silver-200);font-family:var(--serif);font-size:22px;color:var(--silver-600);transition:background .35s,box-shadow .35s,color .35s}
 .stp .nm{font-weight:600;font-size:15px;color:var(--silver-600);transition:color .3s;line-height:1.2}
 .stp.done .dot{background:var(--navy-900);color:#fff;box-shadow:none}
 .stp[aria-selected="true"] .dot{background:var(--gelo);color:var(--navy-950);box-shadow:0 0 0 8px var(--gelo-bg)}
@@ -206,86 +226,76 @@ p{margin:0 0 14px}
 .pic .nf{fill:#1a4766}
 .pic text{font-family:var(--serif);font-style:italic;font-size:15px;fill:#a9c0cf}
 
-/* ENTREGAS */
-.deliver{padding:clamp(90px,13vw,160px) 0;background:#fff}
-.deliver .head{margin-bottom:36px;max-width:760px}
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:26px}
-.chip{border:0;cursor:pointer;border-radius:999px;padding:10px 18px;background:var(--silver-50);box-shadow:inset 0 0 0 1.5px var(--silver-200);font-weight:600;font-size:15px;transition:background .25s,box-shadow .25s,color .25s}
-.chip:hover{box-shadow:inset 0 0 0 1.5px var(--navy-500)}
-.chip[aria-selected="true"],.chip[aria-pressed="true"]{background:var(--navy-900);color:#fff;box-shadow:none}
-.dl{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:14px}
-.dli{background:var(--silver-50);border-radius:20px;padding:22px;display:flex;flex-direction:column;gap:10px;transition:transform .35s var(--ease),box-shadow .35s}
-.dli:hover{transform:translateY(-4px);box-shadow:0 20px 40px -18px rgba(11,33,50,.25)}
-.dli b{font-family:var(--serif);font-weight:400;font-variation-settings:"SOFT" 100;font-size:21px;line-height:1.2;color:var(--navy-900)}
-.dli dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:4px 12px;font-size:14px}
-.dli dt{color:var(--silver-600)}
-.dli dd{margin:0}
-.tbc{display:inline-block;font-size:12.5px;font-weight:700;color:var(--warn);background:var(--warn-bg);padding:1px 9px;border-radius:999px}
-
-/* MONTAGEM DO INVESTIMENTO */
-.build{padding:clamp(90px,13vw,160px) 0;background:var(--silver-50)}
+/* MONTE O INVESTIMENTO */
+.build{padding:clamp(90px,13vw,160px) 0;background:#fff}
 .build .head{display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:end;margin-bottom:44px}
 @media (max-width:900px){.build .head{grid-template-columns:1fr}}
-.builder{display:grid;grid-template-columns:.9fr 1fr 1fr;gap:18px;align-items:stretch}
-@media (max-width:1060px){.builder{grid-template-columns:1fr 1fr}.builder .ctrl{grid-column:1/-1}}
-@media (max-width:700px){.builder{grid-template-columns:1fr}}
-.panel{background:#fff;border-radius:24px;padding:26px;box-shadow:0 2px 4px rgba(11,33,50,.04)}
-.panel h3{font-size:22px;margin-bottom:16px}
-.ctrl .opt{margin-bottom:22px}
-.ctrl .opt > b{display:block;font-size:14px;margin-bottom:8px;color:var(--navy-900)}
-.seg{display:inline-grid;grid-auto-flow:column;background:var(--silver-100);border-radius:999px;padding:4px;position:relative}
-.seg button{position:relative;z-index:1;border:0;background:none;cursor:pointer;padding:10px 16px;font-weight:600;font-size:14px;border-radius:999px;color:var(--silver-600);transition:color .3s}
-.seg button[aria-pressed="true"]{color:#fff}
-.seg .knob{position:absolute;top:4px;bottom:4px;left:4px;border-radius:999px;background:var(--navy-900);transition:transform .45s var(--ease),width .45s var(--ease)}
-.stepper{display:inline-flex;align-items:center;gap:6px;background:var(--silver-100);border-radius:999px;padding:4px}
-.stepper button{width:38px;height:38px;border-radius:50%;border:0;background:#fff;cursor:pointer;font-size:20px;line-height:1;display:grid;place-items:center}
+.bld{display:grid;grid-template-columns:1.45fr 1fr;gap:24px;align-items:start}
+@media (max-width:1000px){.bld{grid-template-columns:1fr}}
+.lv{background:var(--silver-50);border-radius:26px;padding:clamp(20px,3vw,32px);margin-bottom:16px}
+.lv-h{display:flex;gap:16px;align-items:flex-start;margin-bottom:18px}
+.lv-h .n{flex:none;width:44px;height:44px;border-radius:50%;background:var(--navy-900);color:#fff;display:grid;place-items:center;font-family:var(--serif);font-size:20px}
+.lv-h h3{font-size:28px;margin-bottom:4px}
+.lv-h p{margin:0;color:var(--silver-600);font-size:15.5px}
+.lv-h .tag{display:inline-block;font-size:12.5px;font-weight:700;padding:3px 10px;border-radius:999px;margin-left:8px;vertical-align:middle}
+.tag.now{background:var(--navy-900);color:#fff}
+.tag.later{background:var(--silver-200);color:var(--silver-600)}
+.lv h4{font-family:var(--sans);font-weight:700;font-size:14px;color:var(--navy-900);margin:22px 0 10px}
+.opts{display:grid;gap:10px}
+.opts.two{grid-template-columns:1fr 1fr}
+@media (max-width:700px){.opts.two{grid-template-columns:1fr}}
+.opt{position:relative;text-align:left;border:0;cursor:pointer;background:#fff;border-radius:18px;padding:16px 18px;box-shadow:inset 0 0 0 1.5px var(--silver-200);display:grid;grid-template-columns:24px 1fr auto;gap:12px;align-items:start;transition:box-shadow .25s,background .25s,transform .2s}
+.opt:hover{box-shadow:inset 0 0 0 1.5px var(--navy-500)}
+.opt:active{transform:scale(.99)}
+.opt .mark{width:24px;height:24px;border-radius:50%;box-shadow:inset 0 0 0 2px var(--silver-400);display:grid;place-items:center;margin-top:2px;transition:background .2s,box-shadow .2s}
+.opt.check .mark{border-radius:7px}
+.opt .mark svg{width:14px;height:14px;opacity:0;transition:opacity .2s}
+.opt b{display:block;font-size:16px;color:var(--navy-900);margin-bottom:2px}
+.opt .d{font-size:14px;color:var(--silver-600);line-height:1.5}
+.opt .inc{margin:8px 0 0;padding:0;list-style:none;font-size:13.5px;color:var(--silver-600);display:grid;gap:3px}
+.opt .inc li::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--gelo);margin-right:8px;vertical-align:middle}
+.opt .pr{font-family:var(--serif);font-size:20px;color:var(--navy-900);white-space:nowrap;text-align:right}
+.opt .pr small{display:block;font-family:var(--sans);font-size:12px;color:var(--silver-600)}
+.opt[aria-checked="true"]{background:var(--navy-900);box-shadow:none}
+.opt[aria-checked="true"] b,.opt[aria-checked="true"] .pr{color:#fff}
+.opt[aria-checked="true"] .d,.opt[aria-checked="true"] .inc,.opt[aria-checked="true"] .pr small{color:#b9cad6}
+.opt[aria-checked="true"] .mark{background:var(--gelo);box-shadow:none}
+.opt[aria-checked="true"] .mark svg{opacity:1}
+.opts.two .opt{grid-template-columns:24px 1fr}
+.opts.two .opt .pr{grid-column:2;text-align:left;margin-top:6px}
+.stepper{display:inline-flex;align-items:center;gap:6px;background:#fff;border-radius:999px;padding:4px;box-shadow:inset 0 0 0 1.5px var(--silver-200)}
+.stepper button{width:38px;height:38px;border-radius:50%;border:0;background:var(--silver-100);cursor:pointer;font-size:20px;line-height:1;display:grid;place-items:center}
 .stepper button:disabled{opacity:.35;cursor:default}
-.stepper output{min-width:44px;text-align:center;font-family:var(--serif);font-size:22px}
-.ctrl small{display:block;color:var(--silver-600);font-size:13.5px;margin-top:6px}
-.scope{position:relative;background:radial-gradient(100% 100% at 50% 0%,#174563,var(--navy-900));color:#fff;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;min-height:440px}
-.scope h3{color:#fff;position:absolute;top:26px;left:26px}
-.scope .blocks{position:relative;z-index:1;display:flex;flex-direction:column-reverse;gap:8px}
-.blk{border-radius:14px;padding:12px 16px;display:flex;justify-content:space-between;align-items:center;gap:10px;font-weight:600;font-size:15px;background:rgba(255,255,255,.08);box-shadow:inset 0 0 0 1px rgba(255,255,255,.12);will-change:transform}
-.blk span{font-weight:500;font-size:13px;color:#a9c0cf}
-.blk.base{background:#fff;color:var(--navy-900)}
-.blk.base span{color:var(--silver-600)}
-.blk.opt{background:var(--gelo);color:var(--navy-950)}
-.blk.opt span{color:#0b4652}
-.blk.ground{background:transparent;box-shadow:none;border-top:2px dashed rgba(255,255,255,.25);border-radius:0;padding:10px 4px 0;color:#88a2b4;font-weight:500;font-size:13px}
-.sum ul{list-style:none;margin:0 0 18px;padding:0}
-.sum li{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--silver-100);font-size:15px}
-.sum li span:last-child{color:var(--silver-600);white-space:nowrap}
-.sum .total{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin:6px 0 20px}
-.sum .total b{font-size:15px}
-.sum .total output.tbd{font-size:22px}
-.sum .total output{font-family:var(--serif);font-size:30px;color:var(--navy-900);font-variation-settings:"SOFT" 100}
-.sum .meta{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;font-size:14.5px;margin-bottom:20px}
-.sum .meta dt{color:var(--silver-600)}
-.sum .meta dd{margin:0}
-.pay{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-.pay div{background:var(--silver-50);border-radius:14px;padding:12px;font-size:13.5px;line-height:1.35}
-.pay b{display:block;font-size:14px;color:var(--navy-900);margin-bottom:3px}
-.pay span{color:var(--silver-600)}
+.stepper output{min-width:40px;text-align:center;font-family:var(--serif);font-size:22px}
+.extra-row{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;background:#fff;border-radius:18px;padding:14px 18px;box-shadow:inset 0 0 0 1.5px var(--silver-200)}
+.extra-row b{display:block;font-size:15px;color:var(--navy-900)}
+.extra-row span{font-size:13.5px;color:var(--silver-600)}
 
-/* CAMINHOS */
-.paths{padding:clamp(90px,13vw,160px) 0;background:#fff}
-.paths .in{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,5vw,72px);align-items:center}
-.switch{display:inline-grid;grid-template-columns:1fr 1fr;background:var(--silver-100);border-radius:999px;padding:5px;position:relative;margin:26px 0 24px}
-.switch button{position:relative;z-index:1;border:0;background:none;cursor:pointer;padding:12px 24px;font-weight:600;border-radius:999px;color:var(--silver-600);transition:color .3s}
-.switch button[aria-pressed="true"]{color:#fff}
-.switch .knob{position:absolute;top:5px;bottom:5px;left:5px;width:calc(50% - 5px);border-radius:999px;background:var(--navy-900);transition:transform .5s var(--ease)}
-.switch.r .knob{transform:translateX(100%)}
-.pathinfo dl{display:grid;grid-template-columns:auto 1fr;gap:10px 20px;margin:20px 0 0}
-.pathinfo dt{font-weight:600;color:var(--navy-500)}
-.pathinfo dd{margin:0}
-.markart{background:var(--silver-50);border-radius:28px;padding:clamp(20px,4vw,44px)}
-.markart svg{width:100%;height:auto}
-.markart .g{stroke:#c9d5de;stroke-width:1;fill:none}
-.markart .g2{stroke:var(--gelo);stroke-width:1.6;fill:none;stroke-dasharray:3 6;stroke-linecap:round}
-.markart .m{fill:var(--navy-900)}
-.markart .s{fill:none;stroke:var(--navy-700);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
-.markart text{font-family:var(--serif);font-style:italic;font-size:15px;fill:var(--silver-600)}
-@media (max-width:900px){.paths .in{grid-template-columns:1fr}}
+.cart{position:sticky;top:84px;background:radial-gradient(120% 80% at 50% 0%,#174563,var(--navy-900));color:#fff;border-radius:26px;padding:26px;overflow:hidden}
+.cart h3{color:#fff;font-size:24px;margin-bottom:14px}
+.blocks{display:flex;flex-direction:column-reverse;gap:6px;margin-bottom:20px;min-height:120px;justify-content:flex-start}
+.blk{border-radius:12px;padding:9px 14px;display:flex;justify-content:space-between;align-items:center;gap:10px;font-weight:600;font-size:14px;will-change:transform}
+.blk span{font-weight:500;font-size:12.5px;opacity:.75;white-space:nowrap}
+.blk.l1{background:#fff;color:var(--navy-900)}
+.blk.l2{background:rgba(255,255,255,.14);color:#fff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.2)}
+.blk.l3{background:var(--gelo);color:var(--navy-950)}
+.blk.ground{background:transparent;border-top:2px dashed rgba(255,255,255,.25);border-radius:0;padding:8px 2px 0;color:#88a2b4;font-weight:500;font-size:12.5px}
+.tot{border-top:1px solid rgba(255,255,255,.14);padding-top:14px;display:grid;gap:12px}
+.tot .row{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.tot .row b{font-size:14.5px;font-weight:600;color:#dbe6ee}
+.tot .row small{display:block;font-size:12.5px;color:#8fa6b6;font-weight:500}
+.tot output{font-family:var(--serif);font-size:24px;white-space:nowrap}
+.tot .row.main output{font-size:38px;color:#fff}
+.tot .row.dim output{color:#b9cad6}
+.cart .note{font-size:13px;color:#8fa6b6;margin:14px 0 0}
+.cart .btn{width:100%;justify-content:center;margin-top:18px}
+@media (max-width:1000px){.cart{position:relative;top:auto}}
+.mbar{position:fixed;left:12px;right:12px;bottom:12px;z-index:45;background:var(--navy-900);color:#fff;border-radius:18px;padding:12px 16px;display:none;align-items:center;justify-content:space-between;gap:12px;box-shadow:0 12px 30px rgba(7,24,38,.35);transform:translateY(140%);transition:transform .45s var(--ease)}
+.mbar b{font-family:var(--serif);font-size:22px;font-weight:400}
+.mbar small{display:block;font-size:12px;color:#8fa6b6}
+.mbar a{background:var(--gelo);color:var(--navy-950);text-decoration:none;font-weight:600;font-size:14px;padding:9px 14px;border-radius:999px}
+.mbar.on{transform:none}
+@media (max-width:1000px){.mbar{display:flex}}
 
 /* CRONOGRAMA */
 .timeline{padding:clamp(90px,12vw,150px) 0;background:var(--silver-50)}
@@ -303,29 +313,13 @@ p{margin:0 0 14px}
 .legend i{width:12px;height:12px;border-radius:50%;background:var(--gelo)}
 @media (max-width:700px){.gr{grid-template-columns:1fr;gap:6px}.gr.wk .lbl{display:none}.gr .bar{font-size:0;padding:0}}
 
-/* CONSTÂNCIA */
-.loop{padding:clamp(90px,13vw,160px) 0;background:var(--navy-900);color:#fff;overflow:hidden;position:relative}
-.loop .in{position:relative;z-index:2;display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,5vw,72px);align-items:center}
-.loop h2{color:#fff;margin-bottom:18px}
-.loop .lead{color:#b4c6d3}
-.loop .note{margin-top:26px;border-left:3px solid var(--gelo);padding:4px 0 4px 18px;color:#d6e2ea;max-width:46ch}
-.cycle{width:100%;max-width:520px;margin:0 auto;height:auto}
-.cycle .ring{fill:none;stroke:#3a6580;stroke-width:1.6;stroke-dasharray:2 9;stroke-linecap:round}
-.cycle .node circle{fill:#123248;stroke:#55809b;stroke-width:1.5}
-.cycle .node text{font-family:var(--serif);font-size:17px;fill:#fff;text-anchor:middle}
-.cycle .node .sub{font-family:var(--sans);font-size:11.5px;fill:#8fa6b6}
-.cycle .center{text-anchor:middle}
-.cycle .orbit{transform-origin:260px 260px;animation:spin 16s linear infinite}
-@keyframes spin{to{transform:rotate(360deg)}}
-@media (max-width:900px){.loop .in{grid-template-columns:1fr}}
-
 /* REGRAS */
 .rules{padding:clamp(90px,12vw,150px) 0;background:#fff}
 .acc{margin-top:36px;border-top:1px solid var(--silver-200)}
 .acc details{border-bottom:1px solid var(--silver-200)}
 .acc summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:24px 0;font-family:var(--serif);font-variation-settings:"SOFT" 100;font-size:26px;color:var(--navy-900)}
 .acc summary::-webkit-details-marker{display:none}
-.acc summary i{width:38px;height:38px;border-radius:50%;box-shadow:inset 0 0 0 1.5px var(--silver-200);position:relative;flex:none;transition:transform .35s var(--ease),background .25s}
+.acc summary i{width:38px;height:38px;border-radius:50%;box-shadow:inset 0 0 0 1.5px var(--silver-200);position:relative;flex:none;transition:background .25s}
 .acc summary i::before,.acc summary i::after{content:"";position:absolute;left:50%;top:50%;width:12px;height:1.8px;background:var(--navy-900);transform:translate(-50%,-50%);border-radius:2px}
 .acc summary i::after{transform:translate(-50%,-50%) rotate(90deg);transition:transform .35s var(--ease)}
 .acc details[open] summary i{background:var(--navy-900)}
@@ -335,28 +329,23 @@ p{margin:0 0 14px}
 .acc ul{margin:0;padding-left:20px}
 .acc li{margin-bottom:6px}
 
-/* RESPONDER */
-.answer{padding:clamp(90px,13vw,160px) 0;background:var(--silver-50)}
-.answer .in{display:grid;grid-template-columns:.85fr 1.15fr;gap:clamp(24px,5vw,72px);align-items:start}
-.answer .status{display:inline-flex;gap:10px;align-items:center;font-weight:600;color:var(--navy-900);background:#fff;border-radius:999px;padding:8px 16px;box-shadow:inset 0 0 0 1.5px var(--silver-200);margin:20px 0;font-size:15px}
-.answer .status i{width:10px;height:10px;border-radius:50%;background:var(--warn);animation:pulse 1.8s infinite}
-@keyframes pulse{50%{opacity:.35}}
-.q{background:#fff;border-radius:22px;padding:24px 24px 20px;margin-bottom:12px}
-.q h3{font-size:22px;margin-bottom:4px}
-.q p{font-size:15px;color:var(--silver-600);margin-bottom:12px}
-.q .chips{margin:0}
-.q input[type="text"]{width:100%;margin-top:10px;border:0;border-radius:14px;padding:13px 15px;background:var(--silver-50);box-shadow:inset 0 0 0 1.5px var(--silver-200);font:inherit;font-size:15px}
-.q input[type="text"]:focus{outline:none;box-shadow:inset 0 0 0 2px var(--gelo)}
-.answer .send{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:18px}
-.answer .msg{font-size:15px;color:#15707f;min-height:24px}
+/* FECHAR */
+.close{padding:clamp(90px,13vw,160px) 0;background:var(--silver-50)}
+.close .in{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,5vw,72px);align-items:start}
+.close .box{background:#fff;border-radius:26px;padding:clamp(22px,3vw,32px)}
+.close label{display:block;font-weight:700;font-size:14px;color:var(--navy-900);margin:0 0 8px}
+.close input[type="text"]{width:100%;border:0;border-radius:14px;padding:13px 15px;background:var(--silver-50);box-shadow:inset 0 0 0 1.5px var(--silver-200);font:inherit;font-size:15px;margin-bottom:16px}
+.close input[type="text"]:focus{outline:none;box-shadow:inset 0 0 0 2px var(--gelo)}
+.close pre{white-space:pre-wrap;font:inherit;font-size:14px;color:var(--silver-600);background:var(--silver-50);border-radius:14px;padding:14px 16px;margin:0 0 16px;max-height:260px;overflow:auto}
+.close .msg{font-size:15px;color:#15707f;min-height:24px;margin-top:10px}
 .next{display:grid;gap:16px;margin-top:30px}
 .next div{display:grid;grid-template-columns:42px 1fr;gap:14px;align-items:start}
 .next i{width:42px;height:42px;border-radius:50%;background:var(--navy-900);color:#fff;display:grid;place-items:center;font-style:normal;font-family:var(--serif);font-size:18px}
 .next b{display:block;font-family:var(--serif);font-weight:400;font-size:21px;color:var(--navy-900);font-variation-settings:"SOFT" 100}
 .next span{font-size:15px;color:var(--silver-600)}
-@media (max-width:900px){.answer .in{grid-template-columns:1fr}}
+@media (max-width:900px){.close .in{grid-template-columns:1fr}}
 
-footer.end{background:var(--navy-950);color:#8fa6b6;padding:44px 0;font-size:14px}
+footer.end{background:var(--navy-950);color:#8fa6b6;padding:44px 0 90px;font-size:14px}
 footer.end .in{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:center}
 footer.end a{color:#fff}
 
@@ -364,10 +353,11 @@ footer.end a{color:#fff}
 .no-anim .lvl-panels{min-height:0}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 @media print{
-  .topnav,.progress,.hint,.hero .ctas,.answer .send,.air-canvas{display:none}
-  .hero,.levels,.loop{min-height:0;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .topnav,.progress,.hint,.hero .ctas,.air-canvas,.mbar,.cart .btn{display:none}
+  .hero,.levels,.loop,.cart{min-height:0;-webkit-print-color-adjust:exact;print-color-adjust:exact}
   .lvl-panel{position:relative!important;opacity:1!important;visibility:visible!important;transform:none!important;margin-bottom:20px}
   .read p.big .w{opacity:1!important}
+  .cart{position:relative;top:auto}
 }
 </style>
 </head>
@@ -381,16 +371,15 @@ footer.end a{color:#fff}
 
 <header class="topnav" id="topnav">
   <div class="in">
-    <a class="brand" href="#inicio">Real Polar <span>/ Fase 1</span></a>
+    <a class="brand" href="#inicio">Real Polar <span>/ Lokat</span></a>
     <nav aria-label="Seções">
       <a href="#hoje">Hoje</a>
       <a href="#niveis">Três níveis</a>
-      <a href="#comecar">Por onde começar</a>
-      <a href="#montagem">Investimento</a>
       <a href="#constancia">Constância</a>
-      <a href="#responder">Responder</a>
+      <a href="#comecar">Por onde começar</a>
+      <a href="#montagem">Monte o investimento</a>
     </nav>
-    <a class="btn btn-gelo btn-sm" href="imprimir/"><span class="lg">Versão para imprimir</span><span class="xs">Imprimir</span></a>
+    <a class="btn btn-gelo btn-sm" href="#montagem"><span class="lg">Montar investimento</span><span class="xs">Montar</span></a>
   </div>
 </header>
 
@@ -410,9 +399,9 @@ footer.end a{color:#fff}
   <div class="wrap in">
     <span class="kicker">Proposta da Lokat para a Real Polar</span>
     <h1 id="t-hero" data-split>Primeiro a marca. <span class="soft">Depois os canais. Depois a constância.</span></h1>
-    <p class="lead hero-lead">Como numa obra: fundação, estrutura e o sistema funcionando. Esta proposta trata da fundação, a marca da Real Polar definida e documentada antes de qualquer anúncio, post ou brinde.</p>
+    <p class="lead hero-lead">Como numa obra: fundação, estrutura e o sistema funcionando. Começamos pela fundação, a marca da Real Polar organizada antes de qualquer anúncio, post ou brinde.</p>
     <div class="ctas hero-ctas">
-      <a class="btn btn-gelo magnet" href="#comecar">Ver por onde começar
+      <a class="btn btn-gelo magnet" href="#niveis">Ver os três níveis
         <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10 4v12m0 0 5-5m-5 5-5-5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
       <a class="btn btn-ghost magnet" href="#montagem">Montar o investimento</a>
     </div>
@@ -423,7 +412,7 @@ footer.end a{color:#fff}
 <section class="read" aria-label="Resumo">
   <div class="wrap">
     <p class="big" data-read>A Real Polar já tem obra boa, foto boa e cliente exigente. O que falta é um padrão que diga, em cada peça, quem ela é e por que confiar. Sem ele, cada material nasce do zero. Com ele, o site, a proposta, o uniforme e o brinde passam a falar a mesma língua.</p>
-    <div class="sig"><i></i>É isso que a Fase 1 resolve, antes de qualquer outra coisa.</div>
+    <div class="sig"><i></i>É por isso que a marca vem antes de tudo.</div>
   </div>
 </section>
 
@@ -436,7 +425,7 @@ footer.end a{color:#fff}
         <p class="lead" style="margin-top:18px">Site, redes, logo e fotos de obra já existem. Falta a regra que une tudo. Role e veja o que muda quando ela existe.</p>
         <span class="state" id="todayState">Sem padrão definido</span>
       </div>
-      <div class="board" id="board" aria-label="Exemplos de peças de comunicação">
+      <div class="board" aria-label="Exemplos de peças de comunicação">
         <div class="piece p1"><span class="mk"></span><div><b>Site</b><small>institucional</small></div></div>
         <div class="piece p2"><span class="mk"></span><div><b>Instagram</b><small>perfil e posts</small></div></div>
         <div class="piece p3"><span class="mk"></span><div><b>Proposta</b><small>comercial</small></div></div>
@@ -455,37 +444,40 @@ footer.end a{color:#fff}
     <canvas class="air-canvas" data-air="levels" aria-hidden="true" style="opacity:0"></canvas>
     <div class="wrap in">
       <div>
-        <span class="kicker">A escala do trabalho</span>
-        <h2 id="t-niveis">Três níveis, nesta ordem</h2>
-        <p class="lead">Foi o que a direção pediu: separar em etapas, cada uma com orçamento e contrato próprios. Um nível só começa com o anterior pronto.</p>
+        <span class="kicker">Os três níveis</span>
+        <h2 id="t-niveis">Fundação, estrutura e constância</h2>
+        <p class="lead">Cada nível tem seu contrato. Um só começa com o anterior pronto, como numa obra.</p>
         <div class="lvl-tabs" role="tablist" aria-label="Níveis">
           <button class="lvl-tab" role="tab" aria-selected="true" aria-controls="lv1" id="lt1"><i>1</i>Fundação</button>
           <button class="lvl-tab" role="tab" aria-selected="false" aria-controls="lv2" id="lt2"><i>2</i>Estrutura</button>
-          <button class="lvl-tab" role="tab" aria-selected="false" aria-controls="lv3" id="lt3"><i>3</i>Sistema ligado</button>
+          <button class="lvl-tab" role="tab" aria-selected="false" aria-controls="lv3" id="lt3"><i>3</i>Constância</button>
         </div>
         <div class="lvl-panels">
           <div class="lvl-panel" id="lv1" role="tabpanel" aria-labelledby="lt1">
-            <span class="when">Fase 1. Esta proposta</span>
-            <h3>Marca e posicionamento</h3>
-            <p>Decidir para quem a Real Polar fala, o que promete, como prova e como aparece. Tudo documentado num manual que qualquer fornecedor consegue seguir.</p>
-            <ul><li>Diagnóstico</li><li>Estratégia</li><li>Linguagem</li><li>Identidade visual</li><li>Manual de marca</li></ul>
+            <span class="when">Nível 1. Começa agora</span>
+            <h3>A marca</h3>
+            <p>Definimos como a Real Polar se apresenta, o que ela promete e como fala. Ajustamos ou criamos o logo, escolhemos cores e fontes e deixamos tudo num manual.</p>
+            <ul><li>Posicionamento</li><li>Jeito de falar</li><li>Logo</li><li>Cores e fontes</li><li>Manual da marca</li></ul>
+            <span class="from" data-from="1"></span>
           </div>
           <div class="lvl-panel" id="lv2" role="tabpanel" aria-labelledby="lt2">
-            <span class="when">Fase 2. Orçamento separado, depois da marca</span>
-            <h3>Estrutura digital e materiais</h3>
-            <p>Com a marca aprovada, aplicar o padrão nos canais: site, redes, e-mail e os materiais que a equipe comercial usa.</p>
-            <ul><li>Site</li><li>Instagram</li><li>LinkedIn</li><li>Proposta comercial</li><li>Apresentação</li></ul>
+            <span class="when">Nível 2. Depois da marca pronta</span>
+            <h3>Os canais</h3>
+            <p>Com a marca aprovada, aplicamos o padrão onde o cliente encontra a Real Polar: Instagram, LinkedIn, site e os modelos que a equipe usa no dia a dia.</p>
+            <ul><li>Instagram e LinkedIn</li><li>Modelos de post</li><li>Site</li></ul>
+            <span class="from" data-from="2"></span>
           </div>
           <div class="lvl-panel" id="lv3" role="tabpanel" aria-labelledby="lt3">
-            <span class="when">Fase 3. Orçamento separado, com as bases prontas</span>
-            <h3>Marketing e prospecção</h3>
-            <p>Com marca e canais prontos, o trabalho vira rotina: conteúdo, anúncios e relacionamento com arquitetos e clientes, medidos por reuniões e propostas geradas.</p>
-            <ul><li>Conteúdo</li><li>Anúncios</li><li>Arquitetos</li><li>Prospecção</li><li>Relatórios</li></ul>
+            <span class="when">Nível 3. Com marca e canais prontos</span>
+            <h3>A constância</h3>
+            <p>É o ar circulando: todo mês a gente planeja, produz, publica, anuncia e ajusta. A casa já está de pé; agora ela funciona sem parar.</p>
+            <ul><li>Posts e vídeos</li><li>Anúncios</li><li>Relatório do mês</li></ul>
+            <span class="from" data-from="3"></span>
           </div>
         </div>
       </div>
       <div class="art">
-        <svg class="building" viewBox="0 0 480 470" role="img" aria-label="Uma casa sendo construída em três níveis: fundação, estrutura e o ar circulando">
+        <svg class="building" viewBox="0 0 480 470" role="img" aria-label="Uma casa sendo construída em três níveis: fundação, estrutura e o ar circulando todo mês">
           <path class="st hand" d="M14 382 C 140 384, 340 380, 466 382"/>
           <g id="lvA" class="hand">
             <path class="found" d="M74 344 C 74 340, 406 340, 406 344 L 406 380 C 406 384, 74 384, 74 380 Z"/>
@@ -505,6 +497,9 @@ footer.end a{color:#fff}
             <text x="412" y="204">canais</text>
           </g>
           <g id="lvC">
+            <path id="orbitPath" class="orbit" d="M240 40 C 400 40, 470 160, 450 250 C 430 340, 330 360, 240 360 C 150 360, 50 340, 30 250 C 10 160, 80 40, 240 40 Z"/>
+            <circle r="6" fill="#4fbfd5"><animateMotion dur="7s" repeatCount="indefinite"><mpath href="#orbitPath"/></animateMotion></circle>
+            <circle r="4" fill="#4fbfd5" opacity=".6"><animateMotion dur="7s" begin="-3.5s" repeatCount="indefinite"><mpath href="#orbitPath"/></animateMotion></circle>
             <rect class="unit" x="112" y="152" width="70" height="16" rx="8"/>
             <rect class="unit" x="292" y="254" width="70" height="16" rx="8"/>
             <path class="breath" d="M122 176 C 136 200, 168 208, 196 204"/>
@@ -512,7 +507,7 @@ footer.end a{color:#fff}
             <path class="breath" d="M306 278 C 300 302, 282 312, 258 314"/>
             <path class="breath" d="M346 278 C 356 302, 368 314, 380 322"/>
             <circle class="numbg" cx="40" cy="104" r="14"/><text class="num" x="35.5" y="109">3</text>
-            <text x="398" y="96">constância</text>
+            <text x="300" y="30">todo mês</text>
           </g>
         </svg>
       </div>
@@ -520,55 +515,66 @@ footer.end a{color:#fff}
   </div>
 </section>
 
+<section class="loop dark" id="constancia" aria-labelledby="t-loop">
+  <canvas class="air-canvas" data-air="loop" aria-hidden="true"></canvas>
+  <div class="wrap in">
+    <div>
+      <span class="kicker">Como funciona o nível 3</span>
+      <h2 id="t-loop">Constância é um ciclo, não uma campanha</h2>
+      <p class="lead">Com a marca e os canais prontos, o marketing vira rotina. Todo mês o ciclo se repete e melhora com o que o mês anterior mostrou.</p>
+      <div class="facts">
+        <div><i>1</i><span>No começo do mês, combinamos com vocês o que vai sair: obras, serviços e campanhas.</span></div>
+        <div><i>2</i><span>Produzimos e publicamos os posts e vídeos, e cuidamos dos anúncios.</span></div>
+        <div><i>3</i><span>No fim do mês, mostramos o que trouxe contato e ajustamos o próximo.</span></div>
+      </div>
+      <p style="margin-top:22px;color:#8fa6b6;font-size:15px">O que importa medir são contatos e propostas com clientes e arquitetos, não seguidores. A verba dos anúncios é paga direto à plataforma.</p>
+    </div>
+    <svg class="cycle" viewBox="0 0 520 520" role="img" aria-label="Ciclo mensal: combinar, produzir, publicar, medir e ajustar">
+      <circle class="ring" cx="260" cy="260" r="180"/>
+      <g class="orbit"><circle cx="260" cy="80" r="7" fill="#4fbfd5"/><circle cx="260" cy="80" r="16" fill="#4fbfd5" opacity=".18"/></g>
+      <g class="node"><circle cx="260" cy="80" r="46"/><text x="260" y="80">Combinar</text><text class="sub" x="260" y="98">pauta do mês</text></g>
+      <g class="node"><circle cx="431" cy="204" r="46"/><text x="431" y="204">Produzir</text><text class="sub" x="431" y="222">posts e vídeos</text></g>
+      <g class="node"><circle cx="366" cy="406" r="46"/><text x="366" y="406">Publicar</text><text class="sub" x="366" y="424">e anunciar</text></g>
+      <g class="node"><circle cx="154" cy="406" r="46"/><text x="154" y="406">Medir</text><text class="sub" x="154" y="424">contatos</text></g>
+      <g class="node"><circle cx="89" cy="204" r="46"/><text x="89" y="204">Ajustar</text><text class="sub" x="89" y="222">o próximo mês</text></g>
+      <text class="center" x="260" y="256" fill="#fff" font-size="30" font-family="Fraunces, Georgia, serif">Nível 3</text>
+      <text class="center" x="260" y="282" fill="#8fa6b6" font-size="14" font-family="Manrope, sans-serif">todo mês</text>
+    </svg>
+  </div>
+</section>
+
 <section class="start" id="comecar" aria-labelledby="t-comecar">
   <div class="wrap">
     <div class="head">
       <div>
-        <span class="kicker">Fase 1, passo a passo</span>
+        <span class="kicker">Nível 1, depois do contrato</span>
         <h2 id="t-comecar">Por onde começar</h2>
       </div>
-      <p class="lead">Cinco momentos. Cada um termina com uma aprovação por escrito de vocês, e só depois o próximo começa. Toque em cada etapa.</p>
+      <p class="lead">Cinco passos. Em cada um vocês aprovam antes do próximo começar. Toque em cada passo.</p>
     </div>
-    <div class="track" role="tablist" aria-label="Etapas da Fase 1">
+    <div class="track" role="tablist" aria-label="Passos do nível 1">
       <svg class="wire" viewBox="0 0 800 36" preserveAspectRatio="none" aria-hidden="true">
         <path class="bg" d="M0 18 C 100 4, 100 32, 200 18 S 300 4, 400 18 S 500 32, 600 18 S 700 4, 800 18"/>
         <path class="fg" id="wireFg" d="M0 18 C 100 4, 100 32, 200 18 S 300 4, 400 18 S 500 32, 600 18 S 700 4, 800 18"/>
       </svg>
       <button class="stp" role="tab" data-i="0" aria-selected="true"><span class="dot">0</span><span class="nm">Contrato</span></button>
-      <button class="stp" role="tab" data-i="1" aria-selected="false"><span class="dot">1</span><span class="nm">Diagnóstico</span></button>
-      <button class="stp" role="tab" data-i="2" aria-selected="false"><span class="dot">2</span><span class="nm">Estratégia</span></button>
-      <button class="stp" role="tab" data-i="3" aria-selected="false"><span class="dot">3</span><span class="nm">Identidade</span></button>
+      <button class="stp" role="tab" data-i="1" aria-selected="false"><span class="dot">1</span><span class="nm">Leitura</span></button>
+      <button class="stp" role="tab" data-i="2" aria-selected="false"><span class="dot">2</span><span class="nm">Posicionamento</span></button>
+      <button class="stp" role="tab" data-i="3" aria-selected="false"><span class="dot">3</span><span class="nm">Logo e cores</span></button>
       <button class="stp" role="tab" data-i="4" aria-selected="false"><span class="dot">4</span><span class="nm">Entrega</span></button>
     </div>
     <div class="stage" role="tabpanel" aria-live="polite">
       <div class="txt" id="stageTxt">
         <span class="dur">Antes de tudo</span>
         <h3>Contrato assinado</h3>
-        <p>Proposta aprovada, contrato assinado, pagamento inicial e responsáveis definidos dos dois lados. Sem isso, nada começa.</p>
+        <p>Vocês aprovam a proposta, assinamos o contrato e combinamos quem aprova cada passo. Sem isso, nada começa.</p>
       </div>
       <div class="pic" id="stagePic" aria-hidden="true"></div>
     </div>
     <div class="stepnav">
-      <button class="ibtn" id="prevStep" aria-label="Etapa anterior"><svg viewBox="0 0 20 20" fill="none"><path d="M12 4 6 10l6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-      <button class="ibtn" id="nextStep" aria-label="Próxima etapa"><svg viewBox="0 0 20 20" fill="none"><path d="m8 4 6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <button class="ibtn" id="prevStep" aria-label="Passo anterior"><svg viewBox="0 0 20 20" fill="none"><path d="M12 4 6 10l6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <button class="ibtn" id="nextStep" aria-label="Próximo passo"><svg viewBox="0 0 20 20" fill="none"><path d="m8 4 6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
     </div>
-  </div>
-</section>
-
-<section class="deliver" id="entregas" aria-labelledby="t-entregas">
-  <div class="wrap">
-    <div class="head">
-      <span class="kicker">O que vocês recebem</span>
-      <h2 id="t-entregas">Cada entrega com quantidade, formato e revisões</h2>
-      <p class="lead" style="margin-top:16px">Nada de "branding completo" sem limite. O que está marcado <span class="tbc">a confirmar</span> depende das respostas no fim da página.</p>
-    </div>
-    <div class="chips" role="tablist" aria-label="Grupos de entrega" id="dlTabs">
-      <button class="chip" role="tab" aria-selected="true" data-g="d">Diagnóstico</button>
-      <button class="chip" role="tab" aria-selected="false" data-g="e">Estratégia e linguagem</button>
-      <button class="chip" role="tab" aria-selected="false" data-g="v">Identidade visual</button>
-      <button class="chip" role="tab" aria-selected="false" data-g="m">Manual e entrega</button>
-    </div>
-    <div class="dl" id="dlList" role="tabpanel" aria-live="polite"></div>
   </div>
 </section>
 
@@ -576,134 +582,68 @@ footer.end a{color:#fff}
   <div class="wrap">
     <div class="head">
       <div>
-        <span class="kicker">Montagem do investimento</span>
-        <h2 id="t-build">O que entra no contrato, bloco por bloco</h2>
+        <span class="kicker">Monte o investimento</span>
+        <h2 id="t-build">Escolham o que entra</h2>
       </div>
-      <p class="lead">Escolham as opções e vejam o escopo se montar. É exatamente isso que será executado depois da assinatura, com o prazo e o pagamento ligados às aprovações.</p>
+      <p class="lead">O nível 1 é o contrato de agora. Os níveis 2 e 3 vocês podem marcar para já ver quanto fica; eles entram em contratos separados, depois da marca pronta.</p>
     </div>
-    <div class="builder">
-      <div class="panel ctrl">
-        <h3>Escolhas</h3>
-        <div class="opt">
-          <b id="lb-path">Logo</b>
-          <div class="seg" id="segPath" role="group" aria-labelledby="lb-path"><span class="knob" aria-hidden="true"></span>
-            <button type="button" aria-pressed="true" data-v="0">Refinar</button>
-            <button type="button" aria-pressed="false" data-v="1">Reformular</button>
+    <noscript><p class="lead">Para montar o investimento, ative o JavaScript ou veja a <a href="imprimir/">versão para imprimir</a>.</p></noscript>
+    <div class="bld">
+      <div>
+        <article class="lv" aria-labelledby="b1">
+          <div class="lv-h"><span class="n">1</span><div><h3 id="b1">Fundação: a marca <span class="tag now">contrato agora</span></h3><p>Escolham um dos dois caminhos.</p></div></div>
+          <div class="opts two" role="radiogroup" aria-labelledby="b1" id="optF"></div>
+          <h4>Peças prontas para usar (opcional)</h4>
+          <div class="opts" id="optFx"></div>
+        </article>
+        <article class="lv" aria-labelledby="b2">
+          <div class="lv-h"><span class="n">2</span><div><h3 id="b2">Estrutura: os canais <span class="tag later">depois, opcional</span></h3><p>Marquem o que querem ter pronto depois da marca.</p></div></div>
+          <div class="opts" id="optE"></div>
+        </article>
+        <article class="lv" aria-labelledby="b3">
+          <div class="lv-h"><span class="n">3</span><div><h3 id="b3">Constância: todo mês <span class="tag later">depois, opcional</span></h3><p>Escolham um plano mensal, se quiserem já ver o valor.</p></div></div>
+          <div class="opts" role="radiogroup" aria-labelledby="b3" id="optC"></div>
+          <div class="extra-row" style="margin-top:10px">
+            <div><b>Diárias de gravação em São Paulo</b><span>Fotógrafo ou videomaker por dia, para obras e equipe. Por mês.</span></div>
+            <div class="stepper" role="group" aria-label="Diárias de gravação por mês">
+              <button type="button" id="capMinus" aria-label="Menos uma diária">−</button>
+              <output id="capOut" aria-live="polite">0</output>
+              <button type="button" id="capPlus" aria-label="Mais uma diária">+</button>
+            </div>
           </div>
-        </div>
-        <div class="opt">
-          <b id="lb-res">Conversas com arquitetos e clientes</b>
-          <div class="seg" id="segRes" role="group" aria-labelledby="lb-res"><span class="knob" aria-hidden="true"></span>
-            <button type="button" aria-pressed="true" data-v="0">Não incluir</button>
-            <button type="button" aria-pressed="false" data-v="1">Incluir</button>
-          </div>
-          <small>Opcional. Ouve quem compra e quem especifica.</small>
-        </div>
-        <div class="opt">
-          <b id="lb-sim">Simulações de aplicação</b>
-          <div class="stepper" role="group" aria-labelledby="lb-sim">
-            <button type="button" id="simMinus" aria-label="Menos uma simulação">−</button>
-            <output id="simOut" aria-live="polite">6</output>
-            <button type="button" id="simPlus" aria-label="Mais uma simulação">+</button>
-          </div>
-          <small>Base de 6 a 8. Acima disso entra como adicional.</small>
-        </div>
+        </article>
       </div>
-      <div class="panel scope" aria-hidden="true">
-        <h3>O escopo</h3>
-        <div class="blocks" id="blocks"></div>
-      </div>
-      <div class="panel sum">
-        <h3>Resumo</h3>
-        <ul id="sumList"></ul>
-        <div class="total"><b>Investimento</b><output id="sumTotal">Em fechamento</output></div>
-        <dl class="meta"><dt>Prazo de referência</dt><dd id="sumPrazo">Cerca de 6 semanas</dd><dt>Começa</dt><dd>Depois do contrato assinado</dd></dl>
-        <div class="pay" aria-label="Pagamento por aprovação">
-          <div><b>Assinatura</b><span>Entrada</span></div>
-          <div><b>Aprovação 2</b><span>Estratégia aprovada</span></div>
-          <div><b>Aceite final</b><span>Saldo</span></div>
+      <aside class="cart" id="cart" aria-label="Resumo do investimento">
+        <h3>Sua montagem</h3>
+        <div class="blocks" id="blocks" aria-hidden="true"></div>
+        <div class="tot">
+          <div class="row main"><div><b>Agora: nível 1</b><small id="payNote">50% na assinatura, 50% na entrega</small></div><output id="t1">R$ 0</output></div>
+          <div class="row dim"><div><b>Depois: nível 2</b><small>pagamento único</small></div><output id="t2">—</output></div>
+          <div class="row dim"><div><b>Depois: nível 3</b><small>por mês, anúncios à parte</small></div><output id="t3">—</output></div>
         </div>
-        <small style="display:block;margin-top:12px;color:var(--silver-600);font-size:13px">Divisão das parcelas a confirmar na proposta final.</small>
-      </div>
+        <p class="note" id="prazoNote">Prazo do nível 1: cerca de 6 semanas a partir do contrato.</p>
+        <a class="btn btn-gelo" href="#fechar">Mandar esta montagem</a>
+      </aside>
     </div>
   </div>
 </section>
 
-<section class="paths" id="caminhos" aria-labelledby="t-caminhos">
-  <div class="wrap in">
-    <div class="pathinfo">
-      <span class="kicker">Uma escolha de vocês</span>
-      <h2 id="t-caminhos">Refinar ou reformular o logo</h2>
-      <div class="switch" id="pathSwitch" role="group" aria-label="Escolher caminho">
-        <span class="knob" aria-hidden="true"></span>
-        <button type="button" aria-pressed="true" data-p="0">Refinar</button>
-        <button type="button" aria-pressed="false" data-p="1">Reformular</button>
-      </div>
-      <div id="pathText">
-        <p class="lead">Mantém o logo atual, com ajustes de construção e legibilidade. O sistema visual é desenhado em volta dele.</p>
-        <dl><dt>Faz sentido se</dt><dd>A marca atual é aceita e o problema é falta de padrão</dd><dt>Prazo de referência</dt><dd>Cerca de 6 semanas</dd></dl>
-      </div>
-      <p style="margin-top:22px;color:var(--silver-600);font-size:15px">A estratégia é a mesma nos dois. Se preferirem decidir depois do diagnóstico, a escolha acontece na primeira aprovação.</p>
-    </div>
-    <div class="markart" aria-hidden="true">
-      <svg viewBox="0 0 400 320">
-        <g id="artRefine">
-          <path class="g" d="M40 0 V320 M120 0 V320 M200 0 V320 M280 0 V320 M360 0 V320 M0 40 H400 M0 120 H400 M0 200 H400 M0 280 H400"/>
-          <circle class="g2" cx="200" cy="150" r="92"/>
-          <rect class="m" x="150" y="100" width="100" height="100" rx="28"/>
-          <rect x="176" y="126" width="48" height="48" rx="12" fill="#4fbfd5"/>
-          <path class="g2" d="M150 262 H250"/>
-          <text x="170" y="292">proporção</text>
-          <text x="262" y="96">respiro</text>
-        </g>
-        <g id="artReform" opacity="0" class="hand-soft">
-          <g transform="translate(30 70)"><circle class="s" cx="45" cy="45" r="44"/><path class="s" d="M22 45 C 35 30, 55 60, 68 45"/><text x="10" y="122">conceito A</text></g>
-          <g transform="translate(155 70)"><path class="s" d="M6 88 C 20 60, 30 20, 45 4 C 60 20, 70 60, 84 88 Z"/><path class="s" d="M26 60 h38"/><text x="10" y="122">conceito B</text></g>
-          <g transform="translate(280 70)"><rect class="m" x="0" y="0" width="90" height="90" rx="22"/><path d="M16 66 C 34 22, 56 22, 74 66" stroke="#4fbfd5" stroke-width="6" fill="none" stroke-linecap="round"/><text x="10" y="122">conceito C</text></g>
-          <text x="110" y="268">2 a 3 direções, escolha de uma</text>
-        </g>
-      </svg>
-    </div>
-  </div>
-</section>
+<div class="mbar" id="mbar" aria-hidden="true"><div><small>Agora: nível 1</small><b id="mT1">R$ 0</b></div><a href="#cart">Ver resumo</a></div>
 
 <section class="timeline" id="prazo" aria-labelledby="t-prazo">
   <div class="wrap">
-    <span class="kicker">Prazo de referência do caminho Refinar</span>
+    <span class="kicker">Prazo do nível 1</span>
     <h2 id="t-prazo">Cerca de seis semanas</h2>
-    <p class="lead" style="margin-top:16px">Conta a partir do contrato. Depende do envio dos materiais e do tempo de resposta em cada aprovação.</p>
-    <div class="gantt" role="img" aria-label="Semana 1: início. Semanas 1 e 2: diagnóstico e estratégia, aprovações 1 e 2. Semanas 3 e 4: identidade visual, aprovação 3. Semana 5: revisão e fechamento, aprovação 4. Semana 6: manual e entrega, aceite final.">
+    <p class="lead" style="margin-top:16px">Conta a partir do contrato. Com logo novo, somamos cerca de duas semanas. O prazo anda conforme vocês enviam os materiais e aprovam cada passo.</p>
+    <div class="gantt" role="img" aria-label="Semana 1: contrato e materiais. Semanas 1 e 2: leitura e posicionamento. Semanas 3 e 4: logo e cores. Semana 5: ajustes. Semana 6: manual e entrega.">
       <div class="gr wk" aria-hidden="true"><span class="lbl"></span><div class="row"><span>S1</span><span>S2</span><span>S3</span><span>S4</span><span>S5</span><span>S6</span></div></div>
-      <div class="gr"><span class="lbl">Início e levantamento</span><div class="row"><span></span><span></span><span></span><span></span><span></span><span></span><b class="bar" style="left:0;width:calc(100%/6 - 5px)">materiais</b></div></div>
-      <div class="gr"><span class="lbl">Diagnóstico e estratégia</span><div class="row"><span></span><span></span><span></span><span></span><span></span><span></span><b class="bar ap" style="left:0;width:calc(200%/6 - 5px)">aprovações 1 e 2</b></div></div>
-      <div class="gr"><span class="lbl">Identidade visual</span><div class="row"><span></span><span></span><span></span><span></span><span></span><span></span><b class="bar ap" style="left:calc(200%/6);width:calc(200%/6 - 5px)">aprovação 3</b></div></div>
-      <div class="gr"><span class="lbl">Revisão e fechamento</span><div class="row"><span></span><span></span><span></span><span></span><span></span><span></span><b class="bar ap" style="left:calc(400%/6);width:calc(100%/6 - 5px)">4</b></div></div>
-      <div class="gr"><span class="lbl">Manual e entrega</span><div class="row"><span></span><span></span><span></span><span></span><span></span><span></span><b class="bar ap" style="left:calc(500%/6);width:calc(100%/6 - 5px)">aceite</b></div></div>
+      <div class="gr"><span class="lbl">Contrato e materiais</span><div class="row"><span></span><span></span><span></span><span></span><span></span><span></span><b class="bar" style="left:0;width:calc(100%/6 - 5px)">materiais</b></div></div>
+      <div class="gr"><span class="lbl">Leitura e posicionamento</span><div class="row"><span></span><span></span><span></span><span></span><span></span><span></span><b class="bar ap" style="left:0;width:calc(200%/6 - 5px)">vocês aprovam</b></div></div>
+      <div class="gr"><span class="lbl">Logo e cores</span><div class="row"><span></span><span></span><span></span><span></span><span></span><span></span><b class="bar ap" style="left:calc(200%/6);width:calc(200%/6 - 5px)">vocês aprovam</b></div></div>
+      <div class="gr"><span class="lbl">Ajustes</span><div class="row"><span></span><span></span><span></span><span></span><span></span><span></span><b class="bar ap" style="left:calc(400%/6);width:calc(100%/6 - 5px)">ok</b></div></div>
+      <div class="gr"><span class="lbl">Manual e entrega</span><div class="row"><span></span><span></span><span></span><span></span><span></span><span></span><b class="bar ap" style="left:calc(500%/6);width:calc(100%/6 - 5px)">entrega</b></div></div>
     </div>
-    <div class="legend"><span><i></i>Aprovação de vocês por escrito</span></div>
-  </div>
-</section>
-
-<section class="loop dark" id="constancia" aria-labelledby="t-loop">
-  <canvas class="air-canvas" data-air="loop" aria-hidden="true"></canvas>
-  <div class="wrap in">
-    <div>
-      <span class="kicker">E depois?</span>
-      <h2 id="t-loop">A constância vem por último, e de propósito</h2>
-      <p class="lead">Quando marca e canais estiverem prontos, o marketing vira rotina: planejar, produzir, publicar, medir e ajustar, todo mês. A medida que importa são reuniões e propostas com clientes e arquitetos qualificados, não seguidores.</p>
-      <p class="note">Essa rotina é a Fase 3, com contrato próprio. A Fase 1 tem começo, meio e fim, e não vira mensalidade automaticamente.</p>
-    </div>
-    <svg class="cycle" viewBox="0 0 520 520" role="img" aria-label="Ciclo mensal: planejar, produzir, publicar, medir e ajustar">
-      <circle class="ring" cx="260" cy="260" r="180"/>
-      <g class="orbit"><circle cx="260" cy="80" r="7" fill="#4fbfd5"/><circle cx="260" cy="80" r="16" fill="#4fbfd5" opacity=".18"/></g>
-      <g class="node"><circle cx="260" cy="80" r="46"/><text x="260" y="80">Planejar</text><text class="sub" x="260" y="98">pauta do mês</text></g>
-      <g class="node"><circle cx="431" cy="204" r="46"/><text x="431" y="204">Produzir</text><text class="sub" x="431" y="222">conteúdo</text></g>
-      <g class="node"><circle cx="366" cy="406" r="46"/><text x="366" y="406">Publicar</text><text class="sub" x="366" y="424">e anunciar</text></g>
-      <g class="node"><circle cx="154" cy="406" r="46"/><text x="154" y="406">Medir</text><text class="sub" x="154" y="424">reuniões</text></g>
-      <g class="node"><circle cx="89" cy="204" r="46"/><text x="89" y="204">Ajustar</text><text class="sub" x="89" y="222">o que não foi</text></g>
-      <text class="center" x="260" y="256" fill="#fff" font-size="30" font-family="Fraunces, Georgia, serif">Fase 3</text>
-      <text class="center" x="260" y="282" fill="#8fa6b6" font-size="14" font-family="Manrope, sans-serif">ciclo mensal</text>
-    </svg>
+    <div class="legend"><span><i></i>Vocês aprovam por escrito</span></div>
   </div>
 </section>
 
@@ -712,78 +652,36 @@ footer.end a{color:#fff}
     <span class="kicker">Combinado antes de começar</span>
     <h2 id="t-regras">Como trabalhamos juntos</h2>
     <div class="acc">
-      <details><summary>O que a Real Polar fornece<i aria-hidden="true"></i></summary><div class="body"><ul><li>Arquivos originais do logo, fontes e materiais atuais</li><li>Lista de serviços, regiões atendidas e obras que podem ser mostradas</li><li>Agenda para as conversas e reuniões de aprovação</li><li>Uma pessoa com a palavra final em cada aprovação</li></ul></div></details>
-      <details><summary>Regras do projeto<i aria-hidden="true"></i></summary><div class="body"><ul><li>Aprovação sempre por escrito, com versão e data</li><li>Comentários reunidos num único documento por rodada</li><li>Prazo de resposta de cada aprovação definido em contrato</li><li>Pedido fora do escopo é orçado antes de ser feito</li><li>Se uma decisão aprovada precisar mudar, o impacto em prazo e custo é aprovado antes</li></ul></div></details>
-      <details><summary>O que não está incluído nesta fase<i aria-hidden="true"></i></summary><div class="body"><ul><li>Site, gestão de redes, posts e vídeos</li><li>Anúncios, CRM, prospecção e automações</li><li>Fotografia ou filmagem</li><li>Produção de brindes, uniformes, placas e impressos</li><li>Registro da marca no INPI</li><li>Revisões além das previstas</li></ul></div></details>
-      <details><summary>Direitos e dados<i aria-hidden="true"></i></summary><div class="body"><ul><li>Os arquivos finais passam para a Real Polar depois da quitação</li><li>Licenças pagas de fontes ou imagens, quando houver, ficam em nome da Real Polar</li><li>Fotos de obras e de clientes só com autorização</li><li>Informações das conversas tratadas conforme a LGPD</li></ul></div></details>
+      <details><summary>O que a Real Polar envia<i aria-hidden="true"></i></summary><div class="body"><ul><li>Logo original, fontes e materiais atuais</li><li>Lista de serviços, regiões atendidas e obras que podem aparecer</li><li>Uma pessoa que aprova cada passo</li></ul></div></details>
+      <details><summary>Como aprovamos<i aria-hidden="true"></i></summary><div class="body"><ul><li>Cada passo é aprovado por escrito, por mensagem ou e-mail</li><li>Os ajustes de cada passo vêm juntos numa única mensagem</li><li>Pedido fora do que foi contratado é orçado antes de ser feito</li></ul></div></details>
+      <details><summary>O que não está no nível 1<i aria-hidden="true"></i></summary><div class="body"><ul><li>Site, redes sociais, posts, vídeos e anúncios (são os níveis 2 e 3)</li><li>Fotografia ou filmagem</li><li>Impressão de brindes, uniformes, placas e papelaria (entregamos as artes prontas para a gráfica)</li><li>Registro da marca no INPI</li></ul></div></details>
+      <details><summary>Arquivos e direitos<i aria-hidden="true"></i></summary><div class="body"><ul><li>Os arquivos finais são da Real Polar depois do pagamento completo</li><li>Fontes ou imagens pagas, se houver, ficam em nome da Real Polar</li><li>Fotos de obras e de clientes só com autorização</li></ul></div></details>
     </div>
   </div>
 </section>
 
-<section class="answer" id="responder" aria-labelledby="t-resp">
+<section class="close" id="fechar" aria-labelledby="t-fechar">
   <div class="wrap in">
     <div>
-      <span class="kicker">Para fechar o valor</span>
-      <h2 id="t-resp">Quatro respostas</h2>
-      <span class="status"><i aria-hidden="true"></i>Investimento em fechamento</span>
-      <p class="lead">O valor sai por caminho, com o pagamento dividido entre as aprovações. Para chegar num número exato, sem margem para interpretação, precisamos destas confirmações.</p>
+      <span class="kicker">Próximo passo</span>
+      <h2 id="t-fechar">Mandem a montagem para a gente</h2>
+      <p class="lead" style="margin-top:16px">Copiem o resumo e mandem no WhatsApp ou e-mail. Com ele, preparamos o contrato do nível 1.</p>
       <div class="next">
-        <div><i>1</i><p><b>Vocês respondem</b><span>Aqui mesmo, e copiam para nos mandar.</span></p></div>
-        <div><i>2</i><p><b>Proposta final</b><span>Enviamos valor, prazo contratual e minuta do contrato.</span></p></div>
-        <div><i>3</i><p><b>Contrato e início</b><span>Assinatura, pagamento inicial e reunião de abertura.</span></p></div>
+        <div><i>1</i><p><b>Vocês mandam a montagem</b><span>O resumo ao lado já vai com tudo que foi escolhido.</span></p></div>
+        <div><i>2</i><p><b>Mandamos o contrato</b><span>Com o que entra, prazo e forma de pagamento.</span></p></div>
+        <div><i>3</i><p><b>Assinatura e início</b><span>Pagamento da entrada e reunião de começo.</span></p></div>
       </div>
     </div>
-    <form id="qform" onsubmit="return false">
-      <div class="q">
-        <h3>1. O logo atual</h3>
-        <p>Manter e refinar, ou avaliar um novo desenho?</p>
-        <div class="chips" data-q="Logo" data-single>
-          <button type="button" class="chip" aria-pressed="false">Manter e refinar</button>
-          <button type="button" class="chip" aria-pressed="false">Avaliar novo desenho</button>
-          <button type="button" class="chip" aria-pressed="false">Decidir depois do diagnóstico</button>
-        </div>
-      </div>
-      <div class="q">
-        <h3>2. As conversas de pesquisa</h3>
-        <p>Só com a equipe interna, ou também com arquitetos e clientes?</p>
-        <div class="chips" data-q="Pesquisa" data-single>
-          <button type="button" class="chip" aria-pressed="false">Só equipe interna</button>
-          <button type="button" class="chip" aria-pressed="false">Incluir arquitetos e clientes</button>
-        </div>
-      </div>
-      <div class="q">
-        <h3>3. Aplicações prioritárias</h3>
-        <p>Quais vocês querem ver simuladas com a marca nova? Escolham quantas quiserem.</p>
-        <div class="chips" data-q="Aplicações">
-          <button type="button" class="chip" aria-pressed="false">Proposta comercial</button>
-          <button type="button" class="chip" aria-pressed="false">Apresentação</button>
-          <button type="button" class="chip" aria-pressed="false">Cartão</button>
-          <button type="button" class="chip" aria-pressed="false">Assinatura de e-mail</button>
-          <button type="button" class="chip" aria-pressed="false">LinkedIn</button>
-          <button type="button" class="chip" aria-pressed="false">Instagram</button>
-          <button type="button" class="chip" aria-pressed="false">Placa de obra</button>
-          <button type="button" class="chip" aria-pressed="false">Uniforme</button>
-          <button type="button" class="chip" aria-pressed="false">Veículo</button>
-          <button type="button" class="chip" aria-pressed="false">Brinde</button>
-        </div>
-      </div>
-      <div class="q">
-        <h3>4. Aprovação e prazo</h3>
-        <p>Quem aprova cada etapa? Existe uma data em que a marca precisa estar pronta?</p>
-        <div class="chips" data-q="Aprovação" data-single>
-          <button type="button" class="chip" aria-pressed="false">Uma pessoa aprova tudo</button>
-          <button type="button" class="chip" aria-pressed="false">Técnico e comercial aprovam separado</button>
-        </div>
-        <label class="sr" for="qdate">Nomes e data desejada</label>
-        <input type="text" id="qdate" placeholder="Nomes de quem aprova e data desejada, se houver" />
-      </div>
-      <div class="send">
-        <button type="button" class="btn btn-navy magnet" id="copyBtn">
-          <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><rect x="6" y="6" width="10" height="11" rx="2" stroke="currentColor" stroke-width="1.8"/><path d="M4 13V5a2 2 0 0 1 2-2h7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
-          Copiar respostas</button>
-        <span class="msg" id="copyMsg" role="status"></span>
-      </div>
-    </form>
+    <div class="box">
+      <label for="who">Quem aprova pela Real Polar e alguma data importante</label>
+      <input type="text" id="who" placeholder="Ex.: Matheus aprova; precisamos da marca até março" />
+      <label>Resumo que será copiado</label>
+      <pre id="preview"></pre>
+      <button type="button" class="btn btn-navy magnet" id="copyBtn">
+        <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><rect x="6" y="6" width="10" height="11" rx="2" stroke="currentColor" stroke-width="1.8"/><path d="M4 13V5a2 2 0 0 1 2-2h7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+        Copiar resumo</button>
+      <p class="msg" id="copyMsg" role="status"></p>
+    </div>
   </div>
 </section>
 
@@ -791,8 +689,8 @@ footer.end a{color:#fff}
 
 <footer class="end">
   <div class="wrap in">
-    <span>Proposta da Lokat para a Real Polar. Versão de trabalho, sujeita a confirmação. Não é contrato.</span>
-    <a href="imprimir/">Versão em A4 para imprimir ou salvar em PDF</a>
+    <span>Proposta da Lokat para a Real Polar. Valores válidos por 30 dias. Não é contrato.</span>
+    <a href="imprimir/">Versão em A4 para imprimir</a>
   </div>
 </footer>
 
@@ -800,18 +698,33 @@ footer.end a{color:#fff}
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
 <script>
 /*
-  VALORES DA FASE 1: preencher quando o preço estiver calculado.
-  Enquanto um valor for null, a página mostra "em fechamento".
-  Valores em reais, sem centavos.
+  TABELA DE VALORES (edite aqui). Reais, sem centavos.
+  Nível 1 é obrigatório (um dos caminhos). Níveis 2 e 3 são opcionais e contratados depois.
 */
-var VALORES = {
-  diagnostico: null,
-  estrategia: null,
-  identidadeRefinar: null,
-  identidadeReformular: null,
-  manual: null,
-  pesquisaExterna: null,
-  simulacaoExtra: null   /* por simulação acima de 8 */
+var PRECOS = {
+  fundacao: [
+    {id:"organizar", n:"Organizar a marca atual", d:"Mantemos o logo de vocês e ajustamos o que precisa.", v:3500, prazo:"cerca de 6 semanas",
+     inc:["Leitura da marca e da concorrência","Posicionamento e jeito de falar","Logo ajustado em todas as versões","Cores e fontes","Manual da marca"]},
+    {id:"nova", n:"Criar uma marca nova", d:"Tudo do outro caminho, com um logo novo.", v:4190, prazo:"cerca de 8 semanas",
+     inc:["Tudo de “organizar a marca”","3 propostas de logo","Escolha de uma e ajustes"]}
+  ],
+  pecas: [
+    {id:"papelaria", n:"Kit papelaria", d:"Cartão de visita, papel timbrado, assinatura de e-mail e capa de proposta.", v:420},
+    {id:"apresentacao", n:"Apresentação da empresa", d:"Modelo de slides com a marca nova, para reuniões e propostas.", v:600},
+    {id:"obra", n:"Kit obra", d:"Artes de uniforme, placa de obra e adesivo de veículo, prontas para a gráfica.", v:360}
+  ],
+  estrutura: [
+    {id:"redes", n:"Instagram e LinkedIn no padrão", d:"Foto de perfil, capas, destaques, textos da bio e 9 posts de abertura.", v:990},
+    {id:"modelos", n:"Modelos de post editáveis", d:"12 modelos no Canva para a equipe publicar sem depender de designer.", v:840},
+    {id:"site", n:"Site novo", d:"Até 5 páginas com a marca nova, funcionando bem no celular.", v:2190}
+  ],
+  constancia: [
+    {id:"nenhum", n:"Ainda não", d:"Decidimos depois da marca e dos canais.", v:0},
+    {id:"economico", n:"Econômico", d:"Publicações enxutas com o material que vocês enviam e anúncios em formato simples.", v:1280},
+    {id:"essencial", n:"Essencial", d:"Planejamento do mês, artes da equipe, roteiro e edição de vídeos e gestão de anúncios.", v:2100},
+    {id:"ampliado", n:"Presença ampliada", d:"Tudo do Essencial, com gestão completa dos anúncios e do perfil da empresa no Google.", v:3200}
+  ],
+  diaria: 1200
 };
 </script>
 <script>
@@ -823,51 +736,40 @@ var VALORES = {
   var hasGsap=!!(window.gsap&&window.ScrollTrigger);
   var anim=hasGsap&&!reduce;
   if(!anim) document.documentElement.classList.add("no-anim");
+  function brl(v){return "R$ "+Math.round(v).toLocaleString("pt-BR")}
+  var P=PRECOS;
 
-  /* AR: campo de partículas que flui e desvia do cursor */
+  /* AR */
   function Air(canvas,opt){
-    var ctx=canvas.getContext("2d"),W=0,H=0,dpr=Math.min(window.devicePixelRatio||1,2),parts=[],t=0,run=false,raf=0;
-    var mouse={x:-9999,y:-9999};
-    opt=opt||{};
+    var ctx=canvas.getContext("2d"),W=0,H=0,dpr=Math.min(window.devicePixelRatio||1,2),parts=[],t=0,run=false,raf=0,mouse={x:-9999,y:-9999};
     var density=opt.density||7000,speed=opt.speed||1,dir=opt.dir||0,color=opt.color||"79,191,213",swirl=opt.swirl||0;
     function spawn(any){return {x:any?Math.random()*W:-10,y:Math.random()*H,life:120+Math.random()*220,age:0,w:.6+Math.random()*1.3}}
-    function size(){
-      var r=canvas.getBoundingClientRect();W=r.width;H=r.height;
-      if(!W||!H) return;
-      canvas.width=W*dpr;canvas.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);
-      var n=Math.min(900,Math.round(W*H/density));
-      parts=[];for(var i=0;i<n;i++) parts.push(spawn(true));
-    }
+    function size(){var r=canvas.getBoundingClientRect();W=r.width;H=r.height;if(!W||!H) return;canvas.width=W*dpr;canvas.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);var n=Math.min(900,Math.round(W*H/density));parts=[];for(var i=0;i<n;i++) parts.push(spawn(true))}
     function field(x,y){
       if(swirl){var cx=W*opt.cx,cy=H*opt.cy,dx=x-cx,dy=y-cy;return Math.atan2(dy,dx)+Math.PI/2+Math.sin(t*.4+Math.sqrt(dx*dx+dy*dy)*.01)*.35}
       return dir+Math.sin(x*.0035+t*.6)*.7+Math.cos(y*.004-t*.45)*.6+Math.sin((x+y)*.0012+t*.2)*.4;
     }
     function step(){
       t+=.008*speed;
-      ctx.globalCompositeOperation="destination-out";
-      ctx.fillStyle="rgba(0,0,0,.075)";ctx.fillRect(0,0,W,H);
+      ctx.globalCompositeOperation="destination-out";ctx.fillStyle="rgba(0,0,0,.075)";ctx.fillRect(0,0,W,H);
       ctx.globalCompositeOperation="lighter";
       for(var i=0;i<parts.length;i++){
-        var p=parts[i],a=field(p.x,p.y),vx=Math.cos(a)*1.3*speed,vy=Math.sin(a)*1.3*speed;
-        var dx=p.x-mouse.x,dy=p.y-mouse.y,d2=dx*dx+dy*dy;
+        var p=parts[i],a=field(p.x,p.y),vx=Math.cos(a)*1.3*speed,vy=Math.sin(a)*1.3*speed,dx=p.x-mouse.x,dy=p.y-mouse.y,d2=dx*dx+dy*dy;
         if(d2<18000){var f=(18000-d2)/18000,d=Math.sqrt(d2+1);vx+=dx/d*f*3.2;vy+=dy/d*f*3.2}
         var nx=p.x+vx,ny=p.y+vy,al=Math.sin(Math.PI*p.age/p.life)*.55;
-        ctx.strokeStyle="rgba("+color+","+al.toFixed(3)+")";ctx.lineWidth=p.w;
-        ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.lineTo(nx,ny);ctx.stroke();
+        ctx.strokeStyle="rgba("+color+","+al.toFixed(3)+")";ctx.lineWidth=p.w;ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.lineTo(nx,ny);ctx.stroke();
         p.x=nx;p.y=ny;p.age++;
         if(p.age>p.life||p.x<-20||p.x>W+20||p.y<-20||p.y>H+20) parts[i]=spawn(Math.random()<.6);
       }
     }
     function loop(){step();if(run) raf=requestAnimationFrame(loop)}
-    function start(){if(!run){run=true;raf=requestAnimationFrame(loop)}}
-    function stop(){run=false;cancelAnimationFrame(raf)}
     size();
     window.addEventListener("resize",function(){clearTimeout(canvas._rt);canvas._rt=setTimeout(size,200)});
     var host=canvas.parentElement;
     host.addEventListener("pointermove",function(e){var r=canvas.getBoundingClientRect();mouse.x=e.clientX-r.left;mouse.y=e.clientY-r.top});
     host.addEventListener("pointerleave",function(){mouse.x=mouse.y=-9999});
     if(reduce){for(var k=0;k<140;k++) step();return}
-    new IntersectionObserver(function(es){es[0].isIntersecting?start():stop()}).observe(canvas);
+    new IntersectionObserver(function(es){if(es[0].isIntersecting){if(!run){run=true;raf=requestAnimationFrame(loop)}}else{run=false;cancelAnimationFrame(raf)}}).observe(canvas);
   }
   $$(".air-canvas").forEach(function(c){
     var k=c.dataset.air;
@@ -875,25 +777,29 @@ var VALORES = {
     if(k==="levels") Air(c,{density:9000,speed:.7,dir:-.4,color:"120,170,200"});
     if(k==="loop") Air(c,{density:6500,speed:.8,swirl:1,cx:.72,cy:.5});
   });
-
-  /* traço à mão: o ruído do filtro respira */
   if(!reduce){
     var seeds=[2,3,4,5],si=0,n1=$("#handNoise"),n2=$("#handNoise2");
     setInterval(function(){si=(si+1)%seeds.length;n1.setAttribute("seed",seeds[si]);n2.setAttribute("seed",seeds[(si+2)%4])},220);
   }
 
-  /* DADOS */
+  /* "a partir de" nos níveis */
+  var minOf=function(a){return Math.min.apply(null,a.filter(function(x){return x.v>0}).map(function(x){return x.v}))};
+  $('[data-from="1"]').innerHTML="a partir de "+brl(minOf(P.fundacao))+"<small>pagamento único</small>";
+  $('[data-from="2"]').innerHTML="itens a partir de "+brl(minOf(P.estrutura))+"<small>pagamento único</small>";
+  $('[data-from="3"]').innerHTML="a partir de "+brl(minOf(P.constancia))+"<small>por mês</small>";
+
+  /* PASSOS */
   var STEPS=[
-    {dur:"Antes de tudo",t:"Contrato assinado",d:"Proposta aprovada, contrato assinado, pagamento inicial e responsáveis definidos dos dois lados. Sem isso, nada começa.",
-     f:[["Vocês fornecem","Quem aprova cada etapa e quem responde pelo projeto"],["Vocês recebem","Contrato com escopo, prazos e regras de mudança"]],ap:"Libera o início",pic:"contract"},
-    {dur:"Semanas 1 e 2",t:"Diagnóstico",d:"Levantamos os arquivos e materiais atuais, conversamos com a equipe, comparamos a comunicação de outras empresas do setor e revisamos as afirmações do site.",
-     f:[["Vocês fornecem","Logo original, fontes, fotos de obra, lista de serviços e regiões"],["Vocês recebem","Relatório com o que preservar, o que corrigir e a recomendação de refinar ou reformular o logo"]],ap:"Aprovação 1",pic:"diag"},
-    {dur:"Semana 2",t:"Estratégia e linguagem",d:"Definimos para quem a Real Polar fala primeiro, o que promete, qual prova sustenta cada promessa e como a marca fala com arquitetos, clientes residenciais e empresas.",
-     f:[["Vocês fornecem","Uma reunião de escolha entre 2 ou 3 caminhos de posicionamento"],["Vocês recebem","Plataforma de marca e guia de linguagem"]],ap:"Aprovação 2",pic:"strat"},
-    {dur:"Semanas 3 a 5",t:"Identidade visual",d:"Apresentamos direções visuais, vocês escolhem uma, e refinamos. Testamos em tamanho pequeno, em uma cor só, no celular e na impressão.",
-     f:[["Vocês fornecem","Escolha da direção e comentários reunidos num documento"],["Vocês recebem","Logo e versões, cores, tipografia e elementos de apoio"]],ap:"Aprovações 3 e 4",pic:"ident"},
-    {dur:"Semana 6",t:"Entrega",d:"Manual de marca, biblioteca de arquivos organizada e simulações de aplicação. Uma reunião de transferência fecha a fase.",
-     f:[["Vocês fornecem","Presença de quem aprova na reunião final"],["Vocês recebem","Tudo pronto para os fornecedores das próximas fases"]],ap:"Aceite final",pic:"deliv"}
+    {dur:"Antes de tudo",t:"Contrato assinado",d:"Vocês aprovam a proposta, assinamos o contrato e combinamos quem aprova cada passo. Sem isso, nada começa.",
+     f:[["Vocês enviam","Nome de quem aprova e a entrada"],["Vocês recebem","Contrato com o que entra, prazo e pagamento"]],ap:"Começamos",pic:"contract"},
+    {dur:"Semanas 1 e 2",t:"Leitura da marca",d:"Olhamos tudo o que a Real Polar já tem: logo, site, redes, fotos e propostas. Comparamos com empresas do setor e conversamos com vocês.",
+     f:[["Vocês enviam","Logo original, fotos de obra, serviços e regiões"],["Vocês recebem","O que manter, o que corrigir e o que falta"]],ap:"Vocês aprovam a leitura",pic:"diag"},
+    {dur:"Semana 2",t:"Posicionamento",d:"Definimos para quem a Real Polar fala primeiro, o que ela promete, o que comprova isso e o jeito de falar com cada tipo de cliente.",
+     f:[["Vocês fazem","Uma reunião para escolher o caminho"],["Vocês recebem","O posicionamento e o guia de como falar"]],ap:"Vocês aprovam o posicionamento",pic:"strat"},
+    {dur:"Semanas 3 a 5",t:"Logo e cores",d:"Ajustamos o logo atual ou mostramos propostas de logo novo. Depois vêm as cores, as fontes e os testes em tamanho pequeno, no celular e impresso.",
+     f:[["Vocês fazem","A escolha e os ajustes numa única mensagem"],["Vocês recebem","Logo em todas as versões, cores e fontes"]],ap:"Vocês aprovam o visual",pic:"ident"},
+    {dur:"Semana 6",t:"Entrega",d:"Entregamos o manual da marca e todos os arquivos organizados. Se escolheram peças prontas, elas vêm junto. Uma reunião fecha o nível 1.",
+     f:[["Vocês fazem","A reunião final com quem aprova"],["Vocês recebem","Tudo pronto para os próximos níveis"]],ap:"Nível 1 concluído",pic:"deliv"}
   ];
   var PICS={
     contract:'<svg viewBox="0 0 320 240" class="hand-soft"><path class="nf" d="M96 24 C 96 20, 224 20, 224 24 L 226 206 C 226 212, 98 212, 96 206 Z"/><path class="lt draw" d="M116 58 C 150 56, 180 60, 204 58 M116 80 C 150 78, 180 82, 204 80 M116 102 C 140 100, 160 104, 184 102"/><path class="ac draw" d="M118 176 C 128 160, 138 186, 150 172 S 168 158, 176 174 S 190 176, 204 164"/><circle class="acf" cx="230" cy="56" r="18"/><path d="M222 56 l6 6 l10 -12" stroke="#0b2132" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>',
@@ -902,41 +808,17 @@ var VALORES = {
     ident:'<svg viewBox="0 0 320 240" class="hand-soft"><rect class="nf" x="30" y="38" width="84" height="84" rx="24"/><rect x="54" y="62" width="36" height="36" rx="10" fill="#4fbfd5"/><circle cx="148" cy="56" r="17" fill="#0b2132" stroke="#55809b"/><circle cx="188" cy="56" r="17" fill="#4fbfd5"/><circle cx="228" cy="56" r="17" fill="#d5dfe6"/><circle cx="268" cy="56" r="17" fill="#fff"/><text x="136" y="112" font-size="34" style="font-style:normal" fill="#fff">Aa</text><path class="lt" d="M196 98 C 230 96, 250 100, 282 98 M196 112 C 220 110, 240 114, 262 112"/><path class="ac draw" d="M36 196 C 76 140, 116 140, 156 196 S 236 252, 284 190"/></svg>',
     deliv:'<svg viewBox="0 0 320 240" class="hand-soft"><path class="st" d="M40 74 C 60 72, 100 72, 120 74 L 134 90 C 180 88, 240 88, 282 90 V 206 C 200 210, 100 210, 40 206 Z"/><rect class="nf" x="62" y="40" width="108" height="138" rx="10" transform="rotate(-7 116 109)"/><rect class="nf" x="150" y="36" width="108" height="138" rx="10" transform="rotate(6 204 105)"/><path class="ac draw" d="M118 160 C 128 170, 138 180, 148 186 C 168 160, 188 140, 208 124"/></svg>'
   };
-  var DL={
-    d:[["Levantamento dos arquivos e materiais atuais","1","PDF e planilha","1"],["Conversas com a equipe","3 a 4, online","Resumo em PDF","Não se aplica"],["Conversas com arquitetos ou clientes","Opcional *","Resumo sem identificar pessoas","Não se aplica"],["Comparação com outras empresas do setor","5 a 6 empresas","PDF","1"],["Revisão das afirmações do site","1 quadro","Planilha","1"],["Relatório de diagnóstico","1, com reunião","PDF","1"]],
-    e:[["Caminhos de posicionamento","2 a 3, escolha de 1","PDF, com reunião","Não se aplica"],["Plataforma de marca","1","PDF","2"],["Quadro de promessas e provas","1","Planilha","Junto com a plataforma"],["Guia de linguagem","1, para 3 públicos","PDF","2"],["Frase de assinatura da marca","3 opções, 1 aprovada","No guia","Junto com o guia"]],
-    v:[["Direções visuais","2 a 3, conforme o caminho","PDF, com reunião","Não se aplica"],["Logo e versões","Horizontal, vertical, reduzida, uma cor e negativo","SVG, PDF, PNG e editável","2"],["Cores e tipografia","1 sistema","Para tela e impressão","Junto com o logo"],["Elementos de apoio","Grade, padrão gráfico, ícones e regra de foto","SVG e editável","Junto com o logo"]],
-    m:[["Manual de marca","1, extensão *","PDF","1"],["Simulações de aplicação","6 a 8 *","PDF e PNG","Junto com o manual"],["Biblioteca final de arquivos","1 pasta organizada","Pasta compartilhada","Não se aplica"],["Reunião de transferência","1, até 90 minutos","Online","Não se aplica"]]
-  };
-  var PATHS=[
-    {t:"Mantém o logo atual, com ajustes de construção e legibilidade. O sistema visual é desenhado em volta dele.",fit:"A marca atual é aceita e o problema é falta de padrão",prazo:"Cerca de 6 semanas"},
-    {t:"Explora novos desenhos de logo e símbolo, a partir do diagnóstico e do posicionamento aprovados.",fit:"O diagnóstico mostrar que o logo atual limita o posicionamento",prazo:"A confirmar"}
-  ];
-
   function fadeSwap(el,html,cb){
     if(!anim){el.innerHTML=html;cb&&cb();return}
-    gsap.to(el,{autoAlpha:0,y:10,duration:.2,ease:"power1.in",onComplete:function(){
-      el.innerHTML=html;cb&&cb();
-      gsap.fromTo(el,{autoAlpha:0,y:-10},{autoAlpha:1,y:0,duration:.5,ease:"power3.out"});
-    }});
+    gsap.to(el,{autoAlpha:0,y:10,duration:.2,ease:"power1.in",onComplete:function(){el.innerHTML=html;cb&&cb();gsap.fromTo(el,{autoAlpha:0,y:-10},{autoAlpha:1,y:0,duration:.5,ease:"power3.out"})}});
   }
   function drawPaths(scope,delay){
     if(!anim) return;
-    $$(".draw",scope).forEach(function(p,i){
-      var L=p.getTotalLength?p.getTotalLength():300;
-      gsap.fromTo(p,{strokeDasharray:L,strokeDashoffset:L},{strokeDashoffset:0,duration:1.2,delay:(delay||0)+i*.08,ease:"power2.inOut"});
-    });
+    $$(".draw",scope).forEach(function(p,i){var L=p.getTotalLength?p.getTotalLength():300;gsap.fromTo(p,{strokeDasharray:L,strokeDashoffset:L},{strokeDashoffset:0,duration:1.2,delay:(delay||0)+i*.08,ease:"power2.inOut"})});
   }
-  function brl(v){return "R$ "+Math.round(v).toLocaleString("pt-BR")}
-
-  /* ETAPAS */
   var cur=0,stps=$$(".stp"),txt=$("#stageTxt"),pic=$("#stagePic"),wire=$("#wireFg"),wireL=wire.getTotalLength();
   wire.style.strokeDasharray=wireL;wire.style.strokeDashoffset=wireL;
-  function stepHTML(s){
-    return '<span class="dur">'+s.dur+'</span><h3>'+s.t+'</h3><p>'+s.d+'</p><div class="facts">'+
-      s.f.map(function(x){return '<div><b>'+x[0]+'</b><span>'+x[1]+'</span></div>'}).join("")+
-      '</div><span class="approval"><i>✓</i>'+s.ap+'</span>';
-  }
+  function stepHTML(s){return '<span class="dur">'+s.dur+'</span><h3>'+s.t+'</h3><p>'+s.d+'</p><div class="facts">'+s.f.map(function(x){return '<div><b>'+x[0]+'</b><span>'+x[1]+'</span></div>'}).join("")+'</div><span class="approval"><i>✓</i>'+s.ap+'</span>'}
   function setStep(i,first){
     cur=Math.max(0,Math.min(STEPS.length-1,i));
     stps.forEach(function(b,k){b.setAttribute("aria-selected",k===cur?"true":"false");b.classList.toggle("done",k<cur);b.tabIndex=k===cur?0:-1});
@@ -944,8 +826,7 @@ var VALORES = {
     $("#prevStep").disabled=cur===0;$("#nextStep").disabled=cur===STEPS.length-1;
     if(anim&&!first) gsap.fromTo(stps[cur].querySelector(".dot"),{scale:.8},{scale:1,duration:.7,ease:"elastic.out(1,.45)"});
     if(first){txt.innerHTML=stepHTML(STEPS[cur]);pic.innerHTML=PICS[STEPS[cur].pic];return}
-    fadeSwap(txt,stepHTML(STEPS[cur]));
-    fadeSwap(pic,PICS[STEPS[cur].pic],function(){drawPaths(pic,.15)});
+    fadeSwap(txt,stepHTML(STEPS[cur]));fadeSwap(pic,PICS[STEPS[cur].pic],function(){drawPaths(pic,.15)});
   }
   stps.forEach(function(b){b.addEventListener("click",function(){setStep(+b.dataset.i)})});
   $(".track").addEventListener("keydown",function(e){
@@ -956,126 +837,90 @@ var VALORES = {
   $("#nextStep").addEventListener("click",function(){setStep(cur+1)});
   setStep(0,true);
 
-  /* ENTREGAS */
-  var dlList=$("#dlList"),dlTabs=$$("#dlTabs .chip");
-  function dlHTML(g){
-    return DL[g].map(function(r){
-      var q=r[1].replace(" *",' <span class="tbc">a confirmar</span>');
-      return '<div class="dli"><b>'+r[0]+'</b><dl><dt>Quantidade</dt><dd>'+q+'</dd><dt>Formato</dt><dd>'+r[2]+'</dd><dt>Revisões</dt><dd>'+r[3]+'</dd></dl></div>';
-    }).join("");
+  /* MONTAGEM */
+  var S={f:"organizar",fx:{},e:{},c:"nenhum",cap:0};
+  var CHECK='<svg viewBox="0 0 16 16" fill="none"><path d="M3.5 8.5l3 3 6-7" stroke="#0b2132" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  function optHTML(o,type,group,unit){
+    var inc=o.inc?'<ul class="inc">'+o.inc.map(function(x){return '<li>'+x+'</li>'}).join("")+'</ul>':"";
+    var pr=o.v?brl(o.v)+(unit?'<small>'+unit+'</small>':''):'<small>sem custo agora</small>';
+    if(o.prazo) pr=brl(o.v)+'<small>'+o.prazo+'</small>';
+    return '<button type="button" class="opt '+(type==="check"?"check":"")+'" role="'+(type==="check"?"checkbox":"radio")+'" aria-checked="false" data-g="'+group+'" data-id="'+o.id+'">'+
+      '<span class="mark">'+CHECK+'</span><span><b>'+o.n+'</b><span class="d">'+o.d+'</span>'+inc+'</span><span class="pr">'+pr+'</span></button>';
   }
-  function setDl(g,first){
-    dlTabs.forEach(function(b){b.setAttribute("aria-selected",b.dataset.g===g?"true":"false")});
-    dlList.innerHTML=dlHTML(g);
-    if(!first&&anim) gsap.from(dlList.children,{y:24,autoAlpha:0,rotation:function(){return gsap.utils.random(-2,2)},duration:.55,stagger:.05,ease:"power3.out"});
+  $("#optF").innerHTML=P.fundacao.map(function(o){return optHTML(o,"radio","f")}).join("");
+  $("#optFx").innerHTML=P.pecas.map(function(o){return optHTML(o,"check","fx")}).join("");
+  $("#optE").innerHTML=P.estrutura.map(function(o){return optHTML(o,"check","e")}).join("");
+  $("#optC").innerHTML=P.constancia.map(function(o){return optHTML(o,"radio","c","por mês")}).join("");
+  function syncOpts(){
+    $$(".opt").forEach(function(b){
+      var g=b.dataset.g,id=b.dataset.id,on=(g==="f"&&S.f===id)||(g==="c"&&S.c===id)||(g==="fx"&&S.fx[id])||(g==="e"&&S.e[id]);
+      b.setAttribute("aria-checked",on?"true":"false");
+    });
   }
-  dlTabs.forEach(function(b){b.addEventListener("click",function(){setDl(b.dataset.g)})});
-  setDl("d",true);
-
-  /* MONTAGEM + CAMINHOS (estado compartilhado) */
-  var S={path:0,res:0,sim:6};
-  function segSet(seg,v){
-    var bs=$$("button",seg),knob=$(".knob",seg),b=bs[v];
-    bs.forEach(function(x,k){x.setAttribute("aria-pressed",k===v?"true":"false")});
-    knob.style.width=b.offsetWidth+"px";knob.style.transform="translateX("+(b.offsetLeft-4)+"px)";
+  $$(".opt").forEach(function(b){b.addEventListener("click",function(){
+    var g=b.dataset.g,id=b.dataset.id;
+    if(g==="f") S.f=id; else if(g==="c") S.c=id; else S[g][id]=!S[g][id];
+    syncOpts();render();
+    if(anim) gsap.fromTo(b,{scale:.97},{scale:1,duration:.5,ease:"elastic.out(1,.5)"});
+  })});
+  function find(list,id){for(var i=0;i<list.length;i++) if(list[i].id===id) return list[i]}
+  function items(){
+    var f=find(P.fundacao,S.f),a=[{k:"f-"+f.id,lv:1,n:f.n,v:f.v}];
+    P.pecas.forEach(function(o){if(S.fx[o.id]) a.push({k:"fx-"+o.id,lv:1,n:o.n,v:o.v})});
+    P.estrutura.forEach(function(o){if(S.e[o.id]) a.push({k:"e-"+o.id,lv:2,n:o.n,v:o.v})});
+    var c=find(P.constancia,S.c);
+    if(c&&c.v) a.push({k:"c-"+c.id,lv:3,n:"Plano "+c.n,v:c.v,m:1});
+    if(S.cap) a.push({k:"cap"+S.cap,lv:3,n:S.cap+(S.cap>1?" diárias":" diária")+" de gravação",v:S.cap*P.diaria,m:1});
+    return a;
   }
-  function blocksData(){
-    var b=[
-      {k:"base",cls:"ground",n:"Contrato assinado",s:"início"},
-      {k:"diag",cls:"base",n:"Diagnóstico",s:"semanas 1 e 2"},
-      {k:"estr",cls:"base",n:"Estratégia e linguagem",s:"semana 2"},
-      {k:"ident"+S.path,cls:"base",n:S.path?"Identidade: reformular":"Identidade: refinar",s:S.path?"a confirmar":"semanas 3 a 5"},
-      {k:"manual"+S.sim,cls:"base",n:"Manual e "+S.sim+" simulações",s:"semana 6"}
-    ];
-    if(S.res) b.splice(2,0,{k:"res",cls:"opt",n:"Conversas externas",s:"opcional"});
-    return b;
-  }
-  var prevKeys=[];
-  function renderBlocks(){
-    var host=$("#blocks"),data=blocksData(),first=!prevKeys.length;
-    host.innerHTML=data.map(function(d){return '<div class="blk '+d.cls+'">'+d.n+'<span>'+d.s+'</span></div>'}).join("");
-    if(anim){
-      $$(".blk",host).forEach(function(el,i){
-        if(prevKeys.indexOf(data[i].k)===-1){
-          gsap.fromTo(el,{y:-180,autoAlpha:0,rotation:gsap.utils.random(-6,6)},{y:0,autoAlpha:1,rotation:0,duration:.9,ease:"bounce.out",delay:first?i*.14:0});
-        }
+  var prevKeys=null;
+  function renderBlocks(a){
+    var host=$("#blocks");
+    host.innerHTML='<div class="blk ground">Contrato do nível 1<span>início</span></div>'+a.map(function(x){return '<div class="blk l'+x.lv+'" data-k="'+x.k+'">'+x.n+'<span>'+brl(x.v)+(x.m?"/mês":"")+'</span></div>'}).join("");
+    if(anim&&prevKeys){
+      $$(".blk[data-k]",host).forEach(function(el){
+        if(prevKeys.indexOf(el.dataset.k)===-1) gsap.fromTo(el,{y:-120,autoAlpha:0,rotation:gsap.utils.random(-5,5)},{y:0,autoAlpha:1,rotation:0,duration:.8,ease:"bounce.out"});
       });
     }
-    prevKeys=data.map(function(d){return d.k});
+    prevKeys=a.map(function(x){return x.k});
   }
-  function renderSum(){
-    var V=VALORES,rows=[
-      ["Diagnóstico",V.diagnostico],
-      ["Estratégia e linguagem",V.estrategia],
-      [S.path?"Identidade visual (reformular)":"Identidade visual (refinar)",S.path?V.identidadeReformular:V.identidadeRefinar],
-      ["Manual e simulações",V.manual]
-    ];
-    if(S.res) rows.push(["Conversas com arquitetos e clientes",V.pesquisaExterna]);
-    var extra=Math.max(0,S.sim-8);
-    if(extra) rows.push([extra+(extra>1?" simulações adicionais":" simulação adicional"),V.simulacaoExtra==null?null:V.simulacaoExtra*extra]);
-    var all=rows.every(function(r){return typeof r[1]==="number"});
-    $("#sumList").innerHTML=rows.map(function(r){return '<li><span>'+r[0]+'</span><span>'+(typeof r[1]==="number"?brl(r[1]):"em fechamento")+'</span></li>'}).join("");
-    var tot=$("#sumTotal");tot.textContent=all?brl(rows.reduce(function(a,r){return a+r[1]},0)):"Em fechamento";tot.classList.toggle("tbd",!all);
-    $("#sumPrazo").textContent=S.path?"A confirmar":(S.res?"Cerca de 6 semanas, podendo somar tempo pelas conversas externas":"Cerca de 6 semanas");
-    if(anim) gsap.fromTo("#sumList li",{autoAlpha:.3,x:-6},{autoAlpha:1,x:0,duration:.35,stagger:.03});
+  function countTo(el,val,suffix){
+    var txtv=val?brl(val)+(suffix||""):"—";
+    if(!anim||!val){el.textContent=txtv;return}
+    var o={v:el._v||0};
+    gsap.to(o,{v:val,duration:.6,ease:"power2.out",onUpdate:function(){el.textContent=brl(o.v)+(suffix||"")},onComplete:function(){el._v=val}});
   }
-  var built=false;
-  function refreshBuilder(){if(built) renderBlocks();renderSum()}
-  function setPath(p){
-    S.path=p;segSet($("#segPath"),p);
-    $$("#pathSwitch button").forEach(function(x,k){x.setAttribute("aria-pressed",k===p?"true":"false")});
-    $("#pathSwitch").classList.toggle("r",p===1);
-    var d=PATHS[p];
-    fadeSwap($("#pathText"),'<p class="lead">'+d.t+'</p><dl><dt>Faz sentido se</dt><dd>'+d.fit+'</dd><dt>Prazo de referência</dt><dd>'+d.prazo+'</dd></dl>');
-    var a=$("#artRefine"),r=$("#artReform");
-    if(anim){
-      gsap.to(p?a:r,{autoAlpha:0,scale:.95,transformOrigin:"50% 50%",duration:.35});
-      gsap.fromTo(p?r:a,{autoAlpha:0,scale:1.05,transformOrigin:"50% 50%"},{autoAlpha:1,scale:1,duration:.6,delay:.15,ease:"power3.out"});
-      if(p) gsap.from("#artReform > g",{y:24,rotation:function(){return gsap.utils.random(-8,8)},stagger:.1,duration:.7,delay:.2,ease:"back.out(1.8)"});
-    }else{a.style.opacity=p?0:1;r.style.opacity=p?1:0}
-    refreshBuilder();
+  function render(){
+    var a=items(),t1=0,t2=0,t3=0;
+    a.forEach(function(x){if(x.lv===1) t1+=x.v; else if(x.lv===2) t2+=x.v; else t3+=x.v});
+    renderBlocks(a);
+    countTo($("#t1"),t1);countTo($("#t2"),t2);countTo($("#t3"),t3,"/mês");
+    $("#mT1").textContent=brl(t1);
+    $("#payNote").textContent="50% na assinatura ("+brl(t1/2)+"), 50% na entrega";
+    $("#prazoNote").textContent="Prazo do nível 1: "+find(P.fundacao,S.f).prazo+" a partir do contrato.";
+    var who=$("#who").value.trim();
+    var lines=["Montagem da Real Polar (proposta Lokat)","","AGORA, nível 1: "+brl(t1)+" (50% na assinatura, 50% na entrega)"];
+    a.filter(function(x){return x.lv===1}).forEach(function(x){lines.push("  - "+x.n+": "+brl(x.v))});
+    if(t2){lines.push("","DEPOIS, nível 2: "+brl(t2));a.filter(function(x){return x.lv===2}).forEach(function(x){lines.push("  - "+x.n+": "+brl(x.v))})}
+    if(t3){lines.push("","DEPOIS, nível 3: "+brl(t3)+"/mês (anúncios pagos à parte)");a.filter(function(x){return x.lv===3}).forEach(function(x){lines.push("  - "+x.n+": "+brl(x.v)+"/mês")})}
+    if(who) lines.push("","Quem aprova e datas: "+who);
+    $("#preview").textContent=lines.join("\n");
   }
-  $$("#segPath button").forEach(function(b){b.addEventListener("click",function(){setPath(+b.dataset.v)})});
-  $$("#pathSwitch button").forEach(function(b){b.addEventListener("click",function(){setPath(+b.dataset.p)})});
-  $$("#segRes button").forEach(function(b){b.addEventListener("click",function(){S.res=+b.dataset.v;segSet($("#segRes"),S.res);refreshBuilder()})});
-  function setSim(n){S.sim=Math.max(6,Math.min(12,n));$("#simOut").textContent=S.sim;$("#simMinus").disabled=S.sim<=6;$("#simPlus").disabled=S.sim>=12;refreshBuilder()}
-  $("#simMinus").addEventListener("click",function(){setSim(S.sim-1)});
-  $("#simPlus").addEventListener("click",function(){setSim(S.sim+1)});
-  function initSegs(){segSet($("#segPath"),S.path);segSet($("#segRes"),S.res)}
-  initSegs();window.addEventListener("resize",initSegs);
-  if(document.fonts&&document.fonts.ready) document.fonts.ready.then(initSegs);
-  $("#simMinus").disabled=true;
-  renderSum();
-  function buildFirst(){if(built) return;built=true;renderBlocks()}
-  if(anim){var ioB=new IntersectionObserver(function(es){if(es[0].isIntersecting){ioB.disconnect();buildFirst()}},{rootMargin:"0px 0px -20% 0px"});ioB.observe($(".scope"))}
-  else buildFirst();
-
-  /* PERGUNTAS */
-  $$("#qform .chips").forEach(function(g){
-    var single=g.hasAttribute("data-single");
-    $$(".chip",g).forEach(function(c){c.addEventListener("click",function(){
-      var on=c.getAttribute("aria-pressed")==="true";
-      if(single) $$(".chip",g).forEach(function(x){x.setAttribute("aria-pressed","false")});
-      c.setAttribute("aria-pressed",on?"false":"true");
-      if(anim) gsap.fromTo(c,{scale:.92},{scale:1,duration:.5,ease:"elastic.out(1,.5)"});
-    })});
-  });
+  function setCap(n){S.cap=Math.max(0,Math.min(4,n));$("#capOut").textContent=S.cap;$("#capMinus").disabled=S.cap<=0;$("#capPlus").disabled=S.cap>=4;render()}
+  $("#capMinus").addEventListener("click",function(){setCap(S.cap-1)});
+  $("#capPlus").addEventListener("click",function(){setCap(S.cap+1)});
+  $("#who").addEventListener("input",render);
+  syncOpts();setCap(0);
   $("#copyBtn").addEventListener("click",function(){
-    var lines=["Respostas da Real Polar para a proposta da Fase 1:"],empty=0;
-    $$("#qform .chips").forEach(function(g){
-      var sel=$$('.chip[aria-pressed="true"]',g).map(function(c){return c.textContent.trim()});
-      if(!sel.length) empty++;
-      lines.push(g.dataset.q+": "+(sel.length?sel.join(", "):"sem resposta"));
-    });
-    var extra=$("#qdate").value.trim();
-    if(extra) lines.push("Quem aprova e prazo: "+extra);
-    lines.push("Montagem escolhida: logo "+(S.path?"reformular":"refinar")+", conversas externas "+(S.res?"sim":"não")+", "+S.sim+" simulações");
-    var text=lines.join("\n"),msg=$("#copyMsg");
-    function ok(){msg.textContent=empty?"Copiado. Ficaram "+empty+" pergunta(s) sem resposta; tudo bem mandar assim.":"Copiado. Cole no WhatsApp ou no e-mail para a Lokat."}
-    function fail(){msg.textContent="Não foi possível copiar automaticamente. Selecione as respostas e mande por mensagem."}
+    var text=$("#preview").textContent,msg=$("#copyMsg");
+    function ok(){msg.textContent="Copiado. Cole no WhatsApp ou no e-mail para a Lokat."}
+    function fail(){msg.textContent="Não foi possível copiar automaticamente. Selecione o texto acima e copie."}
     if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(text).then(ok,fail)}
     else{var t=document.createElement("textarea");t.value=text;document.body.appendChild(t);t.select();try{document.execCommand("copy");ok()}catch(e){fail()}t.parentNode.removeChild(t)}
   });
+  /* barra móvel com o total enquanto monta */
+  var mbar=$("#mbar");
+  new IntersectionObserver(function(es){mbar.classList.toggle("on",es[0].isIntersecting)},{rootMargin:"-30% 0px -30% 0px"}).observe($(".bld > div"));
 
   var nav=$("#topnav");
   function onScroll(){nav.classList.toggle("solid",window.scrollY>window.innerHeight*.85)}
@@ -1087,7 +932,7 @@ var VALORES = {
     return;
   }
 
-  /* ANIMAÇÕES (GSAP) */
+  /* ANIMAÇÕES */
   gsap.registerPlugin(ScrollTrigger);
   gsap.to(".progress",{scaleX:1,ease:"none",scrollTrigger:{start:0,end:"max",scrub:.3}});
 
@@ -1097,11 +942,7 @@ var VALORES = {
       Array.prototype.slice.call(node.childNodes).forEach(function(ch){
         if(ch.nodeType===3){
           var frag=document.createDocumentFragment();
-          ch.textContent.split(/(\s+)/).forEach(function(w){
-            if(!w) return;
-            if(/^\s+$/.test(w)){frag.appendChild(document.createTextNode(w));return}
-            var s=document.createElement("span");s.className="w";s.textContent=w;frag.appendChild(s);
-          });
+          ch.textContent.split(/(\s+)/).forEach(function(w){if(!w) return;if(/^\s+$/.test(w)){frag.appendChild(document.createTextNode(w));return}var s=document.createElement("span");s.className="w";s.textContent=w;frag.appendChild(s)});
           node.replaceChild(frag,ch);
         }else if(ch.nodeType===1) wrapWords(ch);
       });
@@ -1117,27 +958,20 @@ var VALORES = {
     gsap.to(".hero h1 .soft",{color:"#ffffff",ease:"none",scrollTrigger:{trigger:".hero",start:"top top",end:"bottom 45%",scrub:true}});
     gsap.to(".hero .in",{yPercent:-12,opacity:.3,ease:"none",scrollTrigger:{trigger:".hero",start:"top top",end:"bottom top",scrub:true}});
   })();
-
   $$("[data-speed]").forEach(function(el){
-    var s=parseFloat(el.dataset.speed);
-    gsap.to(el,{yPercent:s*-80,ease:"none",scrollTrigger:{trigger:el.closest("section"),start:"top top",end:"bottom top",scrub:true}});
+    gsap.to(el,{yPercent:parseFloat(el.dataset.speed)*-80,ease:"none",scrollTrigger:{trigger:el.closest("section"),start:"top top",end:"bottom top",scrub:true}});
   });
-
-  /* scroll de leitura */
   (function(){
     var p=$("[data-read]");
     p.innerHTML=p.textContent.split(/\s+/).map(function(w){return '<span class="w">'+w+'</span>'}).join(" ");
     gsap.to($$(".w",p),{opacity:1,stagger:.06,ease:"none",scrollTrigger:{trigger:".read",start:"top 70%",end:"bottom 75%",scrub:.8}});
   })();
 
-  /* hoje */
   var pieces=$$(".piece"),today=$(".today"),title=$(".today-title"),state=$("#todayState");
   var mm=gsap.matchMedia();
   mm.add({wide:"(min-width:901px)",narrow:"(max-width:900px)"},function(ctx){
     var k=ctx.conditions.wide?1:.32;
-    pieces.forEach(function(p){
-      gsap.set(p,{x:gsap.utils.random(-140,140)*k,y:gsap.utils.random(-110,110)*k,rotation:gsap.utils.random(-22,22),scale:gsap.utils.random(.82,1.1)});
-    });
+    pieces.forEach(function(p){gsap.set(p,{x:gsap.utils.random(-140,140)*k,y:gsap.utils.random(-110,110)*k,rotation:gsap.utils.random(-22,22),scale:gsap.utils.random(.82,1.1)})});
     var bob=pieces.map(function(p,i){return gsap.to(p.firstElementChild,{y:gsap.utils.random(-6,6),rotation:gsap.utils.random(-8,8),duration:gsap.utils.random(1.6,2.6),repeat:-1,yoyo:true,ease:"sine.inOut",delay:i*.12})});
     var tl=gsap.timeline({scrollTrigger:{trigger:".today .pin",start:"top top",end:"+=130%",pin:true,scrub:1,
       onUpdate:function(self){
@@ -1146,7 +980,7 @@ var VALORES = {
           today.classList.toggle("ordered",o);
           bob.forEach(function(b){o?b.pause(0):b.play()});
           title.textContent=o?"Com um padrão, tudo fala igual":"Cada peça fala de um jeito";
-          state.textContent=o?"É isso que a Fase 1 entrega":"Sem padrão definido";
+          state.textContent=o?"É isso que o nível 1 entrega":"Sem padrão definido";
           gsap.fromTo([title,state],{autoAlpha:0,y:8},{autoAlpha:1,y:0,duration:.4});
         }
       }}});
@@ -1154,12 +988,11 @@ var VALORES = {
     return function(){today.classList.remove("ordered");bob.forEach(function(b){b.kill()})};
   });
 
-  /* níveis */
   function showLevel(i){
     tabs.forEach(function(t,k){t.setAttribute("aria-selected",k===i?"true":"false")});
     panels.forEach(function(p,k){gsap.to(p,{autoAlpha:k===i?1:0,y:k===i?0:(k<i?-18:18),duration:.5,ease:"power3.out"})});
   }
-  var breathTl=gsap.to("#lvC .breath",{opacity:.3,duration:1.6,repeat:-1,yoyo:true,ease:"sine.inOut",stagger:.3});
+  gsap.to("#lvC .breath",{opacity:.3,duration:1.6,repeat:-1,yoyo:true,ease:"sine.inOut",stagger:.3});
   function setBuild(i,instant){
     var d=instant?0:.9;
     gsap.to("#lvB",{autoAlpha:i>=1?1:0,y:i>=1?0:-40,duration:d,ease:"back.out(1.4)"});
@@ -1169,28 +1002,15 @@ var VALORES = {
   var lvSection=$(".levels");
   mm.add({wide:"(min-width:901px)",narrow:"(max-width:900px)"},function(ctx){
     if(ctx.conditions.wide){
-      gsap.set(panels,{autoAlpha:0});gsap.set(panels[0],{autoAlpha:1});
-      setBuild(0,true);
+      gsap.set(panels,{autoAlpha:0});gsap.set(panels[0],{autoAlpha:1});setBuild(0,true);
       var curLv=0;
       var st=ScrollTrigger.create({trigger:".levels .pin",start:"top top",end:"+=200%",pin:true,
-        onUpdate:function(self){
-          var i=self.progress<.33?0:(self.progress<.66?1:2);
-          if(i!==curLv){curLv=i;showLevel(i);setBuild(i)}
-        }});
+        onUpdate:function(self){var i=self.progress<.33?0:(self.progress<.66?1:2);if(i!==curLv){curLv=i;showLevel(i);setBuild(i)}}});
       lvSection._go=function(k){window.scrollTo({top:st.start+(st.end-st.start)*[.1,.5,.9][k],behavior:"smooth"})};
     }else{
       lvSection.classList.add("stack");
-      gsap.set(panels,{autoAlpha:1,y:0});
-      setBuild(0,true);
-      var io=new IntersectionObserver(function(es){
-        es.forEach(function(e){
-          if(e.isIntersecting){
-            var i=panels.indexOf(e.target);
-            tabs.forEach(function(t,k){t.setAttribute("aria-selected",k===i?"true":"false")});
-            setBuild(i);
-          }
-        });
-      },{rootMargin:"-45% 0px -45% 0px"});
+      gsap.set(panels,{autoAlpha:1,y:0});setBuild(0,true);
+      var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){var i=panels.indexOf(e.target);tabs.forEach(function(t,k){t.setAttribute("aria-selected",k===i?"true":"false")});setBuild(i)}})},{rootMargin:"-45% 0px -45% 0px"});
       panels.forEach(function(p){io.observe(p)});
       lvSection._go=function(k){panels[k].scrollIntoView({behavior:"smooth",block:"center"})};
       return function(){io.disconnect();lvSection.classList.remove("stack")};
@@ -1203,10 +1023,8 @@ var VALORES = {
     if(e.key==="ArrowLeft"&&i>0){tabs[i-1].click();tabs[i-1].focus()}
   });
 
-  /* entradas por IntersectionObserver */
   function reveal(trigger,targets,from,extra){
-    var tEl=typeof trigger==="string"?$(trigger):trigger;
-    var els=typeof targets==="string"?$$(targets):targets;
+    var tEl=typeof trigger==="string"?$(trigger):trigger,els=typeof targets==="string"?$$(targets):targets;
     if(!tEl||!els.length) return;
     gsap.set(els,from);
     var to={autoAlpha:1,x:0,y:0,scale:1,scaleX:1,rotation:0,duration:.9,ease:"power3.out",stagger:.08,overwrite:true};
@@ -1214,24 +1032,19 @@ var VALORES = {
     var io=new IntersectionObserver(function(es){if(es[0].isIntersecting){io.disconnect();gsap.to(els,to)}},{rootMargin:"0px 0px -12% 0px"});
     io.observe(tEl);
   }
-  $$(".start .head, .deliver .head, .build .head, .paths .pathinfo, .timeline h2, .rules h2, .answer h2, .loop h2").forEach(function(el){
-    reveal(el,[el],{autoAlpha:0,y:34});
-  });
+  $$(".start .head, .build .head, .timeline h2, .rules h2, .close h2, .loop h2").forEach(function(el){reveal(el,[el],{autoAlpha:0,y:34})});
   reveal(".track",".stp",{autoAlpha:0,y:24},{ease:"back.out(1.8)",duration:.7});
   var io2=new IntersectionObserver(function(es){if(es[0].isIntersecting){io2.disconnect();drawPaths(pic,0)}},{rootMargin:"0px 0px -15% 0px"});
   io2.observe($(".stage"));
   reveal(".stage",[$(".stage")],{autoAlpha:0,y:40,scale:.98},{duration:1});
-  reveal("#dlList",".dli",{autoAlpha:0,y:24},{duration:.6,stagger:.06});
-  reveal(".builder",".builder .panel",{autoAlpha:0,y:30},{stagger:.12});
+  $$(".lv").forEach(function(l){reveal(l,[l],{autoAlpha:0,y:30})});
+  reveal(".cart",[$(".cart")],{autoAlpha:0,y:30});
   reveal(".gantt",".gr .bar",{scaleX:0},{duration:1.1,stagger:.15,ease:"expo.out"});
   reveal(".cycle",".cycle .node",{autoAlpha:0,scale:.5,transformOrigin:"50% 50%"},{ease:"back.out(2)",duration:.7,stagger:.12});
+  reveal(".loop .facts",".loop .facts div",{autoAlpha:0,x:-20},{stagger:.12});
   reveal(".acc",".acc details",{autoAlpha:0,y:16},{stagger:.08,duration:.6});
-  $$("#qform .q").forEach(function(q){reveal(q,[q],{autoAlpha:0,y:26})});
-  reveal(".markart",[$(".markart")],{autoAlpha:0,scale:.96,rotation:-1.5});
-
   gsap.to(".cycle .ring",{rotation:120,transformOrigin:"50% 50%",ease:"none",scrollTrigger:{trigger:".loop",start:"top bottom",end:"bottom top",scrub:true}});
 
-  /* botões magnéticos (só com mouse) */
   if(window.matchMedia("(hover:hover) and (pointer:fine)").matches){
     $$(".magnet, .ibtn").forEach(function(el){
       var xTo=gsap.quickTo(el,"x",{duration:.5,ease:"power3"}),yTo=gsap.quickTo(el,"y",{duration:.5,ease:"power3"});
@@ -1239,7 +1052,6 @@ var VALORES = {
       el.addEventListener("pointerleave",function(){xTo(0);yTo(0)});
     });
   }
-
   if(document.fonts&&document.fonts.ready) document.fonts.ready.then(function(){ScrollTrigger.refresh()});
   window.addEventListener("load",function(){ScrollTrigger.refresh()});
 })();
