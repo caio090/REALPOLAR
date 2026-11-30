@@ -90,7 +90,7 @@ p{margin:0 0 14px}
 .room .st{fill:none;stroke:#6d90a8;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
 .room .st2{fill:none;stroke:#3f6782;stroke-width:1.2;stroke-linecap:round}
 .room .unit{fill:#18435f;stroke:#7fb3c9;stroke-width:1.4}
-@media (max-width:900px){.hero .room{position:relative;right:auto;bottom:auto;width:100%;max-width:420px;margin:0 0 8px;opacity:.75}.hero .in{padding-top:84px}.hero .hint{display:none}}
+@media (max-width:900px){.hero{flex-direction:column;justify-content:center;align-items:stretch}.hero .room{position:relative;right:auto;bottom:auto;width:calc(100% - 2*var(--g));max-width:380px;margin:88px var(--g) 0;opacity:.75}.hero .in{padding-top:8px;padding-bottom:56px}}
 
 /* LEITURA */
 .read{background:var(--silver-50);padding:clamp(100px,16vw,200px) 0}
@@ -176,6 +176,15 @@ p{margin:0 0 14px}
 .loop .facts{display:grid;gap:12px;margin-top:26px}
 .loop .facts div{display:grid;grid-template-columns:34px 1fr;gap:12px;align-items:start;color:#d6e2ea;font-size:16px}
 .loop .facts i{width:34px;height:34px;border-radius:50%;background:rgba(79,191,213,.15);color:var(--gelo);display:grid;place-items:center;font-style:normal;font-weight:700;font-size:14px}
+.cyc-panel{background:rgba(255,255,255,.06);border-radius:18px;padding:18px 20px;box-shadow:inset 0 0 0 1px rgba(79,191,213,.35);max-width:52ch}
+.cyc-panel b{display:block;font-family:var(--serif);font-weight:400;font-size:22px;color:#fff}
+.cyc-panel p{margin:4px 0 0;color:#c7d6e0;font-size:15.5px}
+.cycle .node{cursor:pointer;outline:none}
+.cycle .node circle{transition:fill .3s,stroke .3s}
+.cycle .node:hover circle,.cycle .node:focus-visible circle{stroke:var(--gelo)}
+.cycle .node.on circle{fill:var(--gelo);stroke:var(--gelo)}
+.cycle .node.on text{fill:var(--navy-950)}
+.cycle .node.on .sub{fill:#0b4652}
 .cycle{width:100%;max-width:520px;margin:0 auto;height:auto}
 .cycle .ring{fill:none;stroke:#3a6580;stroke-width:1.6;stroke-dasharray:2 9;stroke-linecap:round}
 .cycle .node circle{fill:#123248;stroke:#55809b;stroke-width:1.5}
@@ -219,6 +228,9 @@ p{margin:0 0 14px}
 .conn .grow div{background:var(--silver-50);border-radius:18px;padding:18px 20px;font-size:15px;color:var(--silver-600)}
 .conn .grow b{display:block;color:var(--navy-900);font-size:16px;margin-bottom:4px}
 @media (max-width:760px){.map{grid-template-columns:1fr;gap:34px}.conn .grow{grid-template-columns:1fr}}
+.glos-txt{margin:12px 0 0;font-size:15px;color:var(--ink);background:#fff;border-radius:16px;padding:0 16px;max-height:0;overflow:hidden;transition:max-height .4s var(--ease),padding .4s}
+.glos-txt.on{padding:14px 16px;max-height:260px;box-shadow:inset 0 0 0 1.5px var(--gelo)}
+.glos-txt b{color:var(--navy-900)}
 .ghost{border-radius:12px;padding:9px 14px;font-size:13.5px;font-weight:600;color:#8fa6b6;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.22);background:repeating-linear-gradient(135deg,transparent 0 8px,rgba(255,255,255,.04) 8px 16px);display:flex;justify-content:space-between}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
 .chip{border:0;cursor:pointer;border-radius:999px;padding:9px 16px;background:#fff;box-shadow:inset 0 0 0 1.5px var(--silver-200);font-weight:600;font-size:14px;transition:background .25s,box-shadow .25s,color .25s}
@@ -345,6 +357,7 @@ p{margin:0 0 14px}
 .gr .row span{background:var(--silver-200);border-radius:999px;opacity:.45}
 .gr .bar{position:absolute;top:0;bottom:0;border-radius:999px;background:var(--navy-800);transform-origin:0 50%;display:flex;align-items:center;padding:0 16px;color:#fff;font-size:13px;font-weight:600;white-space:nowrap;overflow:hidden}
 .gr .bar.ap::after{content:"";position:absolute;right:10px;top:50%;width:14px;height:14px;margin-top:-7px;border-radius:50%;background:var(--gelo);box-shadow:0 0 0 4px rgba(79,191,213,.3)}
+.gr.m3 .row{grid-template-columns:repeat(3,1fr)}
 .gr.wk .row{height:auto}
 .gr.wk .row span{background:none;opacity:1;text-align:center;color:var(--silver-600);font-size:14px;font-family:var(--serif)}
 .legend{display:flex;gap:18px;flex-wrap:wrap;margin-top:20px;font-size:14px;color:var(--silver-600)}
@@ -436,16 +449,14 @@ footer.end a{color:#fff}
     <path class="st2" d="M300 290 C 340 288, 440 288, 470 290"/>
   </svg>
   <div class="wrap in">
-    <span class="kicker">Proposta da Lokat para a Real Polar</span>
     <h1 id="t-hero" data-split>Primeiro a marca. <span class="soft">Depois os canais. Depois a constância.</span></h1>
     <p class="lead hero-lead">Como numa obra: fundação, estrutura e o sistema funcionando. Começamos pela fundação, a marca da Real Polar organizada antes de qualquer anúncio, post ou brinde.</p>
     <div class="ctas hero-ctas">
       <a class="btn btn-gelo magnet" href="#niveis">Ver os três níveis
         <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10 4v12m0 0 5-5m-5 5-5-5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-      <a class="btn btn-ghost magnet" href="#montagem">Montar o investimento</a>
+      <a class="btn btn-ghost magnet" href="#montagem">Montar investimento</a>
     </div>
   </div>
-  <div class="hint" aria-hidden="true"><i></i>mexa o cursor: o ar desvia</div>
 </section>
 
 <section class="read" aria-label="Resumo">
@@ -459,7 +470,6 @@ footer.end a{color:#fff}
   <div class="pin">
     <div class="wrap in">
       <div>
-        <span class="kicker">Hoje</span>
         <h2 id="t-hoje" class="today-title">Cada peça fala de um jeito</h2>
         <p class="lead" style="margin-top:18px">Site, redes, logo e fotos de obra já existem. Falta a regra que une tudo. Role e veja o que muda quando ela existe.</p>
         <span class="state" id="todayState">Sem padrão definido</span>
@@ -483,7 +493,6 @@ footer.end a{color:#fff}
     <canvas class="air-canvas" data-air="levels" aria-hidden="true" style="opacity:0"></canvas>
     <div class="wrap in">
       <div>
-        <span class="kicker">Os três níveis</span>
         <h2 id="t-niveis">Fundação, estrutura e constância</h2>
         <p class="lead">Cada nível tem seu contrato. Um só começa com o anterior pronto, como numa obra.</p>
         <div class="lvl-tabs" role="tablist" aria-label="Níveis">
@@ -495,15 +504,15 @@ footer.end a{color:#fff}
           <div class="lvl-panel" id="lv1" role="tabpanel" aria-labelledby="lt1">
             <span class="when">Nível 1. Começa agora</span>
             <h3>A marca</h3>
-            <p>Definimos como a Real Polar se apresenta, o que ela promete e como fala. Ajustamos ou criamos o logo, escolhemos cores e fontes e deixamos tudo num manual.</p>
-            <ul><li>Posicionamento</li><li>Jeito de falar</li><li>Logo</li><li>Cores e fontes</li><li>Manual da marca</li></ul>
+            <p>Definimos como a Real Polar se apresenta, o que promete e como fala. Ajustamos ou criamos o logo, gravamos imagens reais nas obras e deixamos tudo num manual. Um projeto de três meses.</p>
+            <ul><li>Posicionamento</li><li>Jeito de falar</li><li>Logo, cores e fontes</li><li>Imagens reais de obra</li><li>Manual da marca</li></ul>
             <span class="from" data-from="1"></span>
           </div>
           <div class="lvl-panel" id="lv2" role="tabpanel" aria-labelledby="lt2">
             <span class="when">Nível 2. Depois da marca pronta</span>
             <h3>Os canais</h3>
-            <p>Com a marca aprovada, aplicamos o padrão onde o cliente encontra a Real Polar: Instagram, LinkedIn, site e os modelos que a equipe usa no dia a dia.</p>
-            <ul><li>Instagram e LinkedIn</li><li>Modelos de post</li><li>Site</li></ul>
+            <p>Com a marca aprovada, montamos a estrutura onde o cliente encontra a Real Polar: perfil, capa e destaques do Instagram e LinkedIn, materiais comerciais e site. Ainda não são postagens; é a casa pronta para receber conteúdo.</p>
+            <ul><li>Perfil, capa e destaques</li><li>Proposta e apresentação</li><li>Site</li></ul>
             <span class="from" data-from="2"></span>
           </div>
           <div class="lvl-panel" id="lv3" role="tabpanel" aria-labelledby="lt3">
@@ -558,14 +567,10 @@ footer.end a{color:#fff}
   <canvas class="air-canvas" data-air="loop" aria-hidden="true"></canvas>
   <div class="wrap in">
     <div>
-      <span class="kicker">Como funciona o nível 3</span>
       <h2 id="t-loop">Constância é um ciclo, não uma campanha</h2>
       <p class="lead">Com a marca e os canais prontos, o marketing vira rotina. Todo mês o ciclo se repete e melhora com o que o mês anterior mostrou.</p>
-      <div class="facts">
-        <div><i>1</i><span>No começo do mês, combinamos com vocês o que vai sair: obras, serviços e campanhas.</span></div>
-        <div><i>2</i><span>Produzimos e publicamos os posts e vídeos, e cuidamos dos anúncios.</span></div>
-        <div><i>3</i><span>No fim do mês, mostramos o que trouxe contato e ajustamos o próximo.</span></div>
-      </div>
+      <p style="color:#8fa6b6;font-size:15px;margin:22px 0 10px">Toque em cada etapa do ciclo para ver do que se trata.</p>
+      <div class="cyc-panel" aria-live="polite"><b id="cycT">Combinar</b><p id="cycD"></p></div>
       <p style="margin-top:22px;color:#8fa6b6;font-size:15px">O tamanho desse ciclo, o que entra e o valor definimos juntos quando a marca e os canais estiverem prontos. O que importa medir são contatos e propostas, não seguidores.</p>
     </div>
     <svg class="cycle" viewBox="0 0 520 520" role="img" aria-label="Ciclo mensal: combinar, produzir, publicar, medir e ajustar">
@@ -586,7 +591,6 @@ footer.end a{color:#fff}
   <div class="wrap">
     <div class="head">
       <div>
-        <span class="kicker">Como as partes se conectam</span>
         <h2 id="t-conn">Uma parte puxa a outra</h2>
       </div>
       <p class="lead">Toque em qualquer parte para ver de onde ela vem e o que ela alimenta depois. Tudo nasce da fundação.</p>
@@ -598,12 +602,13 @@ footer.end a{color:#fff}
         <button class="mnode now" data-n="pos">Posicionamento</button>
         <button class="mnode now" data-n="voz">Jeito de falar</button>
         <button class="mnode now" data-n="logo">Logo, cores e fontes</button>
+        <button class="mnode now" data-n="img">Imagens reais de obra</button>
         <button class="mnode now" data-n="manual">Manual da marca</button>
       </div>
       <div class="col later">
         <div class="col-h"><b>2. Estrutura</b><span class="later">definido depois, conforme a necessidade</span></div>
         <button class="mnode" data-n="site">Site</button>
-        <button class="mnode" data-n="redes">Instagram e LinkedIn</button>
+        <button class="mnode" data-n="redes">Perfil, capa e destaques</button>
         <button class="mnode" data-n="com">Proposta e apresentação</button>
         <button class="mnode" data-n="obra">Uniforme, placa e veículo</button>
       </div>
@@ -628,10 +633,9 @@ footer.end a{color:#fff}
   <div class="wrap">
     <div class="head">
       <div>
-        <span class="kicker">Nível 1, depois do contrato</span>
         <h2 id="t-comecar">Por onde começar</h2>
       </div>
-      <p class="lead">Cinco passos. Em cada um vocês aprovam antes do próximo começar. Toque em cada passo.</p>
+      <p class="lead">Depois do contrato, são três meses em cinco passos. Em cada um vocês aprovam antes do próximo começar. Toque em cada passo.</p>
     </div>
     <div class="track" role="tablist" aria-label="Passos do nível 1">
       <svg class="wire" viewBox="0 0 800 36" preserveAspectRatio="none" aria-hidden="true">
@@ -641,7 +645,7 @@ footer.end a{color:#fff}
       <button class="stp" role="tab" data-i="0" aria-selected="true"><span class="dot">0</span><span class="nm">Contrato</span></button>
       <button class="stp" role="tab" data-i="1" aria-selected="false"><span class="dot">1</span><span class="nm">Leitura</span></button>
       <button class="stp" role="tab" data-i="2" aria-selected="false"><span class="dot">2</span><span class="nm">Posicionamento</span></button>
-      <button class="stp" role="tab" data-i="3" aria-selected="false"><span class="dot">3</span><span class="nm">Logo e cores</span></button>
+      <button class="stp" role="tab" data-i="3" aria-selected="false"><span class="dot">3</span><span class="nm">Visual e gravação</span></button>
       <button class="stp" role="tab" data-i="4" aria-selected="false"><span class="dot">4</span><span class="nm">Entrega</span></button>
     </div>
     <div class="stage" role="tabpanel" aria-live="polite">
@@ -663,7 +667,6 @@ footer.end a{color:#fff}
   <div class="wrap">
     <div class="head">
       <div>
-        <span class="kicker">Monte o investimento</span>
         <h2 id="t-build">Escolham o que entra</h2>
       </div>
       <p class="lead">Agora fechamos só o nível 1, a fundação. Os próximos níveis não têm pacote pronto: definimos juntos, aos poucos, com base no que a fundação mostrar.</p>
@@ -672,8 +675,20 @@ footer.end a{color:#fff}
     <div class="bld">
       <div>
         <article class="lv" aria-labelledby="b1">
-          <div class="lv-h"><span class="n">1</span><div><h3 id="b1">Fundação: a marca <span class="tag now">contrato agora</span></h3><p>Escolham um dos dois caminhos.</p></div></div>
+          <div class="lv-h"><span class="n">1</span><div><h3 id="b1">Fundação: a marca <span class="tag now">contrato agora</span></h3><p>Escolham um dos dois caminhos: refresh (ajustar a marca atual) ou rebranding (marca nova).</p></div></div>
           <div class="opts two" role="radiogroup" aria-labelledby="b1" id="optF"></div>
+          <h4>O que é cada entrega? Toque para ver</h4>
+          <div class="chips" id="glos" role="group" aria-label="Entregas do nível 1"></div>
+          <p class="glos-txt" id="glosTxt" aria-live="polite"></p>
+          <h4>Imagens reais de obra (recomendado)</h4>
+          <div class="extra-row">
+            <div><b>Diárias de gravação em São Paulo</b><span>Fotógrafo ou videomaker nas obras e com a equipe. <span id="diaVal"></span> por diária.</span></div>
+            <div class="stepper" role="group" aria-label="Diárias de gravação">
+              <button type="button" id="capMinus" aria-label="Menos uma diária">−</button>
+              <output id="capOut" aria-live="polite">1</output>
+              <button type="button" id="capPlus" aria-label="Mais uma diária">+</button>
+            </div>
+          </div>
           <h4>Peças prontas para usar (opcional)</h4>
           <div class="opts" id="optFx"></div>
         </article>
@@ -686,10 +701,12 @@ footer.end a{color:#fff}
         <h3>Sua montagem</h3>
         <div class="blocks" id="blocks" aria-hidden="true"></div>
         <div class="tot">
+          <div class="row dim" id="rowFull"><div><b>Valor cheio</b></div><output id="tFull" style="text-decoration:line-through">R$ 0</output></div>
+          <div class="row dim" id="rowDisc"><div><b id="discLbl">Desconto</b><small id="discNote"></small></div><output id="tDisc" style="color:var(--gelo)">R$ 0</output></div>
           <div class="row main"><div><b>Agora: nível 1</b><small id="payNote">50% na assinatura, 50% na entrega</small></div><output id="t1">R$ 0</output></div>
           <div class="row dim"><div><b>Níveis 2 e 3</b><small>definidos e orçados juntos, depois da fundação</small></div><output>a definir</output></div>
         </div>
-        <p class="note" id="prazoNote">Prazo do nível 1: cerca de 6 semanas a partir do contrato.</p>
+        <p class="note" id="prazoNote">Prazo do nível 1: 3 meses a partir do contrato. Ao terminar, orçamos o próximo passo.</p>
         <a class="btn btn-gelo" href="#fechar">Mandar esta montagem</a>
       </aside>
     </div>
@@ -700,16 +717,14 @@ footer.end a{color:#fff}
 
 <section class="timeline" id="prazo" aria-labelledby="t-prazo">
   <div class="wrap">
-    <span class="kicker">Prazo do nível 1</span>
-    <h2 id="t-prazo">Cerca de seis semanas</h2>
-    <p class="lead" style="margin-top:16px">Conta a partir do contrato. Com logo novo, somamos cerca de duas semanas. O prazo anda conforme vocês enviam os materiais e aprovam cada passo.</p>
-    <div class="gantt" role="img" aria-label="Semana 1: contrato e materiais. Semanas 1 e 2: leitura e posicionamento. Semanas 3 e 4: logo e cores. Semana 5: ajustes. Semana 6: manual e entrega.">
-      <div class="gr wk" aria-hidden="true"><span class="lbl"></span><div class="row"><span>S1</span><span>S2</span><span>S3</span><span>S4</span><span>S5</span><span>S6</span></div></div>
-      <div class="gr"><span class="lbl">Contrato e materiais</span><div class="row"><span></span><span></span><span></span><span></span><span></span><span></span><b class="bar" style="left:0;width:calc(100%/6 - 5px)">materiais</b></div></div>
-      <div class="gr"><span class="lbl">Leitura e posicionamento</span><div class="row"><span></span><span></span><span></span><span></span><span></span><span></span><b class="bar ap" style="left:0;width:calc(200%/6 - 5px)">vocês aprovam</b></div></div>
-      <div class="gr"><span class="lbl">Logo e cores</span><div class="row"><span></span><span></span><span></span><span></span><span></span><span></span><b class="bar ap" style="left:calc(200%/6);width:calc(200%/6 - 5px)">vocês aprovam</b></div></div>
-      <div class="gr"><span class="lbl">Ajustes</span><div class="row"><span></span><span></span><span></span><span></span><span></span><span></span><b class="bar ap" style="left:calc(400%/6);width:calc(100%/6 - 5px)">ok</b></div></div>
-      <div class="gr"><span class="lbl">Manual e entrega</span><div class="row"><span></span><span></span><span></span><span></span><span></span><span></span><b class="bar ap" style="left:calc(500%/6);width:calc(100%/6 - 5px)">entrega</b></div></div>
+    <h2 id="t-prazo">O nível 1 em três meses</h2>
+    <p class="lead" style="margin-top:16px">Conta a partir do contrato. O prazo anda conforme vocês enviam os materiais e aprovam cada passo. Ao terminar, orçamos juntos o próximo passo.</p>
+    <div class="gantt" role="img" aria-label="Mês 1: contrato, leitura da marca e posicionamento. Mês 2: logo, cores e diárias de gravação. Mês 3: ajustes, manual e entrega.">
+      <div class="gr wk m3" aria-hidden="true"><span class="lbl"></span><div class="row"><span>Mês 1</span><span>Mês 2</span><span>Mês 3</span></div></div>
+      <div class="gr m3"><span class="lbl">Leitura e posicionamento</span><div class="row"><span></span><span></span><span></span><b class="bar ap" style="left:0;width:calc(100%/3 - 4px)">vocês aprovam</b></div></div>
+      <div class="gr m3"><span class="lbl">Logo, cores e fontes</span><div class="row"><span></span><span></span><span></span><b class="bar ap" style="left:calc(100%/3);width:calc(100%/3 - 4px)">vocês aprovam</b></div></div>
+      <div class="gr m3"><span class="lbl">Gravação nas obras</span><div class="row"><span></span><span></span><span></span><b class="bar" style="left:calc(100%/3);width:calc(100%/3 - 4px)">diárias</b></div></div>
+      <div class="gr m3"><span class="lbl">Manual e entrega</span><div class="row"><span></span><span></span><span></span><b class="bar ap" style="left:calc(200%/3);width:calc(100%/3 - 4px)">entrega</b></div></div>
     </div>
     <div class="legend"><span><i></i>Vocês aprovam por escrito</span></div>
   </div>
@@ -717,12 +732,11 @@ footer.end a{color:#fff}
 
 <section class="rules" id="regras" aria-labelledby="t-regras">
   <div class="wrap">
-    <span class="kicker">Combinado antes de começar</span>
     <h2 id="t-regras">Como trabalhamos juntos</h2>
     <div class="acc">
       <details><summary>O que a Real Polar envia<i aria-hidden="true"></i></summary><div class="body"><ul><li>Logo original, fontes e materiais atuais</li><li>Lista de serviços, regiões atendidas e obras que podem aparecer</li><li>Uma pessoa que aprova cada passo</li></ul></div></details>
       <details><summary>Como aprovamos<i aria-hidden="true"></i></summary><div class="body"><ul><li>Cada passo é aprovado por escrito, por mensagem ou e-mail</li><li>Os ajustes de cada passo vêm juntos numa única mensagem</li><li>Pedido fora do que foi contratado é orçado antes de ser feito</li></ul></div></details>
-      <details><summary>O que não está no nível 1<i aria-hidden="true"></i></summary><div class="body"><ul><li>Site, redes sociais, posts, vídeos e anúncios (são os níveis 2 e 3)</li><li>Fotografia ou filmagem</li><li>Impressão de brindes, uniformes, placas e papelaria (entregamos as artes prontas para a gráfica)</li><li>Registro da marca no INPI</li></ul></div></details>
+      <details><summary>O que não está no nível 1<i aria-hidden="true"></i></summary><div class="body"><ul><li>Site, redes sociais, posts, vídeos e anúncios (são os níveis 2 e 3)</li><li>Gravações além das diárias escolhidas</li><li>Impressão de brindes, uniformes, placas e papelaria (entregamos as artes prontas para a gráfica)</li><li>Registro da marca no INPI</li></ul></div></details>
       <details><summary>Arquivos e direitos<i aria-hidden="true"></i></summary><div class="body"><ul><li>Os arquivos finais são da Real Polar depois do pagamento completo</li><li>Fontes ou imagens pagas, se houver, ficam em nome da Real Polar</li><li>Fotos de obras e de clientes só com autorização</li></ul></div></details>
     </div>
   </div>
@@ -731,7 +745,6 @@ footer.end a{color:#fff}
 <section class="close" id="fechar" aria-labelledby="t-fechar">
   <div class="wrap in">
     <div>
-      <span class="kicker">Próximo passo</span>
       <h2 id="t-fechar">Mandem a montagem para a gente</h2>
       <p class="lead" style="margin-top:16px">Copiem o resumo e mandem no WhatsApp ou e-mail. Com ele, preparamos o contrato do nível 1.</p>
       <div class="next">
@@ -771,18 +784,35 @@ footer.end a{color:#fff}
 */
 var PRECOS = {
   fundacao: [
-    {id:"organizar", n:"Organizar a marca atual", d:"Mantemos o logo de vocês e ajustamos o que precisa.", v:3500, prazo:"cerca de 6 semanas",
+    {id:"organizar", n:"Refresh da marca", d:"Mantemos a essência e o logo de vocês, e ajustamos o que precisa.", v:3500, prazo:"3 meses",
      inc:["Leitura da marca e da concorrência","Posicionamento e jeito de falar","Logo ajustado em todas as versões","Cores e fontes","Manual da marca"]},
-    {id:"nova", n:"Criar uma marca nova", d:"Tudo do outro caminho, com um logo novo.", v:4190, prazo:"cerca de 8 semanas",
-     inc:["Tudo de “organizar a marca”","3 propostas de logo","Escolha de uma e ajustes"]}
+    {id:"nova", n:"Rebranding", d:"Reformulamos a marca, com logo e identidade novos.", v:4190, prazo:"3 meses",
+     inc:["Tudo do refresh","3 propostas de logo novo","Escolha de uma e ajustes"]}
   ],
   pecas: [
     {id:"papelaria", n:"Kit papelaria", d:"Cartão de visita, papel timbrado, assinatura de e-mail e capa de proposta.", v:420},
     {id:"apresentacao", n:"Apresentação da empresa", d:"Modelo de slides com a marca nova, para reuniões e propostas.", v:600},
     {id:"obra", n:"Kit obra", d:"Artes de uniforme, placa de obra e adesivo de veículo, prontas para a gráfica.", v:360}
   ],
+  /* diárias de gravação em São Paulo (fotógrafo ou videomaker terceirizado) */
+  diaria: {v:1200, padrao:1, min:0, max:4},
+  /* desconto sobre o nível 1; pct:0 desliga */
+  desconto: {pct:10, rotulo:"Desconto para fechar em até 30 dias"},
+  /* o que é cada entrega do nível 1 (aparece ao tocar) */
+  entregas: [
+    ["Branding","É o trabalho de definir e cuidar da marca: como ela se apresenta, o que promete, como fala e como aparece. É o nome geral do que fazemos no nível 1."],
+    ["Refresh","Atualiza a marca sem trocar a essência. O logo continua reconhecível; ajustamos traço, proporção, cores e o que estiver fora do padrão. Indicado quando a marca atual é aceita e o problema é falta de padrão."],
+    ["Rebranding","Reformula a marca. Logo novo, identidade visual nova e, se preciso, um novo jeito de se apresentar. Indicado quando a marca atual não acompanha o que a empresa virou."],
+    ["Leitura da marca","Olhamos logo, site, redes, fotos e propostas de hoje e comparamos com empresas do setor. Sai uma lista simples: o que manter, o que corrigir e o que falta."],
+    ["Posicionamento","Para quem a Real Polar fala primeiro e o que ela promete, com a prova de cada promessa. É a base de todo texto que vier depois."],
+    ["Jeito de falar","Como a marca escreve e conversa com arquitetos, clientes e empresas: palavras que usa, palavras que evita e exemplos."],
+    ["Logo","No refresh, ajustamos o logo atual. No rebranding, mostramos 3 propostas de logo novo e ajustamos a escolhida. Sai em todas as versões: horizontal, vertical, pequena, uma cor."],
+    ["Cores e fontes","A paleta e as fontes oficiais, com os códigos certos para tela e impressão."],
+    ["Imagens reais de obra","Diárias de fotógrafo ou videomaker nas obras e com a equipe. Viram o banco de imagens da marca, sem depender de imagem gerada por IA."],
+    ["Manual da marca","Um PDF que reúne tudo e mostra como usar e como não usar. Serve para qualquer fornecedor aplicar a marca sem errar."]
+  ],
   /* próximos níveis: sem preço, só interesse */
-  proximos: ["Site","Instagram e LinkedIn","Proposta e apresentação","Uniforme, placa e veículo","Posts e vídeos","Anúncios","Relação com arquitetos"]
+  proximos: ["Site","Perfil, capa e destaques das redes","Proposta e apresentação","Uniforme, placa e veículo","Posts e vídeos","Anúncios","Relação com arquitetos"]
 };
 </script>
 <script>
@@ -846,19 +876,43 @@ var PRECOS = {
   $('[data-from="2"]').innerHTML="orçado depois<small>conforme a necessidade</small>";
   $('[data-from="3"]').innerHTML="orçado depois<small>conforme a necessidade</small>";
 
+  /* CICLO DA CONSTÂNCIA: cada etapa explica o que é */
+  (function(){
+    var CYC=[
+      ["Combinar","No começo do mês combinamos a pauta: quais obras, serviços e campanhas entram. Vocês aprovam antes de produzirmos."],
+      ["Produzir","A equipe cria as artes e os vídeos, com roteiro e edição, usando as imagens reais das obras. Gravação nova, quando precisar, é cotada à parte."],
+      ["Publicar","Programamos o que foi aprovado e cuidamos dos anúncios. A verba dos anúncios é paga direto à plataforma, fora do valor do serviço."],
+      ["Medir","Acompanhamos o que trouxe contato: mensagens, pedidos de orçamento e reuniões. Sem prometer número de clientes."],
+      ["Ajustar","Relatório do mês com o que funcionou e o que muda no próximo. A cada volta o ciclo fica mais certeiro."]
+    ];
+    var gs=$$(".cycle .node");
+    function pick(i){
+      gs.forEach(function(g,k){g.classList.toggle("on",k===i);g.setAttribute("aria-pressed",k===i?"true":"false")});
+      $("#cycT").textContent=CYC[i][0];$("#cycD").textContent=CYC[i][1];
+      if(window.gsap&&!reduce) gsap.fromTo(".cyc-panel",{autoAlpha:.5,y:6},{autoAlpha:1,y:0,duration:.35});
+    }
+    gs.forEach(function(g,i){
+      g.setAttribute("role","button");g.setAttribute("tabindex","0");g.setAttribute("aria-label",CYC[i][0]);
+      g.addEventListener("click",function(){pick(i)});
+      g.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();pick(i)}});
+    });
+    pick(0);
+  })();
+
   /* MAPA DE CONEXÕES */
-  var LINKS={pos:["site","redes","com"],voz:["site","redes","com"],logo:["site","redes","com","obra"],manual:["site","redes","com","obra"],
+  var LINKS={pos:["site","redes","com"],voz:["site","redes","com"],logo:["site","redes","com","obra"],img:["site","redes","com","posts"],manual:["site","redes","com","obra"],
     site:["ads","arq"],redes:["posts","ads"],com:["arq"],obra:["posts"]};
   var INFO={
     pos:["1","Posicionamento","Para quem a Real Polar fala primeiro e o que ela promete. Vira os textos do site, das redes e da proposta comercial."],
     voz:["1","Jeito de falar","As palavras e o tom da marca com arquitetos, clientes e empresas. Toda frase publicada depois segue isso."],
     logo:["1","Logo, cores e fontes","A parte visual. É o que aparece no site, nas redes, na proposta, no uniforme e na placa de obra."],
+    img:["1","Imagens reais de obra","Diárias de gravação com fotógrafo ou videomaker nas obras e com a equipe. Formam o banco de imagens da marca: o site, as redes e a proposta usam obra de verdade, não imagem gerada por IA."],
     manual:["1","Manual da marca","Reúne tudo num guia. Qualquer fornecedor, nosso ou de vocês, consegue aplicar a marca sem errar."],
     site:["2","Site","Usa o posicionamento nos textos e a identidade no visual. Depois recebe quem chega pelos anúncios e pelos arquitetos."],
-    redes:["2","Instagram e LinkedIn","Perfis com a cara e o jeito de falar da marca. São a base onde os posts e anúncios vão rodar."],
+    redes:["2","Perfil, capa e destaques","A estrutura visual do Instagram e do LinkedIn: foto de perfil, capa, destaques e bio. Ainda não são postagens; é a base onde os posts e anúncios vão rodar."],
     com:["2","Proposta e apresentação","Os materiais que a equipe comercial usa. Ajudam na conversa com arquitetos e clientes."],
     obra:["2","Uniforme, placa e veículo","A marca na obra. Gera fotos e vídeos de obra com padrão, que viram conteúdo."],
-    posts:["3","Posts e vídeos","Saem das redes e das obras, com a marca e o jeito de falar já definidos."],
+    posts:["3","Posts e vídeos","Feitos com as imagens reais das obras, com a marca e o jeito de falar já definidos."],
     ads:["3","Anúncios","Levam gente ao site e às redes. Só fazem sentido com a base pronta."],
     arq:["3","Relação com arquitetos","Usa o site e a apresentação para mostrar trabalho e abrir conversa."],
     rel:["3","Relatório do mês","Mostra o que trouxe contato e orienta o próximo mês."]
@@ -900,13 +954,13 @@ var PRECOS = {
   var STEPS=[
     {dur:"Antes de tudo",t:"Contrato assinado",d:"Vocês aprovam a proposta, assinamos o contrato e combinamos quem aprova cada passo. Sem isso, nada começa.",
      f:[["Vocês enviam","Nome de quem aprova e a entrada"],["Vocês recebem","Contrato com o que entra, prazo e pagamento"]],ap:"Começamos",pic:"contract"},
-    {dur:"Semanas 1 e 2",t:"Leitura da marca",d:"Olhamos tudo o que a Real Polar já tem: logo, site, redes, fotos e propostas. Comparamos com empresas do setor e conversamos com vocês.",
+    {dur:"Mês 1",t:"Leitura da marca",d:"Olhamos tudo o que a Real Polar já tem: logo, site, redes, fotos e propostas. Comparamos com empresas do setor e conversamos com vocês.",
      f:[["Vocês enviam","Logo original, fotos de obra, serviços e regiões"],["Vocês recebem","O que manter, o que corrigir e o que falta"]],ap:"Vocês aprovam a leitura",pic:"diag"},
-    {dur:"Semana 2",t:"Posicionamento",d:"Definimos para quem a Real Polar fala primeiro, o que ela promete, o que comprova isso e o jeito de falar com cada tipo de cliente.",
+    {dur:"Mês 1",t:"Posicionamento",d:"Definimos para quem a Real Polar fala primeiro, o que ela promete, o que comprova isso e o jeito de falar com cada tipo de cliente.",
      f:[["Vocês fazem","Uma reunião para escolher o caminho"],["Vocês recebem","O posicionamento e o guia de como falar"]],ap:"Vocês aprovam o posicionamento",pic:"strat"},
-    {dur:"Semanas 3 a 5",t:"Logo e cores",d:"Ajustamos o logo atual ou mostramos propostas de logo novo. Depois vêm as cores, as fontes e os testes em tamanho pequeno, no celular e impresso.",
-     f:[["Vocês fazem","A escolha e os ajustes numa única mensagem"],["Vocês recebem","Logo em todas as versões, cores e fontes"]],ap:"Vocês aprovam o visual",pic:"ident"},
-    {dur:"Semana 6",t:"Entrega",d:"Entregamos o manual da marca e todos os arquivos organizados. Se escolheram peças prontas, elas vêm junto. Na reunião final, olhamos juntos o que a fundação mostrou e escolhemos o próximo passo.",
+    {dur:"Mês 2",t:"Visual e gravação",d:"Ajustamos o logo atual (refresh) ou mostramos propostas de logo novo (rebranding). Definimos cores e fontes e fazemos as diárias de gravação nas obras, para ter imagens reais da marca.",
+     f:[["Vocês fazem","A escolha e os ajustes numa única mensagem"],["Vocês recebem","Logo em todas as versões, cores, fontes e o banco de imagens"]],ap:"Vocês aprovam o visual",pic:"ident"},
+    {dur:"Mês 3",t:"Entrega",d:"Entregamos o manual da marca e todos os arquivos organizados. Se escolheram peças prontas, elas vêm junto. Na reunião final, olhamos juntos o que a fundação mostrou e escolhemos o próximo passo.",
      f:[["Vocês fazem","A reunião final com quem aprova"],["Vocês recebem","A marca pronta e a sugestão do próximo passo"]],ap:"Nível 1 concluído",pic:"deliv"}
   ];
   var PICS={
@@ -946,7 +1000,18 @@ var PRECOS = {
   setStep(0,true);
 
   /* MONTAGEM */
-  var S={f:"organizar",fx:{},want:{}};
+  var S={f:"organizar",fx:{},want:{},cap:P.diaria.padrao};
+  /* glossário: o que é cada entrega */
+  $("#glos").innerHTML=P.entregas.map(function(e,i){return '<button type="button" class="chip" aria-pressed="false" data-i="'+i+'">'+e[0]+'</button>'}).join("");
+  $$("#glos .chip").forEach(function(c){c.addEventListener("click",function(){
+    var on=c.getAttribute("aria-pressed")!=="true";
+    $$("#glos .chip").forEach(function(x){x.setAttribute("aria-pressed","false")});
+    var t=$("#glosTxt");
+    if(on){c.setAttribute("aria-pressed","true");t.innerHTML="<b>"+P.entregas[+c.dataset.i][0]+".</b> "+P.entregas[+c.dataset.i][1];t.classList.add("on");
+      if(anim) gsap.fromTo(t,{autoAlpha:0,y:-6},{autoAlpha:1,y:0,duration:.35});}
+    else{t.textContent="";t.classList.remove("on")}
+  })});
+  $("#diaVal").textContent=brl(P.diaria.v);
   var CHECK='<svg viewBox="0 0 16 16" fill="none"><path d="M3.5 8.5l3 3 6-7" stroke="#0b2132" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   function optHTML(o,type,group,unit){
     var inc=o.inc?'<ul class="inc">'+o.inc.map(function(x){return '<li>'+x+'</li>'}).join("")+'</ul>':"";
@@ -977,6 +1042,7 @@ var PRECOS = {
   function find(list,id){for(var i=0;i<list.length;i++) if(list[i].id===id) return list[i]}
   function items(){
     var f=find(P.fundacao,S.f),a=[{k:"f-"+f.id,lv:1,n:f.n,v:f.v}];
+    if(S.cap) a.push({k:"cap"+S.cap,lv:1,n:S.cap+(S.cap>1?" diárias":" diária")+" de gravação",v:S.cap*P.diaria.v});
     P.pecas.forEach(function(o){if(S.fx[o.id]) a.push({k:"fx-"+o.id,lv:1,n:o.n,v:o.v})});
     return a;
   }
@@ -999,16 +1065,22 @@ var PRECOS = {
     gsap.to(o,{v:val,duration:.6,ease:"power2.out",onUpdate:function(){el.textContent=brl(o.v)+(suffix||"")},onComplete:function(){el._v=val}});
   }
   function render(){
-    var a=items(),t1=0;
-    a.forEach(function(x){t1+=x.v});
+    var a=items(),full=0;
+    a.forEach(function(x){full+=x.v});
+    var pct=(P.desconto&&P.desconto.pct)||0,disc=Math.round(full*pct/100),t1=full-disc;
     renderBlocks(a);
+    $("#rowFull").style.display=pct?"":"none";$("#rowDisc").style.display=pct?"":"none";
+    $("#tFull").textContent=brl(full);$("#tDisc").textContent="− "+brl(disc);
+    $("#discLbl").textContent="Desconto de "+pct+"%";$("#discNote").textContent=pct?P.desconto.rotulo:"";
     countTo($("#t1"),t1);
     $("#mT1").textContent=brl(t1);
     $("#payNote").textContent="50% na assinatura ("+brl(t1/2)+"), 50% na entrega";
-    $("#prazoNote").textContent="Prazo do nível 1: "+find(P.fundacao,S.f).prazo+" a partir do contrato.";
+    $("#prazoNote").textContent="Prazo do nível 1: "+find(P.fundacao,S.f).prazo+" a partir do contrato. Ao terminar, orçamos o próximo passo.";
     var who=$("#who").value.trim();
-    var lines=["Montagem da Real Polar (proposta Lokat)","","AGORA, nível 1: "+brl(t1)+" (50% na assinatura, 50% na entrega)"];
+    var lines=["Montagem da Real Polar (proposta Lokat)","","AGORA, nível 1 ("+find(P.fundacao,S.f).prazo+"):"];
     a.forEach(function(x){lines.push("  - "+x.n+": "+brl(x.v))});
+    if(pct) lines.push("  Valor cheio: "+brl(full),"  Desconto de "+pct+"%: − "+brl(disc));
+    lines.push("  Total: "+brl(t1)+" (50% na assinatura, 50% na entrega)");
     var want=Object.keys(S.want).filter(function(k){return S.want[k]});
     lines.push("","DEPOIS, níveis 2 e 3: definidos e orçados juntos, depois da fundação.");
     if(want.length) lines.push("  Já temos interesse em: "+want.join(", "));
@@ -1016,7 +1088,10 @@ var PRECOS = {
     $("#preview").textContent=lines.join("\n");
   }
   $("#who").addEventListener("input",render);
-  syncOpts();render();
+  function setCap(n){S.cap=Math.max(P.diaria.min,Math.min(P.diaria.max,n));$("#capOut").textContent=S.cap;$("#capMinus").disabled=S.cap<=P.diaria.min;$("#capPlus").disabled=S.cap>=P.diaria.max;render()}
+  $("#capMinus").addEventListener("click",function(){setCap(S.cap-1)});
+  $("#capPlus").addEventListener("click",function(){setCap(S.cap+1)});
+  syncOpts();setCap(S.cap);
   $("#copyBtn").addEventListener("click",function(){
     var text=$("#preview").textContent,msg=$("#copyMsg");
     function ok(){msg.textContent="Copiado. Cole no WhatsApp ou no e-mail para a Lokat."}
@@ -1060,7 +1135,7 @@ var PRECOS = {
       .from(".hero-lead",{autoAlpha:0,y:18,duration:.8},.7)
       .from(".hero-ctas .btn",{autoAlpha:0,y:18,duration:.6,stagger:.08},.85)
       .from(".hero .room",{autoAlpha:0,y:30,duration:1.4,ease:"power2.out"},.3)
-      .from(".hint",{autoAlpha:0,duration:.6},1.4);
+      ;
     gsap.to(".hero h1 .soft",{color:"#ffffff",ease:"none",scrollTrigger:{trigger:".hero",start:"top top",end:"bottom 45%",scrub:true}});
     gsap.to(".hero .in",{yPercent:-12,opacity:.3,ease:"none",scrollTrigger:{trigger:".hero",start:"top top",end:"bottom top",scrub:true}});
   })();
@@ -1147,7 +1222,6 @@ var PRECOS = {
   reveal(".cart",[$(".cart")],{autoAlpha:0,y:30});
   reveal(".gantt",".gr .bar",{scaleX:0},{duration:1.1,stagger:.15,ease:"expo.out"});
   reveal(".cycle",".cycle .node",{autoAlpha:0,scale:.5,transformOrigin:"50% 50%"},{ease:"back.out(2)",duration:.7,stagger:.12});
-  reveal(".loop .facts",".loop .facts div",{autoAlpha:0,x:-20},{stagger:.12});
   reveal(".acc",".acc details",{autoAlpha:0,y:16},{stagger:.08,duration:.6});
   gsap.to(".cycle .ring",{rotation:120,transformOrigin:"50% 50%",ease:"none",scrollTrigger:{trigger:".loop",start:"top bottom",end:"bottom top",scrub:true}});
 
