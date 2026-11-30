@@ -186,6 +186,45 @@ p{margin:0 0 14px}
 @keyframes spin{to{transform:rotate(360deg)}}
 @media (max-width:900px){.loop .in{grid-template-columns:1fr}}
 
+/* COMO SE CONECTA */
+.conn{padding:clamp(90px,13vw,160px) 0;background:#fff}
+.conn .head{display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:end;margin-bottom:40px}
+@media (max-width:900px){.conn .head{grid-template-columns:1fr}}
+.map{position:relative;display:grid;grid-template-columns:1fr 1fr 1fr;gap:clamp(24px,6vw,96px)}
+.map svg.links{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none;z-index:0}
+.map .links path{fill:none;stroke:var(--silver-200);stroke-width:1.6;transition:stroke .3s,opacity .3s}
+.map .links path.on{stroke:var(--gelo);stroke-width:2.4;stroke-dasharray:6 8;animation:flow 1.2s linear infinite}
+.map .links path.off{opacity:.25}
+@keyframes flow{to{stroke-dashoffset:-28}}
+.col{position:relative;z-index:1;display:flex;flex-direction:column;gap:10px}
+.col-h{margin-bottom:6px}
+.col-h b{display:block;font-family:var(--serif);font-weight:400;font-size:24px;color:var(--navy-900);font-variation-settings:"SOFT" 100}
+.col-h span{font-size:13.5px;font-weight:600}
+.col-h span.now{color:#15707f}
+.col-h span.later{color:var(--silver-600)}
+.mnode{border:0;cursor:pointer;text-align:left;border-radius:16px;padding:12px 16px;background:var(--silver-50);box-shadow:inset 0 0 0 1.5px var(--silver-200);font-weight:600;font-size:15px;color:var(--navy-900);transition:background .25s,box-shadow .25s,opacity .3s,transform .25s}
+.mnode:hover{box-shadow:inset 0 0 0 1.5px var(--navy-500)}
+.mnode.now{background:#fff}
+.mnode.lit{background:var(--gelo-bg);box-shadow:inset 0 0 0 1.5px var(--gelo)}
+.mnode.sel{background:var(--navy-900);color:#fff;box-shadow:none}
+.mnode.dim{opacity:.4}
+.col.later .mnode{box-shadow:inset 0 0 0 1.5px var(--silver-200);background:repeating-linear-gradient(135deg,#fff 0 8px,var(--silver-50) 8px 16px)}
+.col.later .mnode.lit{background:var(--gelo-bg);box-shadow:inset 0 0 0 1.5px var(--gelo)}
+.col.later .mnode.sel{background:var(--navy-900)}
+.explain{margin-top:30px;background:var(--navy-900);color:#fff;border-radius:22px;padding:22px 26px;display:grid;grid-template-columns:auto 1fr;gap:18px;align-items:center}
+.explain i{width:46px;height:46px;border-radius:50%;background:var(--gelo);color:var(--navy-950);display:grid;place-items:center;font-style:normal;font-family:var(--serif);font-size:20px}
+.explain b{display:block;font-family:var(--serif);font-weight:400;font-size:22px}
+.explain p{margin:2px 0 0;color:#b9cad6;font-size:15.5px}
+.conn .grow{margin-top:26px;display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.conn .grow div{background:var(--silver-50);border-radius:18px;padding:18px 20px;font-size:15px;color:var(--silver-600)}
+.conn .grow b{display:block;color:var(--navy-900);font-size:16px;margin-bottom:4px}
+@media (max-width:760px){.map{grid-template-columns:1fr;gap:34px}.conn .grow{grid-template-columns:1fr}}
+.ghost{border-radius:12px;padding:9px 14px;font-size:13.5px;font-weight:600;color:#8fa6b6;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.22);background:repeating-linear-gradient(135deg,transparent 0 8px,rgba(255,255,255,.04) 8px 16px);display:flex;justify-content:space-between}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:0;cursor:pointer;border-radius:999px;padding:9px 16px;background:#fff;box-shadow:inset 0 0 0 1.5px var(--silver-200);font-weight:600;font-size:14px;transition:background .25s,box-shadow .25s,color .25s}
+.chip:hover{box-shadow:inset 0 0 0 1.5px var(--navy-500)}
+.chip[aria-pressed="true"]{background:var(--navy-900);color:#fff;box-shadow:none}
+
 /* POR ONDE COMEÇAR */
 .start{padding:clamp(90px,13vw,160px) 0;background:var(--silver-50)}
 .start .head{display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:end;margin-bottom:52px}
@@ -375,7 +414,7 @@ footer.end a{color:#fff}
     <nav aria-label="Seções">
       <a href="#hoje">Hoje</a>
       <a href="#niveis">Três níveis</a>
-      <a href="#constancia">Constância</a>
+      <a href="#conexoes">Como se conecta</a>
       <a href="#comecar">Por onde começar</a>
       <a href="#montagem">Monte o investimento</a>
     </nav>
@@ -527,7 +566,7 @@ footer.end a{color:#fff}
         <div><i>2</i><span>Produzimos e publicamos os posts e vídeos, e cuidamos dos anúncios.</span></div>
         <div><i>3</i><span>No fim do mês, mostramos o que trouxe contato e ajustamos o próximo.</span></div>
       </div>
-      <p style="margin-top:22px;color:#8fa6b6;font-size:15px">O que importa medir são contatos e propostas com clientes e arquitetos, não seguidores. A verba dos anúncios é paga direto à plataforma.</p>
+      <p style="margin-top:22px;color:#8fa6b6;font-size:15px">O tamanho desse ciclo, o que entra e o valor definimos juntos quando a marca e os canais estiverem prontos. O que importa medir são contatos e propostas, não seguidores.</p>
     </div>
     <svg class="cycle" viewBox="0 0 520 520" role="img" aria-label="Ciclo mensal: combinar, produzir, publicar, medir e ajustar">
       <circle class="ring" cx="260" cy="260" r="180"/>
@@ -540,6 +579,48 @@ footer.end a{color:#fff}
       <text class="center" x="260" y="256" fill="#fff" font-size="30" font-family="Fraunces, Georgia, serif">Nível 3</text>
       <text class="center" x="260" y="282" fill="#8fa6b6" font-size="14" font-family="Manrope, sans-serif">todo mês</text>
     </svg>
+  </div>
+</section>
+
+<section class="conn" id="conexoes" aria-labelledby="t-conn">
+  <div class="wrap">
+    <div class="head">
+      <div>
+        <span class="kicker">Como as partes se conectam</span>
+        <h2 id="t-conn">Uma parte puxa a outra</h2>
+      </div>
+      <p class="lead">Toque em qualquer parte para ver de onde ela vem e o que ela alimenta depois. Tudo nasce da fundação.</p>
+    </div>
+    <div class="map" id="map">
+      <svg class="links" id="links" aria-hidden="true"></svg>
+      <div class="col now">
+        <div class="col-h"><b>1. Fundação</b><span class="now">o que fazemos agora</span></div>
+        <button class="mnode now" data-n="pos">Posicionamento</button>
+        <button class="mnode now" data-n="voz">Jeito de falar</button>
+        <button class="mnode now" data-n="logo">Logo, cores e fontes</button>
+        <button class="mnode now" data-n="manual">Manual da marca</button>
+      </div>
+      <div class="col later">
+        <div class="col-h"><b>2. Estrutura</b><span class="later">definido depois, conforme a necessidade</span></div>
+        <button class="mnode" data-n="site">Site</button>
+        <button class="mnode" data-n="redes">Instagram e LinkedIn</button>
+        <button class="mnode" data-n="com">Proposta e apresentação</button>
+        <button class="mnode" data-n="obra">Uniforme, placa e veículo</button>
+      </div>
+      <div class="col later">
+        <div class="col-h"><b>3. Constância</b><span class="later">definido depois, conforme a necessidade</span></div>
+        <button class="mnode" data-n="posts">Posts e vídeos</button>
+        <button class="mnode" data-n="ads">Anúncios</button>
+        <button class="mnode" data-n="arq">Relação com arquitetos</button>
+        <button class="mnode" data-n="rel">Relatório do mês</button>
+      </div>
+    </div>
+    <div class="explain" aria-live="polite"><i id="exN">1</i><div><b id="exT">Posicionamento</b><p id="exD"></p></div></div>
+    <div class="grow">
+      <div><b>Agora</b>Fechamos e fazemos a fundação, com valor e prazo definidos.</div>
+      <div><b>No fim da fundação</b>Olhamos juntos o que ela mostrou e escolhemos o que vem primeiro.</div>
+      <div><b>Cada próximo passo</b>Ganha escopo e orçamento próprios, na hora certa. Crescemos aos poucos.</div>
+    </div>
   </div>
 </section>
 
@@ -585,7 +666,7 @@ footer.end a{color:#fff}
         <span class="kicker">Monte o investimento</span>
         <h2 id="t-build">Escolham o que entra</h2>
       </div>
-      <p class="lead">O nível 1 é o contrato de agora. Os níveis 2 e 3 vocês podem marcar para já ver quanto fica; eles entram em contratos separados, depois da marca pronta.</p>
+      <p class="lead">Agora fechamos só o nível 1, a fundação. Os próximos níveis não têm pacote pronto: definimos juntos, aos poucos, com base no que a fundação mostrar.</p>
     </div>
     <noscript><p class="lead">Para montar o investimento, ative o JavaScript ou veja a <a href="imprimir/">versão para imprimir</a>.</p></noscript>
     <div class="bld">
@@ -597,20 +678,8 @@ footer.end a{color:#fff}
           <div class="opts" id="optFx"></div>
         </article>
         <article class="lv" aria-labelledby="b2">
-          <div class="lv-h"><span class="n">2</span><div><h3 id="b2">Estrutura: os canais <span class="tag later">depois, opcional</span></h3><p>Marquem o que querem ter pronto depois da marca.</p></div></div>
-          <div class="opts" id="optE"></div>
-        </article>
-        <article class="lv" aria-labelledby="b3">
-          <div class="lv-h"><span class="n">3</span><div><h3 id="b3">Constância: todo mês <span class="tag later">depois, opcional</span></h3><p>Escolham um plano mensal, se quiserem já ver o valor.</p></div></div>
-          <div class="opts" role="radiogroup" aria-labelledby="b3" id="optC"></div>
-          <div class="extra-row" style="margin-top:10px">
-            <div><b>Diárias de gravação em São Paulo</b><span>Fotógrafo ou videomaker por dia, para obras e equipe. Por mês.</span></div>
-            <div class="stepper" role="group" aria-label="Diárias de gravação por mês">
-              <button type="button" id="capMinus" aria-label="Menos uma diária">−</button>
-              <output id="capOut" aria-live="polite">0</output>
-              <button type="button" id="capPlus" aria-label="Mais uma diária">+</button>
-            </div>
-          </div>
+          <div class="lv-h"><span class="n" style="background:var(--silver-400)">2·3</span><div><h3 id="b2">Os próximos níveis <span class="tag later">orçados depois</span></h3><p>Não entram neste contrato. Se já tiverem algo em mente, marquem; isso ajuda a planejar a sequência. Não gera custo.</p></div></div>
+          <div class="chips" id="interest" role="group" aria-label="Interesse nos próximos níveis"></div>
         </article>
       </div>
       <aside class="cart" id="cart" aria-label="Resumo do investimento">
@@ -618,8 +687,7 @@ footer.end a{color:#fff}
         <div class="blocks" id="blocks" aria-hidden="true"></div>
         <div class="tot">
           <div class="row main"><div><b>Agora: nível 1</b><small id="payNote">50% na assinatura, 50% na entrega</small></div><output id="t1">R$ 0</output></div>
-          <div class="row dim"><div><b>Depois: nível 2</b><small>pagamento único</small></div><output id="t2">—</output></div>
-          <div class="row dim"><div><b>Depois: nível 3</b><small>por mês, anúncios à parte</small></div><output id="t3">—</output></div>
+          <div class="row dim"><div><b>Níveis 2 e 3</b><small>definidos e orçados juntos, depois da fundação</small></div><output>a definir</output></div>
         </div>
         <p class="note" id="prazoNote">Prazo do nível 1: cerca de 6 semanas a partir do contrato.</p>
         <a class="btn btn-gelo" href="#fechar">Mandar esta montagem</a>
@@ -713,18 +781,8 @@ var PRECOS = {
     {id:"apresentacao", n:"Apresentação da empresa", d:"Modelo de slides com a marca nova, para reuniões e propostas.", v:600},
     {id:"obra", n:"Kit obra", d:"Artes de uniforme, placa de obra e adesivo de veículo, prontas para a gráfica.", v:360}
   ],
-  estrutura: [
-    {id:"redes", n:"Instagram e LinkedIn no padrão", d:"Foto de perfil, capas, destaques, textos da bio e 9 posts de abertura.", v:990},
-    {id:"modelos", n:"Modelos de post editáveis", d:"12 modelos no Canva para a equipe publicar sem depender de designer.", v:840},
-    {id:"site", n:"Site novo", d:"Até 5 páginas com a marca nova, funcionando bem no celular.", v:2190}
-  ],
-  constancia: [
-    {id:"nenhum", n:"Ainda não", d:"Decidimos depois da marca e dos canais.", v:0},
-    {id:"economico", n:"Econômico", d:"Publicações enxutas com o material que vocês enviam e anúncios em formato simples.", v:1280},
-    {id:"essencial", n:"Essencial", d:"Planejamento do mês, artes da equipe, roteiro e edição de vídeos e gestão de anúncios.", v:2100},
-    {id:"ampliado", n:"Presença ampliada", d:"Tudo do Essencial, com gestão completa dos anúncios e do perfil da empresa no Google.", v:3200}
-  ],
-  diaria: 1200
+  /* próximos níveis: sem preço, só interesse */
+  proximos: ["Site","Instagram e LinkedIn","Proposta e apresentação","Uniforme, placa e veículo","Posts e vídeos","Anúncios","Relação com arquitetos"]
 };
 </script>
 <script>
@@ -785,8 +843,58 @@ var PRECOS = {
   /* "a partir de" nos níveis */
   var minOf=function(a){return Math.min.apply(null,a.filter(function(x){return x.v>0}).map(function(x){return x.v}))};
   $('[data-from="1"]').innerHTML="a partir de "+brl(minOf(P.fundacao))+"<small>pagamento único</small>";
-  $('[data-from="2"]').innerHTML="itens a partir de "+brl(minOf(P.estrutura))+"<small>pagamento único</small>";
-  $('[data-from="3"]').innerHTML="a partir de "+brl(minOf(P.constancia))+"<small>por mês</small>";
+  $('[data-from="2"]').innerHTML="orçado depois<small>conforme a necessidade</small>";
+  $('[data-from="3"]').innerHTML="orçado depois<small>conforme a necessidade</small>";
+
+  /* MAPA DE CONEXÕES */
+  var LINKS={pos:["site","redes","com"],voz:["site","redes","com"],logo:["site","redes","com","obra"],manual:["site","redes","com","obra"],
+    site:["ads","arq"],redes:["posts","ads"],com:["arq"],obra:["posts"]};
+  var INFO={
+    pos:["1","Posicionamento","Para quem a Real Polar fala primeiro e o que ela promete. Vira os textos do site, das redes e da proposta comercial."],
+    voz:["1","Jeito de falar","As palavras e o tom da marca com arquitetos, clientes e empresas. Toda frase publicada depois segue isso."],
+    logo:["1","Logo, cores e fontes","A parte visual. É o que aparece no site, nas redes, na proposta, no uniforme e na placa de obra."],
+    manual:["1","Manual da marca","Reúne tudo num guia. Qualquer fornecedor, nosso ou de vocês, consegue aplicar a marca sem errar."],
+    site:["2","Site","Usa o posicionamento nos textos e a identidade no visual. Depois recebe quem chega pelos anúncios e pelos arquitetos."],
+    redes:["2","Instagram e LinkedIn","Perfis com a cara e o jeito de falar da marca. São a base onde os posts e anúncios vão rodar."],
+    com:["2","Proposta e apresentação","Os materiais que a equipe comercial usa. Ajudam na conversa com arquitetos e clientes."],
+    obra:["2","Uniforme, placa e veículo","A marca na obra. Gera fotos e vídeos de obra com padrão, que viram conteúdo."],
+    posts:["3","Posts e vídeos","Saem das redes e das obras, com a marca e o jeito de falar já definidos."],
+    ads:["3","Anúncios","Levam gente ao site e às redes. Só fazem sentido com a base pronta."],
+    arq:["3","Relação com arquitetos","Usa o site e a apresentação para mostrar trabalho e abrir conversa."],
+    rel:["3","Relatório do mês","Mostra o que trouxe contato e orienta o próximo mês."]
+  };
+  (function(){
+    var map=$("#map"),svg=$("#links"),nodes=$$("#map .mnode"),paths=[];
+    nodes.forEach(function(n){if(n.dataset.n==="posts"||n.dataset.n==="ads"||n.dataset.n==="arq") LINKS[n.dataset.n]=(LINKS[n.dataset.n]||[]).concat(["rel"])});
+    function byId(id){return map.querySelector('[data-n="'+id+'"]')}
+    function draw(){
+      var m=map.getBoundingClientRect(),horiz=getComputedStyle(map).gridTemplateColumns.split(" ").length>1,html="";
+      paths=[];
+      Object.keys(LINKS).forEach(function(a){LINKS[a].forEach(function(b){
+        var A=byId(a),B=byId(b);if(!A||!B) return;
+        var ra=A.getBoundingClientRect(),rb=B.getBoundingClientRect(),d;
+        if(horiz){var x1=ra.right-m.left,y1=ra.top+ra.height/2-m.top,x2=rb.left-m.left,y2=rb.top+rb.height/2-m.top,c=(x2-x1)/2;d="M"+x1+" "+y1+" C "+(x1+c)+" "+y1+", "+(x2-c)+" "+y2+", "+x2+" "+y2}
+        else{var X1=ra.left+ra.width*.85-m.left,Y1=ra.bottom-m.top,X2=rb.left+rb.width*.85-m.left,Y2=rb.top-m.top;d="M"+X1+" "+Y1+" C "+(X1+60)+" "+(Y1+40)+", "+(X2+60)+" "+(Y2-40)+", "+X2+" "+Y2}
+        html+='<path data-a="'+a+'" data-b="'+b+'" d="'+d+'"/>';
+      })});
+      svg.innerHTML=html;select(cur,true);
+    }
+    function down(id,set){(LINKS[id]||[]).forEach(function(x){if(!set[x]){set[x]=1;down(x,set)}});return set}
+    function up(id,set){Object.keys(LINKS).forEach(function(a){if(LINKS[a].indexOf(id)>-1&&!set[a]){set[a]=1;up(a,set)}});return set}
+    var cur="pos";
+    function select(id,silent){
+      cur=id;var lit=down(id,{}),src=up(id,{}),all={};for(var k in lit) all[k]=1;for(var k2 in src) all[k2]=1;all[id]=1;
+      nodes.forEach(function(n){var x=n.dataset.n;n.classList.toggle("sel",x===id);n.classList.toggle("lit",x!==id&&!!all[x]);n.classList.toggle("dim",!all[x]);n.setAttribute("aria-pressed",x===id?"true":"false")});
+      $$("path",svg).forEach(function(p){var on=all[p.dataset.a]&&all[p.dataset.b];p.classList.toggle("on",!!on);p.classList.toggle("off",!on)});
+      var i=INFO[id];$("#exN").textContent=i[0];$("#exT").textContent=i[1];$("#exD").textContent=i[2];
+      if(!silent&&window.gsap&&!reduce) gsap.fromTo(".explain",{y:6,autoAlpha:.6},{y:0,autoAlpha:1,duration:.35});
+    }
+    nodes.forEach(function(n){n.addEventListener("click",function(){select(n.dataset.n)});n.addEventListener("mouseenter",function(){if(window.matchMedia("(hover:hover)").matches) select(n.dataset.n)})});
+    draw();
+    window.addEventListener("resize",function(){clearTimeout(map._t);map._t=setTimeout(draw,150)});
+    if(document.fonts&&document.fonts.ready) document.fonts.ready.then(draw);
+    window.addEventListener("load",draw);
+  })();
 
   /* PASSOS */
   var STEPS=[
@@ -798,8 +906,8 @@ var PRECOS = {
      f:[["Vocês fazem","Uma reunião para escolher o caminho"],["Vocês recebem","O posicionamento e o guia de como falar"]],ap:"Vocês aprovam o posicionamento",pic:"strat"},
     {dur:"Semanas 3 a 5",t:"Logo e cores",d:"Ajustamos o logo atual ou mostramos propostas de logo novo. Depois vêm as cores, as fontes e os testes em tamanho pequeno, no celular e impresso.",
      f:[["Vocês fazem","A escolha e os ajustes numa única mensagem"],["Vocês recebem","Logo em todas as versões, cores e fontes"]],ap:"Vocês aprovam o visual",pic:"ident"},
-    {dur:"Semana 6",t:"Entrega",d:"Entregamos o manual da marca e todos os arquivos organizados. Se escolheram peças prontas, elas vêm junto. Uma reunião fecha o nível 1.",
-     f:[["Vocês fazem","A reunião final com quem aprova"],["Vocês recebem","Tudo pronto para os próximos níveis"]],ap:"Nível 1 concluído",pic:"deliv"}
+    {dur:"Semana 6",t:"Entrega",d:"Entregamos o manual da marca e todos os arquivos organizados. Se escolheram peças prontas, elas vêm junto. Na reunião final, olhamos juntos o que a fundação mostrou e escolhemos o próximo passo.",
+     f:[["Vocês fazem","A reunião final com quem aprova"],["Vocês recebem","A marca pronta e a sugestão do próximo passo"]],ap:"Nível 1 concluído",pic:"deliv"}
   ];
   var PICS={
     contract:'<svg viewBox="0 0 320 240" class="hand-soft"><path class="nf" d="M96 24 C 96 20, 224 20, 224 24 L 226 206 C 226 212, 98 212, 96 206 Z"/><path class="lt draw" d="M116 58 C 150 56, 180 60, 204 58 M116 80 C 150 78, 180 82, 204 80 M116 102 C 140 100, 160 104, 184 102"/><path class="ac draw" d="M118 176 C 128 160, 138 186, 150 172 S 168 158, 176 174 S 190 176, 204 164"/><circle class="acf" cx="230" cy="56" r="18"/><path d="M222 56 l6 6 l10 -12" stroke="#0b2132" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>',
@@ -838,7 +946,7 @@ var PRECOS = {
   setStep(0,true);
 
   /* MONTAGEM */
-  var S={f:"organizar",fx:{},e:{},c:"nenhum",cap:0};
+  var S={f:"organizar",fx:{},want:{}};
   var CHECK='<svg viewBox="0 0 16 16" fill="none"><path d="M3.5 8.5l3 3 6-7" stroke="#0b2132" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   function optHTML(o,type,group,unit){
     var inc=o.inc?'<ul class="inc">'+o.inc.map(function(x){return '<li>'+x+'</li>'}).join("")+'</ul>':"";
@@ -849,8 +957,11 @@ var PRECOS = {
   }
   $("#optF").innerHTML=P.fundacao.map(function(o){return optHTML(o,"radio","f")}).join("");
   $("#optFx").innerHTML=P.pecas.map(function(o){return optHTML(o,"check","fx")}).join("");
-  $("#optE").innerHTML=P.estrutura.map(function(o){return optHTML(o,"check","e")}).join("");
-  $("#optC").innerHTML=P.constancia.map(function(o){return optHTML(o,"radio","c","por mês")}).join("");
+  $("#interest").innerHTML=P.proximos.map(function(x){return '<button type="button" class="chip" aria-pressed="false">'+x+'</button>'}).join("");
+  $$("#interest .chip").forEach(function(c){c.addEventListener("click",function(){
+    var on=c.getAttribute("aria-pressed")!=="true";c.setAttribute("aria-pressed",on?"true":"false");S.want[c.textContent]=on;render();
+    if(anim) gsap.fromTo(c,{scale:.92},{scale:1,duration:.5,ease:"elastic.out(1,.5)"});
+  })});
   function syncOpts(){
     $$(".opt").forEach(function(b){
       var g=b.dataset.g,id=b.dataset.id,on=(g==="f"&&S.f===id)||(g==="c"&&S.c===id)||(g==="fx"&&S.fx[id])||(g==="e"&&S.e[id]);
@@ -867,16 +978,13 @@ var PRECOS = {
   function items(){
     var f=find(P.fundacao,S.f),a=[{k:"f-"+f.id,lv:1,n:f.n,v:f.v}];
     P.pecas.forEach(function(o){if(S.fx[o.id]) a.push({k:"fx-"+o.id,lv:1,n:o.n,v:o.v})});
-    P.estrutura.forEach(function(o){if(S.e[o.id]) a.push({k:"e-"+o.id,lv:2,n:o.n,v:o.v})});
-    var c=find(P.constancia,S.c);
-    if(c&&c.v) a.push({k:"c-"+c.id,lv:3,n:"Plano "+c.n,v:c.v,m:1});
-    if(S.cap) a.push({k:"cap"+S.cap,lv:3,n:S.cap+(S.cap>1?" diárias":" diária")+" de gravação",v:S.cap*P.diaria,m:1});
     return a;
   }
   var prevKeys=null;
   function renderBlocks(a){
     var host=$("#blocks");
-    host.innerHTML='<div class="blk ground">Contrato do nível 1<span>início</span></div>'+a.map(function(x){return '<div class="blk l'+x.lv+'" data-k="'+x.k+'">'+x.n+'<span>'+brl(x.v)+(x.m?"/mês":"")+'</span></div>'}).join("");
+    host.innerHTML='<div class="blk ground">Contrato do nível 1<span>início</span></div>'+a.map(function(x){return '<div class="blk l'+x.lv+'" data-k="'+x.k+'">'+x.n+'<span>'+brl(x.v)+'</span></div>'}).join("")+
+      '<div class="ghost">2. Estrutura<span>a definir juntos</span></div><div class="ghost">3. Constância<span>a definir juntos</span></div>';
     if(anim&&prevKeys){
       $$(".blk[data-k]",host).forEach(function(el){
         if(prevKeys.indexOf(el.dataset.k)===-1) gsap.fromTo(el,{y:-120,autoAlpha:0,rotation:gsap.utils.random(-5,5)},{y:0,autoAlpha:1,rotation:0,duration:.8,ease:"bounce.out"});
@@ -891,26 +999,24 @@ var PRECOS = {
     gsap.to(o,{v:val,duration:.6,ease:"power2.out",onUpdate:function(){el.textContent=brl(o.v)+(suffix||"")},onComplete:function(){el._v=val}});
   }
   function render(){
-    var a=items(),t1=0,t2=0,t3=0;
-    a.forEach(function(x){if(x.lv===1) t1+=x.v; else if(x.lv===2) t2+=x.v; else t3+=x.v});
+    var a=items(),t1=0;
+    a.forEach(function(x){t1+=x.v});
     renderBlocks(a);
-    countTo($("#t1"),t1);countTo($("#t2"),t2);countTo($("#t3"),t3,"/mês");
+    countTo($("#t1"),t1);
     $("#mT1").textContent=brl(t1);
     $("#payNote").textContent="50% na assinatura ("+brl(t1/2)+"), 50% na entrega";
     $("#prazoNote").textContent="Prazo do nível 1: "+find(P.fundacao,S.f).prazo+" a partir do contrato.";
     var who=$("#who").value.trim();
     var lines=["Montagem da Real Polar (proposta Lokat)","","AGORA, nível 1: "+brl(t1)+" (50% na assinatura, 50% na entrega)"];
-    a.filter(function(x){return x.lv===1}).forEach(function(x){lines.push("  - "+x.n+": "+brl(x.v))});
-    if(t2){lines.push("","DEPOIS, nível 2: "+brl(t2));a.filter(function(x){return x.lv===2}).forEach(function(x){lines.push("  - "+x.n+": "+brl(x.v))})}
-    if(t3){lines.push("","DEPOIS, nível 3: "+brl(t3)+"/mês (anúncios pagos à parte)");a.filter(function(x){return x.lv===3}).forEach(function(x){lines.push("  - "+x.n+": "+brl(x.v)+"/mês")})}
+    a.forEach(function(x){lines.push("  - "+x.n+": "+brl(x.v))});
+    var want=Object.keys(S.want).filter(function(k){return S.want[k]});
+    lines.push("","DEPOIS, níveis 2 e 3: definidos e orçados juntos, depois da fundação.");
+    if(want.length) lines.push("  Já temos interesse em: "+want.join(", "));
     if(who) lines.push("","Quem aprova e datas: "+who);
     $("#preview").textContent=lines.join("\n");
   }
-  function setCap(n){S.cap=Math.max(0,Math.min(4,n));$("#capOut").textContent=S.cap;$("#capMinus").disabled=S.cap<=0;$("#capPlus").disabled=S.cap>=4;render()}
-  $("#capMinus").addEventListener("click",function(){setCap(S.cap-1)});
-  $("#capPlus").addEventListener("click",function(){setCap(S.cap+1)});
   $("#who").addEventListener("input",render);
-  syncOpts();setCap(0);
+  syncOpts();render();
   $("#copyBtn").addEventListener("click",function(){
     var text=$("#preview").textContent,msg=$("#copyMsg");
     function ok(){msg.textContent="Copiado. Cole no WhatsApp ou no e-mail para a Lokat."}
@@ -1032,7 +1138,7 @@ var PRECOS = {
     var io=new IntersectionObserver(function(es){if(es[0].isIntersecting){io.disconnect();gsap.to(els,to)}},{rootMargin:"0px 0px -12% 0px"});
     io.observe(tEl);
   }
-  $$(".start .head, .build .head, .timeline h2, .rules h2, .close h2, .loop h2").forEach(function(el){reveal(el,[el],{autoAlpha:0,y:34})});
+  $$(".conn .head, .start .head, .build .head, .timeline h2, .rules h2, .close h2, .loop h2").forEach(function(el){reveal(el,[el],{autoAlpha:0,y:34})});
   reveal(".track",".stp",{autoAlpha:0,y:24},{ease:"back.out(1.8)",duration:.7});
   var io2=new IntersectionObserver(function(es){if(es[0].isIntersecting){io2.disconnect();drawPaths(pic,0)}},{rootMargin:"0px 0px -15% 0px"});
   io2.observe($(".stage"));
