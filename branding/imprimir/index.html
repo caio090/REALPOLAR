@@ -6,526 +6,204 @@
 <meta name="color-scheme" content="light" />
 <meta name="robots" content="noindex,nofollow" />
 <meta name="theme-color" content="#102b40" />
-<title>Real Polar | Proposta da Fase 1: marca e posicionamento</title>
-<meta name="description" content="Proposta da Fase 1 para a Real Polar: diagnóstico, estratégia, linguagem, identidade visual e manual de marca, com etapas de aprovação." />
+<title>Real Polar | Proposta em A4: marca, canais e constância</title>
+<meta name="description" content="Versão para imprimir da proposta da Lokat para a Real Polar: fundação, estrutura e constância, com valores e condições." />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Condensed:wght@400;500;600&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT@9..144,300..600,0..100&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet" />
 <style>
-/*
-  Direção: caderno de pranchas A4, como um projeto técnico.
-  Cada folha trata de um assunto e termina num carimbo (cliente, documento, revisão, folha).
-  Paleta derivada do azul-marinho e do prata já usados pela Real Polar.
-  Uma única cor de destaque (gelo) marca só os pontos de aprovação.
-*/
-:root{
-  --navy:#102b40;
-  --navy-2:#24465f;
-  --ink:#1b2833;
-  --ink-2:#4b5b67;
-  --line:#c5d0d8;
-  --line-2:#e3e9ed;
-  --paper:#ffffff;
-  --desk:#dfe5e9;
-  --gelo:#2c8ca3;
-  --gelo-bg:#e6f3f6;
-  --sans:"IBM Plex Sans",system-ui,"Segoe UI",Roboto,Arial,sans-serif;
-  --cond:"IBM Plex Sans Condensed","Arial Narrow",var(--sans);
-}
+/* Caderno A4. Os valores vêm de ../precos.js, a mesma fonte da página interativa. */
+:root{--navy:#0b2132;--navy-2:#1e4762;--ink:#14222d;--ink-2:#4b5b67;--line:#c5d0d8;--line-2:#e3e9ed;--paper:#fff;--desk:#dfe5e9;--gelo:#2c8ca3;--gelo-bg:#e6f3f6;--amber:#8a5a00;--amber-bg:#fff2d4;
+  --serif:"Fraunces",Georgia,serif;--sans:"Manrope",system-ui,"Segoe UI",Roboto,Arial,sans-serif}
 *{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--desk);color:var(--ink);font:400 10.5pt/1.55 var(--sans);-webkit-font-smoothing:antialiased}
+body{margin:0;background:var(--desk);color:var(--ink);font:400 10pt/1.5 var(--sans);-webkit-font-smoothing:antialiased}
 :focus-visible{outline:3px solid var(--gelo);outline-offset:3px}
-a{color:var(--navy-2)}
-.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
-
-/* barra de tela (não imprime) */
 .toolbar{position:sticky;top:0;z-index:5;background:var(--navy);color:#fff}
 .toolbar .in{max-width:210mm;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 16px;font-size:9.5pt}
 .toolbar p{margin:0;color:#c9d6df}
-.toolbar p b{color:#fff;font-weight:600}
-.btn{font:500 9.5pt var(--sans);background:#fff;color:var(--navy);border:0;border-radius:4px;padding:8px 14px;cursor:pointer;white-space:nowrap}
-.btn:active{transform:scale(.97)}
-
-/* folhas */
+.btn{font:600 9.5pt var(--sans);background:#fff;color:var(--navy);border:0;border-radius:999px;padding:8px 14px;cursor:pointer;white-space:nowrap;text-decoration:none}
+.btn.ghost{background:transparent;color:#fff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.4)}
 .doc{padding:24px 0 48px;display:grid;gap:24px;justify-content:center}
-.sheet{width:210mm;height:297mm;background:var(--paper);box-shadow:0 1px 2px rgba(16,43,64,.12),0 8px 24px rgba(16,43,64,.08);display:flex;flex-direction:column;padding:18mm 17mm 0;overflow:hidden;position:relative}
+.sheet{width:210mm;height:297mm;background:var(--paper);box-shadow:0 1px 2px rgba(11,33,50,.12),0 8px 24px rgba(11,33,50,.08);display:flex;flex-direction:column;padding:16mm 16mm 0;overflow:hidden}
 .body{flex:1;min-height:0;display:flex;flex-direction:column}
-
-/* carimbo */
-.stamp{margin:0 -17mm;border-top:1.2pt solid var(--navy);display:grid;grid-template-columns:1fr 2.3fr .8fr .9fr 1fr;font-family:var(--cond);font-size:7.5pt;line-height:1.3;color:var(--ink)}
+.stamp{margin:0 -16mm;border-top:1.2pt solid var(--navy);display:grid;grid-template-columns:1fr 2.4fr .8fr .9fr 1fr;font-size:7.5pt;line-height:1.3}
 .stamp div{padding:2.4mm 3mm 2.8mm;border-left:.6pt solid var(--line)}
-.stamp div:first-child{border-left:0;padding-left:17mm}
-.stamp div:last-child{padding-right:17mm}
+.stamp div:first-child{border-left:0;padding-left:16mm}
+.stamp div:last-child{padding-right:16mm}
 .stamp span{display:block;color:var(--ink-2);font-size:6.5pt;margin-bottom:.6mm}
 .stamp b{font-weight:600;font-size:8pt;white-space:nowrap}
-
-/* tipografia */
-h1,h2,h3{font-family:var(--cond);color:var(--navy);font-weight:600;margin:0}
-h1{font-size:40pt;line-height:1.02;letter-spacing:-.01em}
-h2{font-size:22pt;line-height:1.1;margin-bottom:5mm;max-width:24ch}
-h3{font-size:11.5pt;line-height:1.25;margin-bottom:1.5mm}
-p{margin:0 0 3mm}
-.lead{font-size:12pt;line-height:1.5;color:var(--ink-2);max-width:60ch;margin-bottom:8mm}
-.small{font-size:9pt;color:var(--ink-2)}
-ul.plain{margin:0;padding-left:4.5mm}
-ul.plain li{margin:0 0 1.6mm}
-ul.plain li::marker{color:var(--navy-2)}
-.cols{display:grid;grid-template-columns:1fr 1fr;gap:8mm}
-.rule{border-top:.6pt solid var(--line);padding-top:4mm}
-
-/* capa */
-.cover .body{justify-content:space-between;padding-bottom:12mm}
-.cover .who{font-family:var(--cond);font-size:11pt;color:var(--ink-2)}
-.cover .who b{color:var(--navy);font-weight:600}
-.cover h1{margin:0 0 6mm;max-width:12ch}
-.cover .lead{margin-bottom:0}
-.phasebar{display:grid;grid-template-columns:repeat(3,1fr);gap:2mm}
-.phasebar div{border-top:3pt solid var(--line);padding-top:3mm}
-.phasebar div.on{border-color:var(--navy)}
-.phasebar b{display:block;font-family:var(--cond);font-weight:600;color:var(--navy);font-size:11pt}
-.phasebar span{font-size:9pt;color:var(--ink-2)}
-.phasebar div:not(.on) b{color:var(--ink-2)}
-.cover .note{border-left:2pt solid var(--navy);padding:1mm 0 1mm 4mm;font-size:9.5pt;color:var(--ink-2);max-width:120mm}
-
-/* pedido */
-.asks{display:grid;gap:5mm;margin-bottom:9mm}
-.ask{display:grid;grid-template-columns:38mm 1fr;gap:6mm;border-top:.6pt solid var(--line);padding-top:4mm}
-.ask h3{margin:0}
-.ask p{margin:0;color:var(--ink-2)}
-
-/* fases */
-.phases{display:grid;grid-template-columns:repeat(3,1fr);border:.6pt solid var(--line)}
-.phase{padding:5mm;border-left:.6pt solid var(--line)}
-.phase:first-child{border-left:0;background:var(--navy);color:#fff}
-.phase:first-child h3{color:#fff}
-.phase:first-child p{color:#d3dee6}
-.phase .when{font-family:var(--cond);font-size:8.5pt;color:var(--ink-2);margin-bottom:2mm;display:block}
-.phase:first-child .when{color:#9fd3e0}
-.phase p{margin:0;font-size:9.5pt;color:var(--ink-2)}
-
-/* observado */
-.obs{display:grid;grid-template-columns:1fr 1fr;gap:0;border:.6pt solid var(--line)}
-.obs > div{padding:5mm 6mm}
-.obs > div + div{border-left:.6pt solid var(--line);background:#f6f8f9}
-.obs h3{margin-bottom:3mm}
-
-/* sistema de marca: onde se aplica */
-.uses{display:grid;grid-template-columns:repeat(4,1fr);border-top:.6pt solid var(--line);border-left:.6pt solid var(--line);margin-top:2mm}
-.uses div{border-right:.6pt solid var(--line);border-bottom:.6pt solid var(--line);padding:3mm;font-size:9.5pt;min-height:16mm}
-.uses b{display:block;font-family:var(--cond);font-weight:600;color:var(--navy);font-size:10pt}
-.uses span{color:var(--ink-2);font-size:8.5pt}
-
-/* método */
-.steps{list-style:none;margin:0;padding:0;counter-reset:s}
-.step{display:grid;grid-template-columns:12mm 1fr;gap:5mm;padding-bottom:5.5mm;position:relative}
-.step:not(:last-child)::before{content:"";position:absolute;left:5.7mm;top:12mm;bottom:0;border-left:.8pt solid var(--line)}
-.step .n{width:12mm;height:12mm;border:1pt solid var(--navy);border-radius:50%;display:grid;place-items:center;font-family:var(--cond);font-weight:600;color:var(--navy);font-size:11pt;background:#fff}
-.step:first-child .n{background:var(--navy);color:#fff}
-.step h3{margin-top:1.5mm}
-.step p{margin:0 0 2mm;color:var(--ink-2);font-size:10pt}
-.gate{display:inline-block;font-family:var(--cond);font-weight:500;font-size:8.5pt;color:var(--gelo);background:var(--gelo-bg);padding:.8mm 2.5mm;border-radius:2px;margin-right:1.5mm}
-
-/* tabelas */
-table{width:100%;border-collapse:collapse;font-size:9pt;margin-bottom:6mm}
-caption{text-align:left;font-family:var(--cond);font-weight:600;color:var(--navy);font-size:11pt;padding-bottom:2mm}
-th,td{text-align:left;vertical-align:top;padding:2mm 2.5mm;border-bottom:.6pt solid var(--line-2)}
-thead th{font-family:var(--cond);font-weight:500;font-size:8pt;color:var(--ink-2);border-bottom:1pt solid var(--navy)}
-td:first-child{font-weight:500;color:var(--ink);width:38%}
-td.c{color:var(--ink-2)}
-.tbc{font-family:var(--cond);font-size:8pt;color:#8a5a00;background:#fff4dc;padding:.3mm 1.5mm;border-radius:2px;white-space:nowrap}
-.tw{overflow-x:auto}
-
-/* caminhos */
-.paths{display:grid;grid-template-columns:1fr 1fr;border:.6pt solid var(--line);margin-bottom:8mm}
-.path{padding:5mm 6mm}
-.path + .path{border-left:.6pt solid var(--line)}
-.path .k{font-family:var(--cond);font-size:9pt;color:var(--ink-2)}
-.path h3{font-size:14pt;margin:.5mm 0 2mm}
-.path p{font-size:9.5pt;color:var(--ink-2)}
-.path dl{margin:3mm 0 0;display:grid;grid-template-columns:auto 1fr;gap:1.5mm 4mm;font-size:9pt}
-.path dt{color:var(--ink-2)}
+h1,h2,h3{font-family:var(--serif);font-weight:400;color:var(--navy);margin:0;font-variation-settings:"SOFT" 100}
+h1{font-size:38pt;line-height:1.02;max-width:12ch}
+h2{font-size:21pt;line-height:1.12;margin-bottom:4mm;max-width:26ch}
+h3{font-size:12.5pt;line-height:1.25;margin-bottom:1.5mm}
+p{margin:0 0 2.5mm}
+.lead{font-size:11pt;color:var(--ink-2);max-width:62ch;margin-bottom:6mm}
+.small{font-size:8.5pt;color:var(--ink-2)}
+ul{margin:0;padding-left:4.5mm}li{margin:0 0 1.2mm}
+.tag{display:inline-block;font-size:7.5pt;font-weight:700;padding:.4mm 2.2mm;border-radius:99px;background:var(--line-2);color:var(--ink-2);vertical-align:middle}
+.tag.now{background:var(--navy);color:#fff}.tag.ext{background:var(--amber-bg);color:var(--amber)}
+table{width:100%;border-collapse:collapse;font-size:8.8pt;margin-bottom:5mm}
+th,td{text-align:left;vertical-align:top;padding:2mm 2.2mm;border-bottom:.6pt solid var(--line-2)}
+thead th{font-weight:600;font-size:7.8pt;color:var(--ink-2);border-bottom:1pt solid var(--navy)}
+td.v{white-space:nowrap;font-weight:600;color:var(--navy)}
+td s{color:#9aaab6;font-weight:400;margin-right:1.5mm}
+.cover .body{justify-content:space-between;padding-bottom:10mm}
+.levels{display:grid;grid-template-columns:repeat(3,1fr);gap:2mm}
+.levels div{border-top:3pt solid var(--line);padding-top:3mm}
+.levels div.on{border-color:var(--navy)}
+.levels b{display:block;font-family:var(--serif);font-weight:400;color:var(--navy);font-size:12.5pt}
+.levels span{font-size:8.5pt;color:var(--ink-2)}
+.note{border-left:2pt solid var(--navy);padding:1mm 0 1mm 4mm;font-size:9pt;color:var(--ink-2);max-width:130mm}
+.paths{display:grid;grid-template-columns:1fr 1fr;border:.6pt solid var(--line);margin-bottom:5mm}
+.path{padding:4.5mm 5mm}.path+.path{border-left:.6pt solid var(--line)}
+.path h3{margin-bottom:1mm}
+.path dl{margin:3mm 0 0;display:grid;gap:2mm;font-size:9pt}
+.path dt{font-weight:700;font-size:7.8pt;color:var(--ink-2)}
 .path dd{margin:0}
-
-/* cronograma */
-.gantt{display:grid;gap:1.8mm;font-size:9pt}
-.gr{display:grid;grid-template-columns:44mm 1fr;gap:4mm;align-items:center}
-.gr .t{display:grid;grid-template-columns:repeat(6,1fr);gap:1mm;height:6mm}
-.gr .t i{background:var(--line-2);border-radius:1px}
-.gr .t i.on{background:var(--navy-2)}
-.gr .t i.g{background:var(--gelo)}
-.gr.wk .t{height:auto}
-.gr.wk .t i{background:none;text-align:center;font-style:normal;font-family:var(--cond);color:var(--ink-2);font-size:8pt}
-
-/* investimento */
-.inv{border:1pt solid var(--navy);padding:6mm 7mm;margin-bottom:8mm}
-.inv .st{font-family:var(--cond);font-weight:600;color:var(--navy);font-size:13pt;margin-bottom:2mm}
-.inv ol{margin:3mm 0 0;padding-left:5mm}
-.inv li{margin-bottom:2.5mm}
-.inv li span{display:block;color:var(--ink-2);font-size:9pt}
-.next{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-top:1pt solid var(--navy)}
-.next div{padding:4mm 4mm 0 0}
-.next div + div{padding-left:4mm;border-left:.6pt solid var(--line)}
-.next b{display:block;font-family:var(--cond);font-weight:600;color:var(--navy);font-size:11pt;margin-bottom:1mm}
-.next p{font-size:9.5pt;color:var(--ink-2);margin:0}
-
-/* tela pequena: as folhas viram fluxo contínuo */
+.box{background:#f4f7f9;border-radius:3mm;padding:4mm 5mm;margin-bottom:5mm}
+.pay{display:grid;grid-template-columns:1fr 1fr;gap:4mm;margin-bottom:5mm}
+.pay > div{border:.6pt solid var(--line);padding:4mm 5mm;border-radius:2mm}
+.pay b{display:block;font-family:var(--serif);font-weight:400;font-size:15pt;color:var(--navy)}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:6mm}
+.cyc{display:grid;grid-template-columns:repeat(3,1fr);gap:2.5mm;margin-bottom:5mm}
+.cyc div{border:.6pt solid var(--line);border-radius:2mm;padding:3mm}
+.cyc b{display:block;color:var(--navy);font-size:9.5pt}
+.cyc span{font-size:8.2pt;color:var(--ink-2)}
+.next{display:grid;grid-template-columns:repeat(3,1fr);border-top:1pt solid var(--navy)}
+.next div{padding:4mm 4mm 0 0}.next div+div{padding-left:4mm;border-left:.6pt solid var(--line)}
+.next b{display:block;font-family:var(--serif);font-weight:400;color:var(--navy);font-size:11.5pt;margin-bottom:1mm}
 @media screen and (max-width:820px){
-  body{font-size:15px;background:var(--paper)}
-  .doc{padding:0;gap:0}
-  .sheet{width:100%;height:auto;box-shadow:none;padding:28px 20px 0;border-bottom:8px solid var(--desk)}
-  .stamp{margin:24px -20px 0;grid-template-columns:1fr 1fr;font-size:11px}
-  .stamp div{border-left:0;border-top:.6pt solid var(--line);padding:8px 20px!important}
+  body{background:#fff;font-size:15px}.doc{padding:0;gap:0}
+  .sheet{width:100%;height:auto;box-shadow:none;padding:26px 18px 0;border-bottom:8px solid var(--desk)}
+  .stamp{margin:22px -18px 0;grid-template-columns:1fr 1fr;font-size:11px}.stamp div{border-left:0;border-top:.6pt solid var(--line);padding:8px 18px!important}
   .stamp div:nth-child(2){grid-column:1/-1;order:-1;border-top:0}
-  .stamp span{font-size:10px}.stamp b{font-size:12px}
-  h1{font-size:40px}h2{font-size:28px;margin-bottom:16px}h3{font-size:16px}
-  .lead{font-size:17px;margin-bottom:24px}
-  .cover .body{gap:40px;padding-bottom:32px}
-  .cols,.obs,.paths,.next{grid-template-columns:1fr}
-  .obs > div + div,.path + .path{border-left:0;border-top:.6pt solid var(--line)}
-  .next div,.next div + div{padding:14px 0;border-left:0;border-bottom:.6pt solid var(--line)}
-  .phases{grid-template-columns:1fr}
-  .phase{border-left:0;border-top:.6pt solid var(--line)}
-  .phase:first-child{border-top:0}
-  .phasebar{grid-template-columns:1fr;gap:12px}
-  .ask{grid-template-columns:1fr;gap:4px}
-  .uses{grid-template-columns:1fr 1fr}
-  .gr{grid-template-columns:1fr;gap:4px}
-  table{font-size:13px}
-  th,td{padding:8px}
+  h1{font-size:38px}h2{font-size:26px}
+  .levels,.paths,.pay,.cols,.cyc,.next{grid-template-columns:1fr}.path+.path{border-left:0;border-top:.6pt solid var(--line)}
+  .next div,.next div+div{padding:12px 0;border-left:0}
+  table{display:block;overflow-x:auto;font-size:13px}
   .toolbar p{display:none}
 }
-
-@media print{
-  @page{size:A4;margin:0}
-  body{background:#fff}
-  .toolbar{display:none}
-  .doc{padding:0;gap:0;display:block}
-  .sheet{box-shadow:none;break-after:page;page-break-after:always}
-  .sheet:last-child{break-after:auto;page-break-after:auto}
-  .phase:first-child,.step:first-child .n{-webkit-print-color-adjust:exact;print-color-adjust:exact}
-  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
-}
-@media (prefers-reduced-motion:reduce){.btn:active{transform:none}}
+@media print{@page{size:A4;margin:0}body{background:#fff}.toolbar{display:none}.doc{display:block;padding:0}
+  .sheet{box-shadow:none;break-after:page}.sheet:last-child{break-after:auto}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
 </style>
 </head>
 <body>
-
-<div class="toolbar">
-  <div class="in">
-    <p><b>Versão de trabalho.</b> Quantidades, prazo e investimento ainda dependem de confirmação.</p>
-    <span style="display:flex;gap:8px"><a class="btn" href="../" style="text-decoration:none;background:transparent;color:#fff;border:1px solid rgba(255,255,255,.4)">Ver apresentação</a><button class="btn" type="button" onclick="window.print()">Imprimir ou salvar em PDF</button></span>
-  </div>
-</div>
+<div class="toolbar"><div class="in"><p>Versão para imprimir. Os valores são os mesmos da página interativa.</p>
+  <span style="display:flex;gap:8px"><a class="btn ghost" href="../">Ver apresentação</a><button class="btn" type="button" onclick="window.print()">Imprimir ou salvar em PDF</button></span></div></div>
 
 <main class="doc">
 
-<!-- FOLHA 1 · CAPA -->
-<section class="sheet cover" aria-labelledby="f1">
-  <div class="body">
-    <div class="who"><b>Real Polar</b> &nbsp;/&nbsp; proposta preparada pela Lokat</div>
-    <div>
-      <h1 id="f1">Estruturação de marca e posicionamento</h1>
-      <p class="lead">Antes de site, redes, anúncios ou brindes, decidir e documentar quem a Real Polar é, para quem fala, o que pode provar e como isso aparece em cada peça.</p>
-    </div>
-    <div>
-      <div class="phasebar" aria-label="Três fases do trabalho">
-        <div class="on"><b>Fase 1. Marca e posicionamento</b><span>Esta proposta</span></div>
-        <div><b>Fase 2. Estrutura digital</b><span>Orçamento separado, depois</span></div>
-        <div><b>Fase 3. Marketing e prospecção</b><span>Orçamento separado, depois</span></div>
-      </div>
-    </div>
-    <p class="note">Nada descrito aqui começa antes de proposta aprovada e contrato assinado. Esta é uma versão de trabalho: quantidades, prazo e investimento serão fechados depois das quatro confirmações da folha 10.</p>
+<section class="sheet cover" aria-labelledby="c1"><div class="body">
+  <p class="small"><b style="color:var(--navy)">Real Polar</b> / proposta da Lokat</p>
+  <div><h1 id="c1">Primeiro a marca. Depois os canais. Depois a constância.</h1>
+  <p class="lead" style="margin-top:6mm">Como numa obra: fundação, estrutura e o sistema funcionando. Agora contratamos só a fundação, a marca organizada antes de qualquer anúncio, post ou brinde.</p></div>
+  <div class="levels">
+    <div class="on"><b>1. Fundação</b><span>Agora. 2 meses, pago uma vez.</span></div>
+    <div><b>2. Estrutura</b><span>Depois, contrato separado. Pago uma vez.</span></div>
+    <div><b>3. Constância</b><span>Depois, contrato separado. Mensal.</span></div>
   </div>
-  <footer class="stamp"><div><span>Cliente</span><b>Real Polar</b></div><div><span>Documento</span><b>Proposta da Fase 1. Marca e posicionamento</b></div><div><span>Revisão</span><b>R0 trabalho</b></div><div><span>Data</span><b>30/11/2026</b></div><div><span>Folha</span><b>01 de 10</b></div></footer>
-</section>
+  <p class="note">Nada começa antes de proposta aprovada e contrato assinado. Os valores dos níveis 2 e 3 são referência e podem ser revistos quando a fundação estiver pronta.</p>
+</div><footer class="stamp" data-folha></footer></section>
 
-<!-- FOLHA 2 · PEDIDO E FASES -->
-<section class="sheet" aria-labelledby="f2">
-  <div class="body">
-    <h2 id="f2">O que vocês pediram</h2>
-    <p class="lead">A proposta parte do que a direção deixou claro na última conversa: organizar antes de executar.</p>
-    <div class="asks">
-      <div class="ask"><h3>Começar pela marca</h3><p>Nada de anúncios, posts, brindes ou prospecção antes de existir uma identidade definida e documentada. O site e os elementos visuais atuais existem, mas não há um padrão formal que oriente tudo.</p></div>
-      <div class="ask"><h3>Separar em etapas</h3><p>Primeiro a marca, depois a estrutura digital, por último a operação de marketing. Cada etapa com orçamento, cronograma e entregas próprias, sem fazer tudo ao mesmo tempo.</p></div>
-      <div class="ask"><h3>Contrato antes de começar</h3><p>Escopo, prazos e aprovações por escrito. Cada atividade prevista formalmente, com atenção à LGPD sempre que houver dados de pessoas.</p></div>
-      <div class="ask"><h3>Trabalho específico</h3><p>Material pensado para a realidade da Real Polar, com pesquisa e revisão. Peça mediana ou genérica não serve.</p></div>
-    </div>
-    <h3 style="margin-bottom:3mm">As três fases</h3>
-    <div class="phases">
-      <div class="phase"><span class="when">Esta proposta</span><h3>Marca e posicionamento</h3><p>Diagnóstico, estratégia, linguagem, identidade visual, manual de marca e exemplos de aplicação.</p></div>
-      <div class="phase"><span class="when">Depois da marca aprovada</span><h3>Estrutura digital</h3><p>Site, Instagram, LinkedIn, e-mail, modelos de apresentação e materiais comerciais.</p></div>
-      <div class="phase"><span class="when">Com as bases prontas</span><h3>Marketing e prospecção</h3><p>Conteúdo, anúncios, relacionamento com arquitetos e prospecção de clientes.</p></div>
-    </div>
-  </div>
-  <footer class="stamp"><div><span>Cliente</span><b>Real Polar</b></div><div><span>Documento</span><b>Proposta da Fase 1. Marca e posicionamento</b></div><div><span>Revisão</span><b>R0 trabalho</b></div><div><span>Data</span><b>30/11/2026</b></div><div><span>Folha</span><b>02 de 10</b></div></footer>
-</section>
+<section class="sheet" aria-labelledby="c2"><div class="body">
+  <h2 id="c2">Por que três níveis</h2>
+  <p class="lead">A Real Polar quer organização e padrão antes de produzir, e crescer aos poucos. Cada nível tem começo, aprovação e entrega, e só começa com o anterior pronto. Contratar a fundação não obriga a contratar os outros.</p>
+  <table><thead><tr><th>Nível</th><th>O que resolve</th><th>Quando</th><th>Como paga</th></tr></thead><tbody>
+    <tr><td><b>1. Fundação</b></td><td>Define como a marca se apresenta, o que promete e como fala, e organiza o visual num manual.</td><td><span class="tag now">agora</span></td><td>Pago uma vez</td></tr>
+    <tr><td><b>2. Estrutura</b></td><td>Aplica a marca onde o cliente encontra a Real Polar: perfis, materiais, obra e site. Inclui a gravação nas obras, por fornecedor.</td><td>Depois</td><td>Pago uma vez</td></tr>
+    <tr><td><b>3. Constância</b></td><td>A rotina mensal: planejar, produzir, revisar, publicar, medir e ajustar.</td><td>Depois</td><td>Mensal</td></tr>
+  </tbody></table>
+  <h3>Como uma parte puxa a outra</h3>
+  <p class="small">O manual e o posicionamento da fundação orientam o site, as redes, os materiais e a obra. A gravação nas obras gera o acervo de imagens reais. Com a estrutura pronta, a constância produz e publica todo mês usando esse material, sem imagem fictícia.</p>
+</div><footer class="stamp" data-folha></footer></section>
 
-<!-- FOLHA 3 · O QUE JÁ EXISTE -->
-<section class="sheet" aria-labelledby="f3">
-  <div class="body">
-    <h2 id="f3">Vocês não partem do zero</h2>
-    <p class="lead">Pelo site e pelas redes, a Real Polar já tem ativos bons. O que falta é decisão e regra, mais do que desenho novo.</p>
-    <div class="obs">
-      <div>
-        <h3>O que tende a ser preservado</h3>
-        <ul class="plain">
-          <li>O azul profundo e a assinatura já reconhecível</li>
-          <li>A fotografia de obra e de ambiente pronto</li>
-          <li>A linguagem próxima da arquitetura</li>
-          <li>A atuação em projetos técnicos e de alto padrão, em residências, clínicas, escritórios e indústria</li>
-        </ul>
-      </div>
-      <div>
-        <h3>O que precisa ser decidido e escrito</h3>
-        <ul class="plain">
-          <li>Qual público vem primeiro e como os serviços se organizam</li>
-          <li>Qual diferencial se sustenta com prova</li>
-          <li>Como falar de serviço técnico sem jargão e sem exagero</li>
-          <li>Regras de cor, tipografia, versões do logo e aplicações</li>
-          <li>Quais afirmações do site têm comprovação documentada</li>
-        </ul>
-      </div>
-    </div>
-    <div class="rule" style="margin-top:9mm">
-      <h3>Por que isso vem antes de tudo</h3>
-      <p style="color:var(--ink-2);max-width:62ch">Sem essas decisões, cada peça nova é desenhada do zero e o resultado parece de empresas diferentes: o site diz uma coisa, a proposta comercial outra, o uniforme e o brinde seguem outro padrão. A Fase 1 resolve isso uma vez, para que as fases seguintes só apliquem o que foi decidido.</p>
-    </div>
-    <p class="small" style="margin-top:auto;padding-bottom:6mm">Leitura feita a partir de material público. A investigação completa acontece dentro do projeto, com acesso aos arquivos e às pessoas da Real Polar.</p>
-  </div>
-  <footer class="stamp"><div><span>Cliente</span><b>Real Polar</b></div><div><span>Documento</span><b>Proposta da Fase 1. Marca e posicionamento</b></div><div><span>Revisão</span><b>R0 trabalho</b></div><div><span>Data</span><b>30/11/2026</b></div><div><span>Folha</span><b>03 de 10</b></div></footer>
-</section>
+<section class="sheet" aria-labelledby="c3"><div class="body">
+  <h2 id="c3">Nível 1: dois caminhos para a marca</h2>
+  <p class="lead">A estratégia é a mesma nos dois. O que muda é o quanto se mexe no visual.</p>
+  <div class="paths" id="paths"></div>
+  <div class="box"><b>Nos dois caminhos:</b> <span id="comum"></span>. Essas entregas não são cobradas duas vezes.</div>
+  <h3>Por que não chamamos de rebranding</h3>
+  <p class="small">Rebranding é quando muda a direção da empresa: promessa, mercado ou nome. Aqui o nome e a direção continuam. Por isso o primeiro caminho é uma atualização da marca (brand refresh) e o segundo é uma identidade visual nova (redesign de identidade visual).</p>
+</div><footer class="stamp" data-folha></footer></section>
 
-<!-- FOLHA 4 · RESULTADO -->
-<section class="sheet" aria-labelledby="f4">
-  <div class="body">
-    <h2 id="f4">O que vocês têm no fim da Fase 1</h2>
-    <p class="lead">Um sistema de marca aprovado e documentado, que qualquer pessoa ou fornecedor consegue seguir sem precisar perguntar.</p>
-    <div class="cols" style="margin-bottom:9mm">
-      <div>
-        <h3>Decisões de estratégia</h3>
-        <ul class="plain">
-          <li>Para quem a Real Polar fala primeiro</li>
-          <li>O que ela promete e qual prova sustenta cada promessa</li>
-          <li>Como apresentar os serviços técnicos</li>
-          <li>Tom de voz para arquitetos, clientes residenciais e empresas</li>
-        </ul>
-      </div>
-      <div>
-        <h3>Regras visuais</h3>
-        <ul class="plain">
-          <li>Logo em todas as versões necessárias</li>
-          <li>Cores, tipografia e elementos de apoio</li>
-          <li>Tratamento de fotografia de obra</li>
-          <li>O que pode e o que não pode, num manual</li>
-        </ul>
-      </div>
-    </div>
-    <h3>Onde essas regras passam a valer</h3>
-    <p class="small" style="margin-bottom:2mm">A produção dessas peças é das fases seguintes. Na Fase 1 algumas delas aparecem como simulação, para testar o sistema.</p>
-    <div class="uses">
-      <div><b>Site</b><span>Fase 2</span></div>
-      <div><b>Instagram e LinkedIn</b><span>Fase 2</span></div>
-      <div><b>E-mail e assinatura</b><span>Fase 2</span></div>
-      <div><b>Proposta comercial</b><span>Fase 2</span></div>
-      <div><b>Apresentação</b><span>Fase 2</span></div>
-      <div><b>Uniforme e veículo</b><span>Produção à parte</span></div>
-      <div><b>Placa de obra</b><span>Produção à parte</span></div>
-      <div><b>Brindes</b><span>Produção à parte</span></div>
-    </div>
+<section class="sheet" aria-labelledby="c4"><div class="body">
+  <h2 id="c4">Nível 1 em dois meses</h2>
+  <p class="lead">Cinco passos. Em cada um, vocês aprovam por escrito antes do próximo começar.</p>
+  <table><thead><tr><th>Quando</th><th>Passo</th><th>Vocês enviam ou fazem</th><th>Vocês recebem</th><th>Passa adiante</th></tr></thead><tbody>
+    <tr><td>Antes</td><td><b>Contrato</b></td><td>Contrato assinado, entrada e quem aprova</td><td>Cronograma e lista de materiais</td><td>Materiais para a leitura</td></tr>
+    <tr><td>Mês 1</td><td><b>Leitura da marca</b></td><td>Logo original, fotos, propostas e serviços</td><td>Relatório: manter, corrigir e o que falta</td><td>Base para o posicionamento</td></tr>
+    <tr><td>Mês 1</td><td><b>Posicionamento</b></td><td>Uma reunião de escolha</td><td>Posicionamento e guia de como falar</td><td>Direção para o visual</td></tr>
+    <tr><td>Mês 2</td><td><b>Logo e cores</b></td><td>Escolha e ajustes numa única mensagem</td><td>Logo em todas as versões, cores e fontes</td><td>Sistema visual para o manual</td></tr>
+    <tr><td>Fim do mês 2</td><td><b>Entrega</b></td><td>Reunião final com quem aprova</td><td>Manual, arquivos e sugestão do próximo passo</td><td>Manual e arquivos para o nível 2</td></tr>
+  </tbody></table>
+  <div class="cols">
+    <div><h3>Quem aprova</h3><p class="small">Uma pessoa da Real Polar definida no contrato, por mensagem ou e-mail. Ajustes de cada passo vêm juntos numa única mensagem.</p></div>
+    <div><h3>O que não está no nível 1</h3><p class="small">Site, redes, posts, vídeos, anúncios, gravação nas obras, impressão de peças e registro da marca no INPI.</p></div>
   </div>
-  <footer class="stamp"><div><span>Cliente</span><b>Real Polar</b></div><div><span>Documento</span><b>Proposta da Fase 1. Marca e posicionamento</b></div><div><span>Revisão</span><b>R0 trabalho</b></div><div><span>Data</span><b>30/11/2026</b></div><div><span>Folha</span><b>04 de 10</b></div></footer>
-</section>
+</div><footer class="stamp" data-folha></footer></section>
 
-<!-- FOLHA 5 · MÉTODO -->
-<section class="sheet" aria-labelledby="f5">
-  <div class="body">
-    <h2 id="f5">Cada etapa só avança com aprovação por escrito</h2>
-    <p class="lead">Primeiro se decide, depois se desenha. Os pontos de aprovação evitam refazer trabalho e dão a vocês controle sobre o andamento.</p>
-    <ol class="steps">
-      <li class="step"><div class="n" aria-hidden="true">0</div><div><h3>Contratação</h3><p>Proposta aprovada, contrato assinado, pagamento inicial e responsáveis definidos dos dois lados.</p><span class="gate">Libera o início</span></div></li>
-      <li class="step"><div class="n" aria-hidden="true">1</div><div><h3>Diagnóstico</h3><p>Levantamento dos arquivos e materiais atuais, conversas com a equipe, comparação com a comunicação de outras empresas do setor e revisão das afirmações do site. Termina com um relatório e a recomendação de refinar ou reformular o logo.</p><span class="gate">Aprovação 1. Diagnóstico</span></div></li>
-      <li class="step"><div class="n" aria-hidden="true">2</div><div><h3>Estratégia e linguagem</h3><p>Públicos, posicionamento, promessas e provas. Em seguida, o guia de como a marca fala.</p><span class="gate">Aprovação 2. Estratégia</span></div></li>
-      <li class="step"><div class="n" aria-hidden="true">3</div><div><h3>Identidade visual</h3><p>Direções visuais para escolha, refinamento da escolhida e testes em tamanho pequeno, em uma cor só, no celular e na impressão.</p><span class="gate">Aprovação 3. Direção</span><span class="gate">Aprovação 4. Sistema visual</span></div></li>
-      <li class="step"><div class="n" aria-hidden="true">4</div><div><h3>Entrega</h3><p>Manual de marca, biblioteca de arquivos organizada, simulações de aplicação e reunião de transferência.</p><span class="gate">Aceite final</span></div></li>
-    </ol>
-    <p class="small" style="margin-top:auto;padding-bottom:6mm">Se uma decisão já aprovada precisar mudar depois, o impacto em prazo e custo é registrado e aprovado antes de qualquer ajuste.</p>
-  </div>
-  <footer class="stamp"><div><span>Cliente</span><b>Real Polar</b></div><div><span>Documento</span><b>Proposta da Fase 1. Marca e posicionamento</b></div><div><span>Revisão</span><b>R0 trabalho</b></div><div><span>Data</span><b>30/11/2026</b></div><div><span>Folha</span><b>05 de 10</b></div></footer>
-</section>
+<section class="sheet" aria-labelledby="c5"><div class="body">
+  <h2 id="c5">Investimento do nível 1</h2>
+  <p class="lead">Projeto de dois meses, pago uma vez. Não é mensalidade. Duas formas de pagar:</p>
+  <table><thead><tr><th>Caminho</th><th>2x no valor cheio</th><th>À vista</th></tr></thead><tbody id="payTable"></tbody></table>
+  <p class="small" id="payNote"></p>
+  <div class="box" style="margin-top:4mm"><b>Fora dos valores, quando houver:</b><ul id="ext" style="margin-top:2mm"></ul></div>
+</div><footer class="stamp" data-folha></footer></section>
 
-<!-- FOLHA 6 · ENTREGÁVEIS 1 -->
-<section class="sheet" aria-labelledby="f6">
-  <div class="body">
-    <h2 id="f6">Entregas: diagnóstico, estratégia e linguagem</h2>
-    <p class="lead">Cada item tem quantidade, formato e número de revisões. O que está marcado <span class="tbc">a confirmar</span> depende das respostas da folha 10.</p>
-    <div class="tw"><table>
-      <caption>Diagnóstico</caption>
-      <thead><tr><th scope="col">Entrega</th><th scope="col">Quantidade</th><th scope="col">Formato</th><th scope="col">Revisões</th></tr></thead>
-      <tbody>
-        <tr><td>Levantamento dos arquivos e materiais atuais</td><td class="c">1</td><td class="c">PDF e planilha</td><td class="c">1</td></tr>
-        <tr><td>Conversas com a equipe da Real Polar</td><td class="c">3 a 4, online</td><td class="c">Resumo em PDF</td><td class="c">Não se aplica</td></tr>
-        <tr><td>Conversas com arquitetos ou clientes</td><td class="c">Opcional <span class="tbc">a confirmar</span></td><td class="c">Resumo sem identificar pessoas</td><td class="c">Não se aplica</td></tr>
-        <tr><td>Comparação com a comunicação de outras empresas</td><td class="c">5 a 6 empresas</td><td class="c">PDF</td><td class="c">1</td></tr>
-        <tr><td>Revisão das afirmações do site</td><td class="c">1 quadro</td><td class="c">Planilha</td><td class="c">1</td></tr>
-        <tr><td>Relatório de diagnóstico</td><td class="c">1, com reunião</td><td class="c">PDF</td><td class="c">1</td></tr>
-      </tbody>
-    </table></div>
-    <div class="tw"><table>
-      <caption>Estratégia e linguagem</caption>
-      <thead><tr><th scope="col">Entrega</th><th scope="col">Quantidade</th><th scope="col">Formato</th><th scope="col">Revisões</th></tr></thead>
-      <tbody>
-        <tr><td>Caminhos de posicionamento para escolha</td><td class="c">2 a 3, escolha de 1</td><td class="c">PDF, com reunião</td><td class="c">Não se aplica</td></tr>
-        <tr><td>Plataforma de marca</td><td class="c">1</td><td class="c">PDF</td><td class="c">2</td></tr>
-        <tr><td>Quadro de promessas e provas</td><td class="c">1</td><td class="c">Planilha</td><td class="c">Junto com a plataforma</td></tr>
-        <tr><td>Guia de linguagem</td><td class="c">1, para 3 públicos</td><td class="c">PDF</td><td class="c">2</td></tr>
-        <tr><td>Frase de assinatura da marca</td><td class="c">3 opções, 1 aprovada</td><td class="c">No guia</td><td class="c">Junto com o guia</td></tr>
-      </tbody>
-    </table></div>
-  </div>
-  <footer class="stamp"><div><span>Cliente</span><b>Real Polar</b></div><div><span>Documento</span><b>Proposta da Fase 1. Marca e posicionamento</b></div><div><span>Revisão</span><b>R0 trabalho</b></div><div><span>Data</span><b>30/11/2026</b></div><div><span>Folha</span><b>06 de 10</b></div></footer>
-</section>
+<section class="sheet" aria-labelledby="c6"><div class="body">
+  <h2 id="c6">Nível 2: estrutura, valores de referência</h2>
+  <p class="lead">Depois da marca pronta, em contrato separado. Itens da Lokat com <b id="cmp"></b> de desconto para quem faz a fundação.</p>
+  <table><thead><tr><th>Item</th><th>O que vocês recebem</th><th>Não inclui</th><th>Referência</th></tr></thead><tbody id="estrut"></tbody></table>
+  <h3>Gravação nas obras <span class="tag ext">fornecedor, sem desconto</span></h3>
+  <p class="small" id="grav"></p>
+</div><footer class="stamp" data-folha></footer></section>
 
-<!-- FOLHA 7 · ENTREGÁVEIS 2 -->
-<section class="sheet" aria-labelledby="f7">
-  <div class="body">
-    <h2 id="f7">Entregas: identidade visual e manual</h2>
-    <p class="lead">Os arquivos finais saem em formatos abertos e editáveis, prontos para os fornecedores das fases seguintes.</p>
-    <div class="tw"><table>
-      <caption>Identidade visual</caption>
-      <thead><tr><th scope="col">Entrega</th><th scope="col">Quantidade</th><th scope="col">Formato</th><th scope="col">Revisões</th></tr></thead>
-      <tbody>
-        <tr><td>Direções visuais para escolha</td><td class="c">2 a 3, conforme o caminho</td><td class="c">PDF, com reunião</td><td class="c">Não se aplica</td></tr>
-        <tr><td>Logo e suas versões</td><td class="c">Horizontal, vertical, reduzida, uma cor e negativo</td><td class="c">SVG, PDF, PNG e arquivo editável</td><td class="c">2</td></tr>
-        <tr><td>Cores e tipografia</td><td class="c">1 sistema</td><td class="c">Especificação para tela e impressão</td><td class="c">Junto com o logo</td></tr>
-        <tr><td>Elementos de apoio</td><td class="c">Grade, padrão gráfico, ícones e regra de foto</td><td class="c">SVG e arquivo editável</td><td class="c">Junto com o logo</td></tr>
-      </tbody>
-    </table></div>
-    <div class="tw"><table>
-      <caption>Manual e entrega</caption>
-      <thead><tr><th scope="col">Entrega</th><th scope="col">Quantidade</th><th scope="col">Formato</th><th scope="col">Revisões</th></tr></thead>
-      <tbody>
-        <tr><td>Manual de marca</td><td class="c">1 <span class="tbc">extensão a confirmar</span></td><td class="c">PDF</td><td class="c">1</td></tr>
-        <tr><td>Simulações de aplicação</td><td class="c">6 a 8 <span class="tbc">a confirmar</span></td><td class="c">PDF e PNG</td><td class="c">Junto com o manual</td></tr>
-        <tr><td>Biblioteca final de arquivos</td><td class="c">1 pasta organizada</td><td class="c">Pasta compartilhada</td><td class="c">Não se aplica</td></tr>
-        <tr><td>Reunião de transferência</td><td class="c">1, até 90 minutos</td><td class="c">Online</td><td class="c">Não se aplica</td></tr>
-      </tbody>
-    </table></div>
-    <div class="rule">
-      <h3>Simulações para vocês escolherem</h3>
-      <p style="color:var(--ink-2)">Proposta comercial, apresentação, cartão de visita, assinatura de e-mail, capa do LinkedIn, perfil do Instagram, placa de obra, uniforme, veículo e brinde. As simulações servem para validar o sistema; não são peças finais para gráfica ou publicação.</p>
-    </div>
-  </div>
-  <footer class="stamp"><div><span>Cliente</span><b>Real Polar</b></div><div><span>Documento</span><b>Proposta da Fase 1. Marca e posicionamento</b></div><div><span>Revisão</span><b>R0 trabalho</b></div><div><span>Data</span><b>30/11/2026</b></div><div><span>Folha</span><b>07 de 10</b></div></footer>
-</section>
+<section class="sheet" aria-labelledby="c7"><div class="body">
+  <h2 id="c7">Nível 3: constância, valores de referência</h2>
+  <p class="lead">É o único nível com mensalidade, em contrato separado, quando marca e canais estiverem prontos. Quantidades de cada plano ficam no contrato.</p>
+  <div class="cyc" id="ciclo"></div>
+  <table><thead><tr><th>Plano</th><th>O que entra</th><th>Por mês</th></tr></thead><tbody id="planos"></tbody></table>
+  <p class="small">A verba dos anúncios é paga direto à Meta ou ao Google, fora do plano. Gravações novas são cotadas à parte. Contatos e vendas dependem também de oferta, atendimento e mercado; não prometemos números.</p>
+</div><footer class="stamp" data-folha></footer></section>
 
-<!-- FOLHA 8 · CAMINHOS E PRAZO -->
-<section class="sheet" aria-labelledby="f8">
-  <div class="body">
-    <h2 id="f8">Refinar ou reformular o logo</h2>
-    <p class="lead">A estratégia é a mesma nos dois caminhos. Muda o quanto se mexe no logo atual. Se preferirem decidir depois do diagnóstico, a escolha acontece na primeira aprovação.</p>
-    <div class="paths">
-      <div class="path">
-        <span class="k">Caminho 1</span>
-        <h3>Estruturar e refinar</h3>
-        <p>Mantém o logo atual, com ajustes de construção e legibilidade. O sistema visual é desenhado em volta dele.</p>
-        <dl><dt>Faz sentido se</dt><dd>A marca atual é aceita e o problema é falta de padrão</dd><dt>Prazo de referência</dt><dd>Cerca de 6 semanas</dd><dt>Investimento</dt><dd>Em fechamento</dd></dl>
-      </div>
-      <div class="path">
-        <span class="k">Caminho 2</span>
-        <h3>Reformular</h3>
-        <p>Explora novos desenhos de logo e símbolo, a partir do diagnóstico e do posicionamento aprovados.</p>
-        <dl><dt>Faz sentido se</dt><dd>O diagnóstico mostrar que o logo atual limita o posicionamento</dd><dt>Prazo de referência</dt><dd>A confirmar</dd><dt>Investimento</dt><dd>Em fechamento</dd></dl>
-      </div>
-    </div>
-    <h3>Cronograma de referência do Caminho 1</h3>
-    <p class="small" style="margin-bottom:4mm">Conta a partir do contrato. Depende do envio dos materiais e do tempo de resposta em cada aprovação. Em azul-gelo, as semanas com aprovação.</p>
-    <div class="gantt" role="img" aria-label="Semana 1: início e levantamento. Semanas 1 e 2: diagnóstico e estratégia, com aprovação na semana 2. Semanas 3 e 4: identidade visual, com aprovação na semana 4. Semana 5: revisão e fechamento, com aprovação. Semana 6: manual e entrega.">
-      <div class="gr wk" aria-hidden="true"><span></span><div class="t"><i>S1</i><i>S2</i><i>S3</i><i>S4</i><i>S5</i><i>S6</i></div></div>
-      <div class="gr"><span>Início e levantamento</span><div class="t"><i class="on"></i><i></i><i></i><i></i><i></i><i></i></div></div>
-      <div class="gr"><span>Diagnóstico e estratégia</span><div class="t"><i class="on"></i><i class="g"></i><i></i><i></i><i></i><i></i></div></div>
-      <div class="gr"><span>Identidade visual</span><div class="t"><i></i><i></i><i class="on"></i><i class="g"></i><i></i><i></i></div></div>
-      <div class="gr"><span>Revisão e fechamento</span><div class="t"><i></i><i></i><i></i><i></i><i class="g"></i><i></i></div></div>
-      <div class="gr"><span>Manual e entrega</span><div class="t"><i></i><i></i><i></i><i></i><i></i><i class="on"></i></div></div>
-    </div>
+<section class="sheet" aria-labelledby="c8"><div class="body">
+  <h2 id="c8">Como trabalhamos e próximo passo</h2>
+  <div class="cols" style="margin-bottom:6mm">
+    <div><h3>O que a Real Polar envia</h3><ul class="small"><li>Logo original, fontes e materiais atuais</li><li>Lista de serviços, regiões e obras que podem aparecer</li><li>Uma pessoa que aprova cada passo</li></ul></div>
+    <div><h3>Como aprovamos</h3><ul class="small"><li>Por escrito, por mensagem ou e-mail</li><li>Ajustes de cada passo numa única mensagem</li><li>Pedido fora do contratado é orçado antes</li></ul></div>
+    <div><h3>Arquivos e direitos</h3><ul class="small"><li>Arquivos finais da Real Polar após o pagamento completo</li><li>Fontes ou imagens pagas ficam em nome da Real Polar</li><li>Fotos de obras e de pessoas só com autorização</li></ul></div>
+    <div><h3>Dados</h3><ul class="small"><li>Informações tratadas conforme a LGPD</li><li>Nada é publicado sem aprovação</li></ul></div>
   </div>
-  <footer class="stamp"><div><span>Cliente</span><b>Real Polar</b></div><div><span>Documento</span><b>Proposta da Fase 1. Marca e posicionamento</b></div><div><span>Revisão</span><b>R0 trabalho</b></div><div><span>Data</span><b>30/11/2026</b></div><div><span>Folha</span><b>08 de 10</b></div></footer>
-</section>
-
-<!-- FOLHA 9 · REGRAS -->
-<section class="sheet" aria-labelledby="f9">
-  <div class="body">
-    <h2 id="f9">Como trabalhamos juntos</h2>
-    <p class="lead">Responsabilidades, limites e direitos ficam definidos antes de começar e entram no contrato.</p>
-    <div class="cols" style="row-gap:7mm">
-      <div class="rule">
-        <h3>O que a Real Polar fornece</h3>
-        <ul class="plain">
-          <li>Arquivos originais do logo, fontes e materiais atuais</li>
-          <li>Lista de serviços, regiões atendidas e obras que podem ser mostradas</li>
-          <li>Agenda para as conversas e reuniões de aprovação</li>
-          <li>Uma pessoa com a palavra final em cada aprovação</li>
-        </ul>
-      </div>
-      <div class="rule">
-        <h3>Regras do projeto</h3>
-        <ul class="plain">
-          <li>Aprovação sempre por escrito, com versão e data</li>
-          <li>Comentários reunidos num único documento por rodada</li>
-          <li>Prazo de resposta de cada aprovação definido em contrato</li>
-          <li>Pedido fora do escopo é orçado antes de ser feito</li>
-        </ul>
-      </div>
-      <div class="rule">
-        <h3>Não está incluído nesta fase</h3>
-        <ul class="plain">
-          <li>Site, gestão de redes, posts e vídeos</li>
-          <li>Anúncios, CRM, prospecção e automações</li>
-          <li>Fotografia ou filmagem</li>
-          <li>Produção de brindes, uniformes, placas e impressos</li>
-          <li>Registro da marca no INPI</li>
-          <li>Revisões além das previstas</li>
-        </ul>
-      </div>
-      <div class="rule">
-        <h3>Direitos e dados</h3>
-        <ul class="plain">
-          <li>Os arquivos finais passam para a Real Polar depois da quitação</li>
-          <li>Licenças pagas de fontes ou imagens, quando houver, ficam em nome da Real Polar</li>
-          <li>Fotos de obras e de clientes só com autorização</li>
-          <li>Informações das conversas tratadas conforme a LGPD</li>
-        </ul>
-      </div>
-    </div>
+  <div class="next">
+    <div><b>1. Vocês respondem</b><p class="small">Escolhem o caminho do nível 1 e a forma de pagamento.</p></div>
+    <div><b>2. Mandamos o contrato</b><p class="small">Com o que entra, prazo e pagamento.</p></div>
+    <div><b>3. Assinatura e início</b><p class="small">Entrada e reunião de começo.</p></div>
   </div>
-  <footer class="stamp"><div><span>Cliente</span><b>Real Polar</b></div><div><span>Documento</span><b>Proposta da Fase 1. Marca e posicionamento</b></div><div><span>Revisão</span><b>R0 trabalho</b></div><div><span>Data</span><b>30/11/2026</b></div><div><span>Folha</span><b>09 de 10</b></div></footer>
-</section>
-
-<!-- FOLHA 10 · INVESTIMENTO -->
-<section class="sheet" aria-labelledby="f10">
-  <div class="body">
-    <h2 id="f10">Investimento e próximo passo</h2>
-    <p class="lead">O valor será apresentado por caminho, com o pagamento dividido entre as aprovações. Para fechar um número exato, sem margem para interpretação, precisamos de quatro confirmações.</p>
-    <div class="inv">
-      <div class="st">Investimento em fechamento</div>
-      <ol>
-        <li>O logo atual deve ser mantido e refinado, ou vocês querem avaliar um novo desenho?<span>Se preferirem decidir depois do diagnóstico, apresentamos os dois caminhos com valor.</span></li>
-        <li>As conversas de pesquisa ficam só com a equipe interna, ou incluem arquitetos e clientes?</li>
-        <li>Quais aplicações são prioridade para ver a marca funcionando?</li>
-        <li>Quem aprova cada etapa, e existe uma data em que a marca precisa estar pronta?</li>
-      </ol>
-    </div>
-    <h3 style="margin-bottom:3mm">Do aceite ao início</h3>
-    <div class="next">
-      <div><b>1. Respostas</b><p>Vocês confirmam os quatro pontos acima.</p></div>
-      <div><b>2. Proposta final</b><p>Enviamos o valor, o prazo contratual e a minuta do contrato.</p></div>
-      <div><b>3. Contrato e início</b><p>Assinatura, pagamento inicial e reunião de abertura.</p></div>
-    </div>
-    <p class="small" style="margin-top:auto;padding-bottom:6mm">Proposta preparada pela Lokat para a Real Polar. Versão de trabalho, sujeita a confirmação. Este documento não é contrato.</p>
-  </div>
-  <footer class="stamp"><div><span>Cliente</span><b>Real Polar</b></div><div><span>Documento</span><b>Proposta da Fase 1. Marca e posicionamento</b></div><div><span>Revisão</span><b>R0 trabalho</b></div><div><span>Data</span><b>30/11/2026</b></div><div><span>Folha</span><b>10 de 10</b></div></footer>
-</section>
+  <p class="small" style="margin-top:auto;padding-bottom:5mm">Proposta da Lokat para a Real Polar. Valores válidos por 30 dias. Este documento não é contrato.</p>
+</div><footer class="stamp" data-folha></footer></section>
 
 </main>
+
+<script src="../precos.js"></script>
+<script>
+(function(){
+  var P=PRECOS,S=SERVICOS,$=function(s){return document.querySelector(s)};
+  function brl(v){return "R$ "+Math.round(v).toLocaleString("pt-BR")}
+  function cmp(v){return Math.round(v*(100-P.complemento.pct)/1000)*10}
+  var key={organizar:"refresh",nova:"rebranding"};
+  $("#paths").innerHTML=P.fundacao.map(function(o){var sv=S[key[o.id]];return '<div class="path"><h3>'+o.n+'</h3><span class="tag">'+o.tag+'</span><dl><div><dt>Fica</dt><dd>'+o.fica+'</dd></div><div><dt>Muda</dt><dd>'+o.muda+'</dd></div><div><dt>Vocês recebem</dt><dd>'+o.inc.join("; ")+'</dd></div><div><dt>Não inclui</dt><dd>'+o.nao+'</dd></div><div><dt>Marco</dt><dd>'+sv.marco+'</dd></div><div><dt>Investimento</dt><dd><b>'+brl(o.v)+'</b>, '+o.prazo+', pago uma vez</dd></div></dl></div>'}).join("");
+  $("#comum").textContent=P.comum.join(", ");
+  $("#payTable").innerHTML=P.fundacao.map(function(o){var d=Math.round(o.v*P.avista.pct/100);return '<tr><td><b>'+o.n+'</b><br><span class="small">'+o.tag+'</span></td><td class="v">2x de '+brl(Math.round(o.v/2))+'<br><span class="small">total '+brl(o.v)+'</span></td><td class="v">'+brl(o.v-d)+'<br><span class="small">'+P.avista.pct+'% de desconto</span></td></tr>'}).join("");
+  $("#payNote").textContent="No 2x, a primeira parcela é na assinatura e a segunda 30 dias depois. À vista, o pagamento é na assinatura. O desconto vale só para o nível 1.";
+  $("#ext").innerHTML=P.externos.map(function(x){return '<li>'+x+'</li>'}).join("");
+  $("#cmp").textContent=P.complemento.pct+"%";
+  $("#estrut").innerHTML=P.estrutura.map(function(o){var sv=S[o.id];return '<tr><td><b>'+o.n+'</b></td><td>'+sv.recebe+'</td><td>'+sv.nao+'</td><td class="v"><s>'+brl(o.v)+'</s>'+brl(cmp(o.v))+'</td></tr>'}).join("");
+  var g=S.imagens;$("#grav").textContent=brl(P.diaria.v)+" por diária, de 0 a "+P.diaria.max+" diárias. "+g.faz+" "+g.recebe+" Não inclui: "+g.nao+" Como funciona: "+g.fluxo;
+  $("#ciclo").innerHTML=CICLO.map(function(c){return '<div><b>'+c.n+'</b><span>'+c.feito+' Papel da Real Polar: '+c.rp+'</span></div>'}).join("");
+  $("#planos").innerHTML=P.constancia.filter(function(o){return o.v}).map(function(o){return '<tr><td><b>'+o.n+'</b><br><span class="small">'+o.d+'</span></td><td>'+o.inc.join("; ")+'</td><td class="v">'+brl(o.v)+'</td></tr>'}).join("");
+  var fs=document.querySelectorAll("[data-folha]"),n=fs.length,hoje=new Date().toLocaleDateString("pt-BR");
+  fs.forEach(function(f,i){f.innerHTML='<div><span>Cliente</span><b>Real Polar</b></div><div><span>Documento</span><b>Proposta: marca, canais e constância</b></div><div><span>Revisão</span><b>R1</b></div><div><span>Data</span><b>'+hoje+'</b></div><div><span>Folha</span><b>'+String(i+1).padStart(2,"0")+' de '+String(n).padStart(2,"0")+'</b></div>'});
+})();
+</script>
 </body>
 </html>
