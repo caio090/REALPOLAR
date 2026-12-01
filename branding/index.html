@@ -239,6 +239,63 @@ p{margin:0 0 14px}
 .pt button small{display:block;font-weight:500;font-size:12px;color:#8fa6b6}
 .pt button[aria-checked="true"]{background:#fff;color:var(--navy-900);box-shadow:none}
 .pt button[aria-checked="true"] small{color:var(--silver-600)}
+/* explicação ilustrada de cada entrega */
+.xgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:10px}
+.xcard{border:0;cursor:pointer;background:#fff;border-radius:16px;padding:8px 8px 12px;text-align:left;box-shadow:inset 0 0 0 1.5px var(--silver-200);transition:box-shadow .25s,transform .25s}
+.xcard:hover{box-shadow:inset 0 0 0 1.5px var(--gelo);transform:translateY(-2px)}
+.xcard .th{display:block;border-radius:11px;background:radial-gradient(100% 100% at 30% 20%,#174563,var(--navy-900));padding:6px;margin-bottom:8px}
+.xcard .th svg{width:100%;height:auto}
+.xcard b{display:block;font-size:13.5px;line-height:1.25;color:var(--navy-900);padding:0 4px}
+.xcard span{display:block;font-size:12px;color:var(--gelo);font-weight:700;padding:2px 4px 0}
+.optw{position:relative}
+.optw .opt{width:100%;padding-bottom:48px}
+.info{position:absolute;left:54px;bottom:12px;border:0;cursor:pointer;border-radius:999px;padding:6px 12px;font-size:13px;font-weight:700;background:var(--gelo-bg);color:#15707f;display:inline-flex;align-items:center;gap:6px;z-index:2}
+.info::before{content:"";width:14px;height:14px;border-radius:50%;background:currentColor;-webkit-mask:radial-gradient(circle at 50% 50%,transparent 0 2px,#000 2.5px) ;mask:none;opacity:.9;box-shadow:inset 0 0 0 2px var(--gelo-bg)}
+.optw .opt[aria-checked="true"] ~ .info{background:rgba(79,191,213,.18);color:var(--gelo)}
+.extra-row .info{position:static;margin-top:8px}
+.opt s{font-family:var(--sans);font-size:13px;color:var(--silver-400);margin-right:6px}
+.opt[aria-checked="true"] s{color:#7f97a8}
+dialog.xm{border:0;padding:0;border-radius:28px;max-width:920px;width:calc(100% - 32px);background:#fff;color:var(--ink);box-shadow:0 40px 100px rgba(7,24,38,.45);overflow:hidden}
+dialog.xm::backdrop{background:rgba(7,24,38,.62);backdrop-filter:blur(4px)}
+.xm .in{display:grid;grid-template-columns:1.05fr 1fr}
+.xm .xstage{position:relative;background:radial-gradient(100% 100% at 30% 20%,#174563,var(--navy-900));display:grid;place-items:center;padding:28px;min-height:380px}
+#xmS{width:100%;display:grid;place-items:center}
+.xm .xstage svg{width:100%;max-width:440px;height:auto}
+.xm .lvlbl{position:absolute;left:20px;top:18px;font-size:13px;font-weight:700;color:var(--gelo)}
+.xm .txt{padding:34px 34px 26px;display:flex;flex-direction:column}
+.xm h3{font-size:32px;margin-bottom:6px}
+.xm .what{font-size:17px;color:var(--silver-600);margin-bottom:18px}
+.xm dl{margin:0 0 20px;display:grid;gap:14px}
+.xm dt{font-size:13px;font-weight:700;color:var(--navy-500);margin-bottom:2px}
+.xm dd{margin:0;font-size:15.5px}
+.xm .obra-eq{background:var(--gelo-bg);border-radius:14px;padding:12px 14px}
+.xm .obra-eq dt{color:#15707f}
+.xm .nav{margin-top:auto;display:flex;align-items:center;gap:10px}
+.xm .nav span{font-size:13px;color:var(--silver-600);margin-right:auto}
+.xm .x{position:absolute;right:14px;top:14px;width:40px;height:40px;border-radius:50%;border:0;background:rgba(255,255,255,.12);color:#fff;font-size:22px;cursor:pointer;z-index:3}
+@media (max-width:760px){
+  dialog.xm{width:100%;max-width:none;margin:auto 0 0;border-radius:24px 24px 0 0;max-height:92vh;overflow:auto}
+  .xm .in{grid-template-columns:1fr}
+  .xm .xstage{min-height:230px;padding:18px}
+  .xm .txt{padding:22px 20px 20px}
+  .xm h3{font-size:26px}
+}
+/* ilustrações */
+.il .st{fill:none;stroke:#8fb2c8;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.il .lt{fill:none;stroke:#4f7a96;stroke-width:2;stroke-linecap:round}
+.il .ac{fill:none;stroke:var(--gelo);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.il .acf{fill:var(--gelo)}
+.il .nf{fill:#1d4c6c}
+.il .nf2{fill:#245878}
+.il .wf{fill:#e9f2f6}
+.il text{font-family:var(--sans);font-size:12px;font-weight:600;fill:#a9c0cf}
+.il .float{animation:ifloat 3s ease-in-out infinite}
+.il .pulse{transform-box:fill-box;transform-origin:center;animation:ipulse 1.8s ease-in-out infinite}
+.il .spin{transform-box:fill-box;transform-origin:center;animation:spin 10s linear infinite}
+.il .slide{animation:islide 2.4s linear infinite}
+@keyframes ifloat{50%{transform:translateY(-6px)}}
+@keyframes ipulse{50%{transform:scale(1.12);opacity:.7}}
+@keyframes islide{from{transform:translateX(0)}to{transform:translateX(150px)}}
 .ghost{border-radius:12px;padding:9px 14px;font-size:13.5px;font-weight:600;color:#8fa6b6;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.22);background:repeating-linear-gradient(135deg,transparent 0 8px,rgba(255,255,255,.04) 8px 16px);display:flex;justify-content:space-between}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
 .chip{border:0;cursor:pointer;border-radius:999px;padding:9px 16px;background:#fff;box-shadow:inset 0 0 0 1.5px var(--silver-200);font-weight:600;font-size:14px;transition:background .25s,box-shadow .25s,color .25s}
@@ -685,14 +742,13 @@ footer.end a{color:#fff}
     <div class="bld">
       <div>
         <article class="lv" aria-labelledby="b1">
-          <div class="lv-h"><span class="n">1</span><div><h3 id="b1">Fundação: a marca <span class="tag now">agora</span></h3><p>Projeto de dois meses, pago uma vez. Não é mensalidade. Escolham refresh (ajustar a marca atual) ou rebranding (marca nova).</p></div></div>
+          <div class="lv-h"><span class="n">1</span><div><h3 id="b1">Fundação: a marca <span class="tag now">agora</span></h3><p>A marca é a planta da casa: tudo o que vem depois segue ela. Projeto de dois meses, pago uma vez. Escolham refresh (reformar a planta atual) ou rebranding (planta nova).</p></div></div>
           <div class="opts two" role="radiogroup" aria-labelledby="b1" id="optF"></div>
           <h4>O que é cada entrega? Toque para ver</h4>
-          <div class="chips" id="glos" role="group" aria-label="Entregas do nível 1"></div>
-          <p class="glos-txt" id="glosTxt" aria-live="polite"></p>
+          <div class="xgrid" data-xg="g1"></div>
           <h4>Imagens reais de obra (recomendado)</h4>
           <div class="extra-row">
-            <div><b>Diárias de gravação em São Paulo</b><span>Fotógrafo ou videomaker nas obras e com a equipe, <span id="diaVal"></span> por diária. Vocês recebem as fotos tratadas e os vídeos de cada obra, organizados numa pasta.</span></div>
+            <div><b>Diárias de gravação em São Paulo</b><span>Fotógrafo ou videomaker nas obras e com a equipe, <span id="diaVal"></span> por diária. Vocês recebem as fotos tratadas e os vídeos de cada obra, organizados numa pasta.</span><button type="button" class="info" data-x="imagens" data-g="g1">Ver o que é</button></div>
             <div class="stepper" role="group" aria-label="Diárias de gravação">
               <button type="button" id="capMinus" aria-label="Menos uma diária">−</button>
               <output id="capOut" aria-live="polite">1</output>
@@ -701,12 +757,14 @@ footer.end a{color:#fff}
           </div>
         </article>
         <article class="lv" aria-labelledby="b2">
-          <div class="lv-h"><span class="n" style="background:var(--navy-700)">2</span><div><h3 id="b2">Estrutura: os canais <span class="tag later">depois, pago uma vez</span></h3><p>Valores de referência. A estrutura usa a marca e as imagens do nível 1. Marquem o que imaginam para essa fase.</p></div></div>
+          <div class="lv-h"><span class="n" style="background:var(--navy-700)">2</span><div><h3 id="b2">Estrutura: os canais <span class="tag later">depois, pago uma vez</span></h3><p>Valores de referência, já com <b id="cmpPct"></b> de desconto para quem faz a fundação. A estrutura usa a marca e as imagens do nível 1.</p></div></div>
           <div class="opts" id="optE"></div>
         </article>
         <article class="lv" aria-labelledby="b3">
           <div class="lv-h"><span class="n" style="background:var(--gelo);color:var(--navy-950)">3</span><div><h3 id="b3">Constância: todo mês <span class="tag later">depois, mensal</span></h3><p>É aqui que começa a mensalidade, quando marca e canais estão prontos. Valores de referência dos planos que já apresentamos.</p></div></div>
           <div class="opts" role="radiogroup" aria-labelledby="b3" id="optC"></div>
+          <h4>O que entra nos planos? Toque para ver</h4>
+          <div class="xgrid" data-xg="g3"></div>
           <p class="small-note">A verba dos anúncios é paga direto à plataforma, fora do plano. Gravações novas são cotadas à parte.</p>
         </article>
       </div>
@@ -732,6 +790,22 @@ footer.end a{color:#fff}
     </div>
   </div>
 </section>
+
+<dialog class="xm" id="xm" aria-labelledby="xmT">
+  <button class="x" type="button" aria-label="Fechar" data-close>×</button>
+  <div class="in">
+    <div class="xstage"><span class="lvlbl" id="xmL"></span><div id="xmS" class="il"></div></div>
+    <div class="txt">
+      <h3 id="xmT"></h3>
+      <p class="what" id="xmW"></p>
+      <dl><div><dt>Vocês recebem</dt><dd id="xmR"></dd></div><div><dt>Para que serve</dt><dd id="xmP"></dd></div><div class="obra-eq"><dt>Na obra, é como</dt><dd id="xmA"></dd></div></dl>
+      <div class="nav"><span id="xmC"></span>
+        <button class="ibtn" type="button" id="xmPrev" aria-label="Anterior"><svg viewBox="0 0 20 20" fill="none"><path d="M12 4 6 10l6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <button class="ibtn" type="button" id="xmNext" aria-label="Próximo"><svg viewBox="0 0 20 20" fill="none"><path d="m8 4 6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      </div>
+    </div>
+  </div>
+</dialog>
 
 <div class="mbar" id="mbar" aria-hidden="true"><div><small>Agora: nível 1</small><b id="mT1">R$ 0</b></div><a href="#cart">Ver resumo</a></div>
 
@@ -805,13 +879,15 @@ footer.end a{color:#fff}
 var PRECOS = {
   /* NÍVEL 1: setup de 2 meses, pagamento único (não é mensal) */
   fundacao: [
-    {id:"organizar", n:"Refresh da marca", d:"Mantemos a essência e o logo de vocês, e ajustamos o que precisa.", v:3500, prazo:"2 meses",
+    {id:"organizar", n:"Refresh da marca", d:"Mantemos a essência e o logo de vocês, e ajustamos o que precisa.", v:2890, prazo:"2 meses",
      inc:["Relatório da leitura da marca","Posicionamento e guia de como falar","Logo ajustado em todas as versões","Paleta de cores e fontes oficiais","Manual da marca em PDF"]},
-    {id:"nova", n:"Rebranding", d:"Reformulamos a marca, com logo e identidade novos.", v:4190, prazo:"2 meses",
+    {id:"nova", n:"Rebranding", d:"Reformulamos a marca, com logo e identidade novos.", v:3490, prazo:"2 meses",
      inc:["Tudo do refresh","3 propostas de logo novo","Logo escolhido em todas as versões"]}
   ],
   /* diárias de gravação em São Paulo (fotógrafo ou videomaker terceirizado) */
-  diaria: {v:1200, padrao:1, min:0, max:4},
+  diaria: {v:990, padrao:1, min:0, max:4},
+  /* desconto dos complementos do nível 2 para quem faz a fundação */
+  complemento: {pct:15},
   /* pagamento do nível 1: 2x no valor cheio, ou à vista com desconto */
   avista: {pct:10},
   /* NÍVEL 2: referência, pagamento único, contrato depois */
@@ -906,7 +982,7 @@ var PRECOS = {
   /* "a partir de" nos níveis */
   var minOf=function(a){return Math.min.apply(null,a.filter(function(x){return x.v>0}).map(function(x){return x.v}))};
   $('[data-from="1"]').innerHTML="a partir de "+brl(minOf(P.fundacao))+"<small>2 meses, pago uma vez</small>";
-  $('[data-from="2"]').innerHTML="itens a partir de "+brl(minOf(P.estrutura))+"<small>pago uma vez, referência</small>";
+  $('[data-from="2"]').innerHTML="itens a partir de "+brl(Math.round(minOf(P.estrutura)*(100-P.complemento.pct)/1000)*10)+"<small>pago uma vez, referência</small>";
   $('[data-from="3"]').innerHTML="a partir de "+brl(minOf(P.constancia))+"<small>por mês, referência</small>";
 
   /* CICLO DA CONSTÂNCIA: cada etapa explica o que é */
@@ -1034,23 +1110,20 @@ var PRECOS = {
 
   /* MONTAGEM */
   var S={f:"organizar",e:{},c:"nenhum",cap:P.diaria.padrao,pay:"2x"};
-  $("#glos").innerHTML=P.entregas.map(function(e,i){return '<button type="button" class="chip" aria-pressed="false" data-i="'+i+'">'+e[0]+'</button>'}).join("");
-  $$("#glos .chip").forEach(function(c){c.addEventListener("click",function(){
-    var on=c.getAttribute("aria-pressed")!=="true";
-    $$("#glos .chip").forEach(function(x){x.setAttribute("aria-pressed","false")});
-    var t=$("#glosTxt");
-    if(on){c.setAttribute("aria-pressed","true");t.innerHTML="<b>"+P.entregas[+c.dataset.i][0]+".</b> "+P.entregas[+c.dataset.i][1];t.classList.add("on");
-      if(anim) gsap.fromTo(t,{autoAlpha:0,y:-6},{autoAlpha:1,y:0,duration:.35});}
-    else{t.textContent="";t.classList.remove("on")}
-  })});
+  function cmp(v){return Math.round(v*(100-P.complemento.pct)/1000)*10}
+  $("#cmpPct").textContent=P.complemento.pct+"%";
   $("#diaVal").textContent=brl(P.diaria.v);
   $("#avLbl").textContent=P.avista.pct+"% de desconto";
   var CHECK='<svg viewBox="0 0 16 16" fill="none"><path d="M3.5 8.5l3 3 6-7" stroke="#0b2132" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  var XKEY={organizar:"refresh",nova:"rebranding",perfil:"perfil",papelaria:"papelaria",apresentacao:"apresentacao",obra:"obra",site:"site"};
   function optHTML(o,type,group,unit){
     var inc=o.inc?'<span class="rec">Vocês recebem</span><ul class="inc">'+o.inc.map(function(x){return '<li>'+x+'</li>'}).join("")+'</ul>':"";
-    var pr=o.v?brl(o.v)+'<small>'+(o.prazo?o.prazo+", pago uma vez":(unit||""))+'</small>':'<small>sem valor agora</small>';
-    return '<button type="button" class="opt '+(type==="check"?"check":"")+'" role="'+(type==="check"?"checkbox":"radio")+'" aria-checked="false" data-g="'+group+'" data-id="'+o.id+'">'+
+    var val=group==="e"?'<s>'+brl(o.v)+'</s>'+brl(cmp(o.v)):brl(o.v);
+    var pr=o.v?val+'<small>'+(o.prazo?o.prazo+", pago uma vez":(unit||""))+'</small>':'<small>sem valor agora</small>';
+    var btn='<button type="button" class="opt '+(type==="check"?"check":"")+'" role="'+(type==="check"?"checkbox":"radio")+'" aria-checked="false" data-g="'+group+'" data-id="'+o.id+'">'+
       '<span class="mark">'+CHECK+'</span><span><b>'+o.n+'</b><span class="d">'+o.d+'</span>'+inc+'</span><span class="pr">'+pr+'</span></button>';
+    var k=XKEY[o.id];
+    return k?'<div class="optw">'+btn+'<button type="button" class="info" data-x="'+k+'" data-g="'+(group==="e"?"g2":"g1")+'">Ver o que é</button></div>':btn;
   }
   $("#optF").innerHTML=P.fundacao.map(function(o){return optHTML(o,"radio","f")}).join("");
   $("#optE").innerHTML=P.estrutura.map(function(o){return optHTML(o,"check","e","pago uma vez")}).join("");
@@ -1073,7 +1146,7 @@ var PRECOS = {
   function items(){
     var f=find(P.fundacao,S.f),a=[{k:"f-"+f.id,lv:1,n:f.n,v:f.v}];
     if(S.cap) a.push({k:"cap"+S.cap,lv:1,n:S.cap+(S.cap>1?" diárias":" diária")+" de gravação",v:S.cap*P.diaria.v});
-    P.estrutura.forEach(function(o){if(S.e[o.id]) a.push({k:"e-"+o.id,lv:2,n:o.n,v:o.v})});
+    P.estrutura.forEach(function(o){if(S.e[o.id]) a.push({k:"e-"+o.id,lv:2,n:o.n,v:cmp(o.v),cheio:o.v})});
     var c=find(P.constancia,S.c);
     if(c&&c.v) a.push({k:"c-"+c.id,lv:3,n:"Plano "+c.n,v:c.v,m:1});
     return a;
@@ -1111,7 +1184,7 @@ var PRECOS = {
     var lines=["Montagem da Real Polar (proposta Lokat)","","AGORA, nível 1 ("+prazo+", pago uma vez):"];
     a.filter(function(x){return x.lv===1}).forEach(function(x){lines.push("  - "+x.n+": "+brl(x.v))});
     lines.push(S.pay==="avista"?"  Pagamento: à vista com "+pct+"% de desconto, "+brl(avista)+" (valor cheio "+brl(full)+")":"  Pagamento: 2x de "+brl(parc)+" (total "+brl(full)+"), na assinatura e 30 dias depois");
-    if(t2){lines.push("","DEPOIS, nível 2 (referência, pago uma vez): "+brl(t2));a.filter(function(x){return x.lv===2}).forEach(function(x){lines.push("  - "+x.n+": "+brl(x.v))})}
+    if(t2){lines.push("","DEPOIS, nível 2 (referência, pago uma vez, com "+P.complemento.pct+"% de desconto): "+brl(t2));a.filter(function(x){return x.lv===2}).forEach(function(x){lines.push("  - "+x.n+": "+brl(x.v)+" (de "+brl(x.cheio)+")")})}
     if(t3){lines.push("","DEPOIS, nível 3 (referência, mensal): "+brl(t3)+"/mês");a.filter(function(x){return x.lv===3}).forEach(function(x){lines.push("  - "+x.n)})}
     lines.push("","Níveis 2 e 3 entram em contratos separados, depois da fundação.");
     if(who) lines.push("","Quem aprova e datas: "+who);
@@ -1129,6 +1202,103 @@ var PRECOS = {
     if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(text).then(ok,fail)}
     else{var t=document.createElement("textarea");t.value=text;document.body.appendChild(t);t.select();try{document.execCommand("copy");ok()}catch(e){fail()}t.parentNode.removeChild(t)}
   });
+  /* EXPLICAÇÃO ILUSTRADA DE CADA ENTREGA */
+  var EX={
+    refresh:["Refresh da marca","Atualizar a marca sem trocar a essência.","O logo atual ajustado (traço, proporção e cores) e todo o padrão da marca organizado.","Quando a marca já é reconhecida e o problema é falta de padrão."],
+    rebranding:["Rebranding","Reformular a marca.","Um logo novo (3 propostas, uma escolhida) e a identidade visual nova.","Quando a marca atual não acompanha o tamanho e o nível da empresa hoje."],
+    leitura:["Leitura da marca","Uma análise de tudo o que a Real Polar já mostra hoje.","Um relatório simples: o que manter, o que corrigir e o que falta, comparado com empresas do setor.","Para não refazer o que já funciona e corrigir o que atrapalha."],
+    pos:["Posicionamento","A definição de para quem a Real Polar fala e o que ela promete.","Um documento curto com o público principal, a promessa e a prova de cada promessa.","É a base de todo texto: site, proposta, redes e anúncios."],
+    voz:["Jeito de falar","O tom e as palavras da marca.","Um guia com palavras que usamos, palavras que evitamos e exemplos prontos para arquitetos, clientes e empresas.","Para a marca soar igual em qualquer lugar, não importa quem escreva."],
+    logo:["Logo","A assinatura visual da Real Polar.","O logo em todas as versões: horizontal, vertical, pequena e em uma cor, nos formatos SVG, PNG e PDF.","Para usar certo em tudo, do cartão ao uniforme e à fachada."],
+    cores:["Cores e fontes","A paleta e as letras oficiais.","Os códigos exatos das cores para tela e impressão e as fontes da marca.","Para gráfica, site e redes usarem exatamente o mesmo tom."],
+    imagens:["Imagens reais de obra","Gravação com fotógrafo ou videomaker nas obras e com a equipe.","Fotos tratadas e vídeos de cada obra, organizados numa pasta.","Para o site, as redes e a proposta mostrarem obra de verdade, não imagem de banco ou feita por IA."],
+    manual:["Manual da marca","O livro de regras da marca.","Um PDF com logo, cores, fontes, jeito de falar e exemplos do que pode e do que não pode.","Para qualquer fornecedor aplicar a marca sem errar, mesmo sem falar com a gente."],
+    perfil:["Perfil, capa e destaques","A estrutura visual das redes.","Foto de perfil, capa do LinkedIn, capas dos destaques do Instagram e a bio escrita. Não são postagens.","Para quem visita o perfil entender em segundos quem é a Real Polar."],
+    papelaria:["Kit papelaria","As peças do dia a dia comercial.","Cartão de visita, papel timbrado, assinatura de e-mail e capa de proposta, prontos para usar e imprimir.","Para cada contato com cliente já ter a cara da marca."],
+    apresentacao:["Apresentação da empresa","Os slides da Real Polar.","Uma apresentação editável com a marca, as obras e os serviços.","Para reuniões com arquitetos, construtoras e clientes."],
+    obra:["Kit obra","A marca no canteiro de obra.","Artes de uniforme, placa de obra e adesivo de veículo, prontas para a gráfica.","Para cada obra virar vitrine e gerar fotos com padrão."],
+    site:["Site","A casa da Real Polar na internet.","Até 5 páginas com a marca nova e as imagens reais, funcionando bem no celular.","Para receber quem chega pelos anúncios, pelo Google e pelos arquitetos."],
+    plan:["Planejamento do mês","A pauta combinada no começo de cada mês.","Um calendário com o que vai sair: obras, serviços e campanhas.","Para vocês aprovarem antes e nada sair sem combinado."],
+    artes:["Artes","As imagens dos posts.","Posts e stories criados pela equipe, no padrão da marca.","Para o perfil ficar organizado e reconhecível."],
+    videos:["Roteiro e edição de vídeo","Os vídeos curtos das obras.","Roteiro e edição dos vídeos previstos no plano, a partir das gravações.","Para mostrar o trabalho em movimento, que é o que mais prende a atenção."],
+    anuncios:["Anúncios","Campanhas pagas no Instagram e no Facebook.","Configuração, testes e ajustes das campanhas. A verba vai direto para a plataforma.","Para levar a marca a quem ainda não conhece a Real Polar."],
+    google:["Perfil da empresa no Google","A ficha que aparece no Google e no Maps.","Revisão das informações (Essencial) ou gestão contínua (Presença ampliada).","Para quem procura climatização na região encontrar a Real Polar."],
+    relatorio:["Relatório do mês","O resumo do que aconteceu no mês.","O que trouxe contato, o que funcionou e o que muda no próximo mês.","Para decidir com base no que deu resultado."]
+  };
+  var OBRA={
+    refresh:"Uma reforma. A casa continua de pé e reconhecível; ajustamos a planta onde ela não funciona. É essa planta revisada que guia tudo o que vem depois: site, redes, obra e constância.",
+    rebranding:"Um projeto novo no mesmo terreno. Desenhamos a planta do zero. É ela que guia tudo o que vem depois: site, redes, obra e constância.",
+    leitura:"A vistoria do terreno antes de projetar: ver o que já existe, o que aguenta e o que precisa mudar.",
+    pos:"O programa do projeto: para quem a casa é feita e o que ela precisa ter.",
+    voz:"O padrão de acabamento: o mesmo em todos os cômodos, seja qual for a equipe.",
+    logo:"A fachada: o que todo mundo vê primeiro e reconhece de longe.",
+    cores:"A paleta de materiais da obra: os mesmos tons do começo ao fim.",
+    imagens:"As fotos da obra de verdade, que provam o trabalho.",
+    manual:"A planta com o memorial descritivo: qualquer equipe constrói igual, sem perguntar.",
+    perfil:"A porta de entrada e a placa na frente da casa.",
+    papelaria:"Os acabamentos que o cliente toca: maçaneta, interruptor, o detalhe que mostra cuidado.",
+    apresentacao:"O portfólio que o arquiteto abre na mesa com o cliente.",
+    obra:"A placa e o uniforme no canteiro: quem passa sabe quem está fazendo.",
+    site:"A casa pronta, onde o cliente entra e conhece tudo.",
+    plan:"O cronograma da obra do mês: o que vai ser feito e em que ordem.",
+    artes:"A vitrine arrumada, renovada todo mês.",
+    videos:"O tour pela obra, mostrando cada etapa em movimento.",
+    anuncios:"A placa na avenida que leva gente até a porta.",
+    google:"O endereço certo no mapa, para ninguém se perder.",
+    relatorio:"A medição do mês: o que andou, o que travou e o próximo passo."
+  };
+  var XG={g1:["refresh","rebranding","leitura","pos","voz","logo","cores","imagens","manual"],g2:["perfil","papelaria","apresentacao","obra","site"],g3:["plan","artes","videos","anuncios","google","relatorio"]};
+  var XL={g1:"Nível 1. Fundação",g2:"Nível 2. Estrutura",g3:"Nível 3. Constância"};
+  var V='<svg viewBox="0 0 320 220" aria-hidden="true">',E='</svg>';
+  var ILL={
+    refresh:V+'<rect x="14" y="14" width="292" height="192" rx="12" fill="#123a54"/><path d="M14 54h292M14 94h292M14 134h292M14 174h292M54 14v192M94 14v192M134 14v192M174 14v192M214 14v192M254 14v192M294 14v192" stroke="#1d4c6c" stroke-width="1"/><g class="a"><path class="st" d="M50 44h150v130H50z"/><path class="st" d="M50 104h70M120 44v60M200 104h-40"/><path class="lt" d="M70 174v-14h24v14"/></g><path class="ac draw" d="M160 104v70"/><path class="ac draw" d="M200 104h56v70h-56"/><g class="a float"><path d="M262 54l18-18 10 10-18 18z" fill="#e3b341"/><path d="M262 54l-6 16 16-6z" fill="#e9f2f6"/></g><text x="30" y="198">a mesma casa, com a planta ajustada</text>'+E,
+    rebranding:V+'<rect x="14" y="14" width="292" height="192" rx="12" fill="#123a54"/><path d="M14 54h292M14 94h292M14 134h292M14 174h292M54 14v192M94 14v192M134 14v192M174 14v192M214 14v192M254 14v192M294 14v192" stroke="#1d4c6c" stroke-width="1"/><g class="a" opacity=".35"><path class="st" d="M40 44h110v120H40z"/><path class="st" d="M40 104h60M100 44v60"/></g><path class="a" d="M36 40l118 128" stroke="#c96b5b" stroke-width="3" stroke-linecap="round" opacity=".7"/><path class="ac draw" d="M176 40h112v130H176z"/><path class="ac draw" d="M176 98h48v72"/><path class="ac draw" d="M224 40v36h64"/><path class="ac draw" d="M250 170v-24h24"/><g class="a float"><path d="M268 26l18-18 10 10-18 18z" fill="#e3b341"/></g><text x="30" y="198">planta atual</text><text x="196" y="198">planta nova</text>'+E,
+    leitura:V+'<rect class="nf a" x="30" y="34" width="92" height="62" rx="10"/><rect class="nf a" x="132" y="34" width="72" height="62" rx="10"/><rect class="nf a" x="30" y="108" width="62" height="74" rx="10"/><rect class="nf a" x="102" y="108" width="102" height="74" rx="10"/><path class="lt" d="M42 54h60M42 70h40M144 54h44M114 130h70M114 146h50"/><g class="float"><circle class="st a" cx="240" cy="106" r="40" stroke-width="3"/><path class="ac a" d="M268 136l28 28" stroke-width="7"/><path class="ac draw" d="M224 106l10 10 18-22"/></g>'+E,
+    pos:V+'<circle class="lt a" cx="160" cy="110" r="88"/><circle class="lt a" cx="160" cy="110" r="58"/><circle class="st a" cx="160" cy="110" r="28"/><circle class="acf pulse" cx="160" cy="110" r="10"/><path class="ac draw" d="M44 196C80 170 120 140 150 118"/><circle class="acf a" cx="96" cy="44" r="6"/><circle class="acf a" cx="232" cy="52" r="6"/><circle class="acf a" cx="244" cy="176" r="6"/><text x="56" y="36">residencial</text><text x="214" y="42">arquitetos</text><text x="222" y="200">empresas</text>'+E,
+    voz:V+'<g class="a"><rect class="nf" x="26" y="30" width="180" height="70" rx="18"/><path class="nf" d="M60 98l-6 24 26-24z"/><path class="lt" d="M46 56h120M46 74h84"/></g><g class="a"><rect class="nf2" x="114" y="116" width="180" height="70" rx="18"/><path class="nf2" d="M262 184l6 24-26-24z"/><path class="ac" d="M134 142h112M134 160h70"/></g><circle class="acf a pulse" cx="282" cy="40" r="16"/><path d="M274 40l6 6 10-12" stroke="#0b2132" stroke-width="3" fill="none" stroke-linecap="round"/>'+E,
+    logo:V+'<g class="a pulse"><rect class="nf2" x="32" y="52" width="104" height="104" rx="28"/><rect class="acf" x="60" y="80" width="48" height="48" rx="12"/></g><g class="a"><rect class="nf2" x="168" y="56" width="40" height="40" rx="11"/><rect class="acf" x="179" y="67" width="18" height="18" rx="5"/></g><g class="a"><rect class="nf2" x="226" y="64" width="26" height="26" rx="7"/></g><g class="a"><rect x="268" y="66" width="22" height="22" rx="6" fill="none" stroke="#e9f2f6" stroke-width="2"/></g><path class="lt a" d="M168 126h122M168 146h90"/><text x="168" y="186">todas as versões</text>'+E,
+    cores:V+'<circle class="a" cx="62" cy="72" r="30" fill="#0b2132" stroke="#55809b" stroke-width="2"/><circle class="a" cx="128" cy="72" r="30" fill="#4fbfd5"/><circle class="a" cx="194" cy="72" r="30" fill="#d5dfe6"/><circle class="a" cx="260" cy="72" r="30" fill="#fff"/><text class="a" x="40" y="168" style="font-family:Fraunces,Georgia,serif;font-size:58px;font-weight:400;fill:#fff">Aa</text><path class="lt a" d="M140 140h140M140 160h110M140 180h80"/>'+E,
+    imagens:V+'<g class="a"><rect class="nf2" x="98" y="70" width="124" height="86" rx="14"/><rect class="nf2" x="132" y="56" width="40" height="18" rx="5"/><circle cx="160" cy="113" r="26" fill="#0b2132" stroke="#8fb2c8" stroke-width="3"/><circle class="acf pulse" cx="160" cy="113" r="10"/></g><g class="a float"><rect class="wf" x="22" y="30" width="62" height="48" rx="6"/><path d="M28 70l16-18 12 12 8-8 14 14z" fill="#4fbfd5"/></g><g class="a float" style="animation-delay:-1s"><rect class="wf" x="238" y="40" width="62" height="48" rx="6"/><path d="M246 80V60l16-12 16 12v20z" fill="#1d4c6c"/></g><g class="a float" style="animation-delay:-2s"><rect class="wf" x="236" y="140" width="62" height="48" rx="6"/><circle cx="267" cy="162" r="9" fill="#4fbfd5"/></g>'+E,
+    manual:V+'<g class="a"><path class="nf" d="M40 40h112v150H52a12 12 0 0 1-12-12z"/><path class="nf2" d="M160 40h112a8 8 0 0 1 8 8v142H160z"/></g><rect class="acf a" x="62" y="62" width="34" height="34" rx="9"/><path class="lt a" d="M62 114h70M62 130h56M62 146h64"/><circle class="a" cx="186" cy="70" r="12" fill="#4fbfd5"/><circle class="a" cx="216" cy="70" r="12" fill="#d5dfe6"/><path class="ac a" d="M182 110l8 8 14-16"/><path class="a" d="M236 104l16 16m0-16-16 16" stroke="#c96b5b" stroke-width="3" stroke-linecap="round"/><path class="lt a" d="M182 146h76M182 162h60"/>'+E,
+    perfil:V+'<g class="a"><rect class="nf" x="104" y="12" width="112" height="198" rx="20"/><rect class="nf2" x="114" y="28" width="92" height="42" rx="6"/></g><circle class="acf a pulse" cx="160" cy="76" r="20"/><path class="lt a" d="M128 112h64M136 124h48"/><g class="a"><circle cx="130" cy="152" r="10" fill="none" stroke="#4fbfd5" stroke-width="2.5"/><circle cx="160" cy="152" r="10" fill="none" stroke="#4fbfd5" stroke-width="2.5"/><circle cx="190" cy="152" r="10" fill="none" stroke="#4fbfd5" stroke-width="2.5"/></g><text x="16" y="60">capa</text><path class="lt a" d="M50 56h60"/><text x="230" y="80">foto de perfil</text><path class="lt a" d="M182 76h44"/><text x="222" y="156">destaques</text><path class="lt a" d="M202 152h18"/>'+E,
+    papelaria:V+'<g class="a"><rect class="wf" x="150" y="24" width="120" height="160" rx="6"/><rect class="acf" x="164" y="38" width="24" height="24" rx="6"/><path d="M164 84h90M164 98h70M164 112h84" stroke="#9aaab6" stroke-width="2.5" stroke-linecap="round"/></g><g class="a float"><rect class="nf2" x="30" y="70" width="128" height="76" rx="10" transform="rotate(-8 94 108)"/><rect class="acf" x="46" y="86" width="20" height="20" rx="5" transform="rotate(-8 94 108)"/><path d="M50 124h70M52 136h50" stroke="#8fb2c8" stroke-width="2.5" stroke-linecap="round" transform="rotate(-8 94 108)"/></g><g class="a"><rect class="nf" x="40" y="168" width="150" height="34" rx="8"/><rect class="acf" x="50" y="176" width="18" height="18" rx="4"/><path class="lt" d="M76 182h90M76 192h60"/></g>'+E,
+    apresentacao:V+'<g class="a"><rect class="nf" x="34" y="24" width="252" height="148" rx="12"/><path class="st" d="M160 172v26M120 202h80"/></g><rect class="acf a" x="54" y="44" width="80" height="12" rx="6"/><g class="a"><rect class="nf2" x="54" y="70" width="110" height="82" rx="8"/><path d="M70 140v-30l40-24 40 24v30" stroke="#4fbfd5" stroke-width="3" fill="none" stroke-linejoin="round"/></g><path class="lt a" d="M180 80h86M180 98h70M180 116h80M180 134h56"/>'+E,
+    obra:V+'<g class="a"><path class="nf2" d="M30 64l26-16h28c4 10 24 10 28 0h28l26 16-14 22-14-6v80H72V80l-14 6z"/><rect class="acf" x="88" y="96" width="24" height="24" rx="6"/></g><g class="a float"><rect class="wf" x="196" y="40" width="98" height="64" rx="6"/><rect class="acf" x="208" y="52" width="20" height="20" rx="5"/><path d="M236 58h46M236 72h30" stroke="#9aaab6" stroke-width="2.5" stroke-linecap="round"/><path class="st" d="M228 104v52M262 104v52"/></g><g class="a"><path class="nf" d="M176 172h86l26 22v12H176z"/><circle cx="198" cy="208" r="9" fill="#0b2132" stroke="#8fb2c8" stroke-width="2"/><circle cx="268" cy="208" r="9" fill="#0b2132" stroke="#8fb2c8" stroke-width="2"/><rect class="acf" x="190" y="180" width="16" height="16" rx="4"/></g>'+E,
+    site:V+'<g class="a"><rect class="nf" x="26" y="24" width="268" height="176" rx="12"/><path class="nf2" d="M26 36a12 12 0 0 1 12-12h244a12 12 0 0 1 12 12v12H26z"/><circle cx="42" cy="36" r="4" fill="#c96b5b"/><circle cx="56" cy="36" r="4" fill="#e3b341"/><circle cx="70" cy="36" r="4" fill="#4fbfd5"/></g><rect class="acf a" x="44" y="62" width="22" height="22" rx="6"/><path class="lt a" d="M196 72h80"/><g class="a"><rect class="nf2" x="44" y="96" width="140" height="86" rx="8"/><path d="M60 170v-34l36-22 36 22v34" stroke="#4fbfd5" stroke-width="3" fill="none"/></g><path class="lt a" d="M198 106h78M198 122h64M198 138h72"/><rect class="acf a pulse" x="198" y="156" width="66" height="22" rx="11"/>'+E,
+    plan:V+'<g class="a"><rect class="nf" x="40" y="30" width="240" height="164" rx="14"/><path class="nf2" d="M40 44a14 14 0 0 1 14-14h212a14 14 0 0 1 14 14v18H40z"/></g><g class="a">'+(function(){var o="";for(var r=0;r<3;r++)for(var c=0;c<5;c++){var x=56+c*44,y=78+r*36,on=(r*5+c)%3===0;o+='<rect x="'+x+'" y="'+y+'" width="34" height="26" rx="6" fill="'+(on?"#4fbfd5":"#245878")+'"/>'}return o})()+'</g><path class="draw" d="M62 92l6 6 10-12" stroke="#0b2132" stroke-width="3" fill="none" stroke-linecap="round"/>'+E,
+    artes:V+'<g class="a float"><rect class="wf" x="26" y="50" width="84" height="104" rx="8"/><rect x="36" y="60" width="64" height="56" rx="4" fill="#1d4c6c"/><path d="M36 106l20-20 14 12 10-8 20 16" fill="#4fbfd5"/><path d="M38 132h50M38 142h36" stroke="#9aaab6" stroke-width="2.5" stroke-linecap="round"/></g><g class="a float" style="animation-delay:-1s"><rect class="wf" x="118" y="40" width="84" height="104" rx="8"/><rect x="128" y="50" width="64" height="56" rx="4" fill="#4fbfd5"/><text x="140" y="86" style="font-family:Fraunces,Georgia,serif;font-size:22px;fill:#0b2132">Aa</text><path d="M130 122h50M130 132h36" stroke="#9aaab6" stroke-width="2.5" stroke-linecap="round"/></g><g class="a float" style="animation-delay:-2s"><rect class="wf" x="210" y="50" width="84" height="104" rx="8"/><rect x="220" y="60" width="64" height="56" rx="4" fill="#1d4c6c"/><circle cx="252" cy="88" r="14" fill="#4fbfd5"/><path d="M222 132h50M222 142h36" stroke="#9aaab6" stroke-width="2.5" stroke-linecap="round"/></g>'+E,
+    videos:V+'<g class="a"><rect class="nf" x="60" y="26" width="200" height="124" rx="14"/><circle class="acf pulse" cx="160" cy="88" r="26"/><path d="M152 76v24l20-12z" fill="#0b2132"/></g><g class="a"><rect class="nf2" x="40" y="170" width="240" height="22" rx="6"/><path d="M96 170v22M150 170v22M214 170v22" stroke="#0b2132" stroke-width="3"/><rect class="slide" x="48" y="164" width="4" height="34" rx="2" fill="#4fbfd5"/></g>'+E,
+    anuncios:V+'<g class="a"><circle class="lt" cx="76" cy="110" r="52"/><circle class="lt" cx="76" cy="110" r="32"/><circle class="acf pulse" cx="76" cy="110" r="12"/></g><path class="ac draw" d="M132 110C170 80 190 80 214 92"/><path class="ac a" d="M206 82l10 10-14 4"/><g class="a"><rect class="nf" x="222" y="30" width="78" height="160" rx="14"/><rect class="wf" x="232" y="54" width="58" height="62" rx="6"/><rect class="acf" x="232" y="124" width="58" height="16" rx="8"/><path class="lt" d="M234 152h50M234 164h34"/></g><text x="38" y="190">quem ainda não conhece</text>'+E,
+    google:V+'<g class="a float"><path d="M160 26c-30 0-52 22-52 50 0 38 52 92 52 92s52-54 52-92c0-28-22-50-52-50z" fill="#1d4c6c" stroke="#8fb2c8" stroke-width="2.5"/><circle class="acf" cx="160" cy="76" r="18"/></g><g class="a">'+(function(){var o="";for(var i=0;i<5;i++){var x=100+i*30;o+='<path d="M'+x+' 186l4.5 9 10 1.4-7.2 7 1.7 10-9-4.7-9 4.7 1.7-10-7.2-7 10-1.4z" fill="#4fbfd5"/>'}return o})()+'</g>'+E,
+    relatorio:V+'<path class="st a" d="M40 30v160h250"/><rect class="nf2 a" x="64" y="140" width="34" height="50" rx="5"/><rect class="nf2 a" x="114" y="112" width="34" height="78" rx="5"/><rect class="nf2 a" x="164" y="92" width="34" height="98" rx="5"/><rect class="acf a" x="214" y="60" width="34" height="130" rx="5"/><path class="ac draw" d="M70 128l50-30 50-18 60-36"/><path class="ac a" d="M222 40l10 4-4 10"/>'+E
+  };
+  var xm=$("#xm"),xcur=null,xgrp=null;
+  function fillX(k,g){
+    xcur=k;xgrp=g;var d=EX[k],list=XG[g],i=list.indexOf(k);
+    $("#xmL").textContent=XL[g];$("#xmT").textContent=d[0];$("#xmW").textContent=d[1];$("#xmR").textContent=d[2];$("#xmP").textContent=d[3];$("#xmA").textContent=OBRA[k]||"";
+    $("#xmC").textContent=(i+1)+" de "+list.length;
+    var st=$("#xmS");st.innerHTML=ILL[k];
+    if(anim){
+      gsap.from($$(".a",st),{autoAlpha:0,scale:.6,y:12,transformOrigin:"50% 50%",duration:.6,stagger:.07,ease:"back.out(1.7)"});
+      $$(".draw",st).forEach(function(p){var L=p.getTotalLength?p.getTotalLength():200;gsap.fromTo(p,{strokeDasharray:L,strokeDashoffset:L},{strokeDashoffset:0,duration:1,delay:.4,ease:"power2.inOut"})});
+      gsap.fromTo(".xm .txt > *",{autoAlpha:0,y:10},{autoAlpha:1,y:0,duration:.4,stagger:.05});
+    }
+  }
+  function openX(k,g){
+    fillX(k,g);
+    if(xm.showModal){if(!xm.open) xm.showModal()}else xm.setAttribute("open","");
+  }
+  function stepX(d){var l=XG[xgrp],i=(l.indexOf(xcur)+d+l.length)%l.length;fillX(l[i],xgrp)}
+  $("#xmPrev").addEventListener("click",function(){stepX(-1)});
+  $("#xmNext").addEventListener("click",function(){stepX(1)});
+  xm.addEventListener("click",function(e){if(e.target===xm||e.target.hasAttribute("data-close")) xm.close?xm.close():xm.removeAttribute("open")});
+  xm.addEventListener("keydown",function(e){if(e.key==="ArrowRight") stepX(1);if(e.key==="ArrowLeft") stepX(-1)});
+  $$("[data-xg]").forEach(function(box){
+    var g=box.dataset.xg,keys=g==="g1"?XG.g1.slice(2):XG[g];
+    box.innerHTML=keys.map(function(k){return '<button type="button" class="xcard" data-x="'+k+'" data-g="'+g+'"><span class="th il">'+ILL[k]+'</span><b>'+EX[k][0]+'</b><span>ver o que é</span></button>'}).join("");
+  });
+  document.addEventListener("click",function(e){var t=e.target.closest("[data-x]");if(t){e.preventDefault();openX(t.dataset.x,t.dataset.g)}});
+
   /* barra móvel com o total enquanto monta */
   var mbar=$("#mbar");
   new IntersectionObserver(function(es){mbar.classList.toggle("on",es[0].isIntersecting)},{rootMargin:"-30% 0px -30% 0px"}).observe($(".bld > div"));
