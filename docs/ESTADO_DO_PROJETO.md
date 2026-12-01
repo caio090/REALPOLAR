@@ -133,6 +133,8 @@ Visual sugerido: fluxo de nós conectados, cartões com rótulos curtos, linhas 
 
 ## 8. Histórico de alterações
 
+- **01/12/2026 | Correção:** diária de gravação volta para **R$ 1.200**. É custo de fornecedor terceirizado em SP e não entra em desconto nem redução.
+
 - **01/12/2026 | Revisão 7 (Claude Code):** cada entregável ganha **explicação ilustrada e animada** (painel com ilustração, o que é, o que vocês recebem, para que serve e "Na obra, é como"), aberta por botões "Ver o que é" e por cards ilustrados nos níveis 1, 2 e 3 (20 peças). Analogia da **planta da casa**: refresh = reforma da planta, rebranding = planta nova. **Preços revistos para baixo:** refresh R$ 2.890, rebranding R$ 3.490, diária R$ 990; complementos do nível 2 com **15% de desconto** para quem faz a fundação (`PRECOS.complemento`). Nível 3 mantido. **Testado (Playwright + Chrome, desktop e celular com toque):** painel abre, navega e fecha; totais conferidos; sem erro de console. **Publicado:** só prévia do PR #6.
 
 - **30/11/2026 | Revisão 6 (Claude Code):** nível 1 = **setup de 2 meses, pago uma vez** (não é mensal); pagamento em **2x no valor cheio** (assinatura e 30 dias) ou **à vista com 10%** (`PRECOS.avista`). Níveis 2 e 3 voltam com **valores de referência** (contratos separados): nível 2 perfil/capa/destaques R$ 590, papelaria R$ 420, apresentação R$ 600, kit obra R$ 360, site R$ 2.190; nível 3 planos R$ 1.280 / 2.100 / 3.200 por mês, cada um com "vocês recebem". Peças prontas saíram do nível 1 e foram para o nível 2. Resumo deixa claro que só o nível 3 é mensal. Cronograma em 2 meses. **Testado (Playwright + Chrome, celular com toque):** contas conferidas, sem erro de console, sem rolagem lateral. **Publicado:** só prévia do PR #6.
