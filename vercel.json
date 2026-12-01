@@ -1,0 +1,6 @@
+{
+  "rewrites": [
+    { "source": "/", "has": [{ "type": "host", "value": "realpolar-marca.vercel.app" }], "destination": "/branding/" },
+    { "source": "/imprimir/:path*", "has": [{ "type": "host", "value": "realpolar-marca.vercel.app" }], "destination": "/branding/imprimir/:path*" }
+  ]
+}
