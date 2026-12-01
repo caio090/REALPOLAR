@@ -133,6 +133,8 @@ Visual sugerido: fluxo de nós conectados, cartões com rótulos curtos, linhas 
 
 ## 8. Histórico de alterações
 
+- **01/12/2026 | Revisão 8 (Claude Code):** resumo separa **Total da implantação (pago uma vez: nível 1 + nível 2 + gravação)** e **Total mensal (nível 3)**; gravação nas obras passa para o **nível 2** (fornecedor, sem desconto, padrão 0 diárias) e sai dos passos e do cronograma do nível 1; **refresh R$ 1.990, rebranding R$ 2.490** (-30%); "Uma parte puxa a outra" ganha texto com a analogia da obra, linha "vem de / alimenta" e, no celular, uma trilha vertical tocável no lugar do mapa de linhas. Testado (Playwright, desktop e celular com toque): implantação R$ 5.801 e mensal R$ 2.100 no cenário completo, sem erro de console nem rolagem lateral.
+
 - **01/12/2026 | Gravação à parte:** diárias de gravação (R$ 1.200, fornecedor terceirizado) saem do nível 1 e viram bloco próprio "Gravação nas obras, à parte"; não entram no desconto à vista nem nas parcelas do nível 1; linha própria no resumo. "Imagens reais" deixa de aparecer como entrega incluída na fundação. Testado (Playwright, desktop e celular): nível 1 R$ 2.890 (2x R$ 1.445 ou R$ 2.601 à vista), gravação R$ 1.200 por diária, sem erro de console.
 
 - **01/12/2026 | Correção:** diária de gravação volta para **R$ 1.200**. É custo de fornecedor terceirizado em SP e não entra em desconto nem redução.
