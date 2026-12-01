@@ -296,6 +296,9 @@ dialog.xm::backdrop{background:rgba(7,24,38,.62);backdrop-filter:blur(4px)}
 @keyframes ifloat{50%{transform:translateY(-6px)}}
 @keyframes ipulse{50%{transform:scale(1.12);opacity:.7}}
 @keyframes islide{from{transform:translateX(0)}to{transform:translateX(150px)}}
+.blk.lx{background:rgba(227,179,65,.16);color:#fff;box-shadow:inset 0 0 0 1px rgba(227,179,65,.55)}
+.tag.xtag{background:#fff1cc;color:#8a5a00}
+#rowDia output{font-size:24px;color:#f0c75e}
 .ghost{border-radius:12px;padding:9px 14px;font-size:13.5px;font-weight:600;color:#8fa6b6;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.22);background:repeating-linear-gradient(135deg,transparent 0 8px,rgba(255,255,255,.04) 8px 16px);display:flex;justify-content:space-between}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
 .chip{border:0;cursor:pointer;border-radius:999px;padding:9px 16px;background:#fff;box-shadow:inset 0 0 0 1.5px var(--silver-200);font-weight:600;font-size:14px;transition:background .25s,box-shadow .25s,color .25s}
@@ -571,8 +574,8 @@ footer.end a{color:#fff}
           <div class="lvl-panel" id="lv1" role="tabpanel" aria-labelledby="lt1">
             <span class="when">Nível 1. Começa agora</span>
             <h3>A marca</h3>
-            <p>Definimos como a Real Polar se apresenta, o que promete e como fala. Ajustamos ou criamos o logo, gravamos imagens reais nas obras e deixamos tudo num manual. Um projeto de dois meses, pago uma vez.</p>
-            <ul><li>Posicionamento</li><li>Jeito de falar</li><li>Logo, cores e fontes</li><li>Imagens reais de obra</li><li>Manual da marca</li></ul>
+            <p>Definimos como a Real Polar se apresenta, o que promete e como fala. Ajustamos ou criamos o logo e deixamos tudo num manual. Um projeto de dois meses, pago uma vez. As imagens reais vêm das diárias de gravação, contratadas à parte.</p>
+            <ul><li>Posicionamento</li><li>Jeito de falar</li><li>Logo, cores e fontes</li><li>Manual da marca</li></ul>
             <span class="from" data-from="1"></span>
           </div>
           <div class="lvl-panel" id="lv2" role="tabpanel" aria-labelledby="lt2">
@@ -669,7 +672,7 @@ footer.end a{color:#fff}
         <button class="mnode now" data-n="pos">Posicionamento</button>
         <button class="mnode now" data-n="voz">Jeito de falar</button>
         <button class="mnode now" data-n="logo">Logo, cores e fontes</button>
-        <button class="mnode now" data-n="img">Imagens reais de obra</button>
+        <button class="mnode now" data-n="img">Imagens reais (gravação à parte)</button>
         <button class="mnode now" data-n="manual">Manual da marca</button>
       </div>
       <div class="col later">
@@ -746,9 +749,11 @@ footer.end a{color:#fff}
           <div class="opts two" role="radiogroup" aria-labelledby="b1" id="optF"></div>
           <h4>O que é cada entrega? Toque para ver</h4>
           <div class="xgrid" data-xg="g1"></div>
-          <h4>Imagens reais de obra (recomendado)</h4>
+        </article>
+        <article class="lv lv-x" aria-labelledby="bx">
+          <div class="lv-h"><span class="n" style="background:#e3b341;color:var(--navy-950)">+</span><div><h3 id="bx">Gravação nas obras <span class="tag xtag">à parte</span></h3><p>Não está no preço do nível 1. É um fornecedor terceirizado, fotógrafo ou videomaker, que vai às obras por diária. É dessas gravações que saem as imagens reais da marca; sem elas, o trabalho depende de imagem de banco. Por ser valor de fornecedor, não entra em desconto.</p></div></div>
           <div class="extra-row">
-            <div><b>Diárias de gravação em São Paulo</b><span>Fotógrafo ou videomaker nas obras e com a equipe, <span id="diaVal"></span> por diária. Vocês recebem as fotos tratadas e os vídeos de cada obra, organizados numa pasta.</span><button type="button" class="info" data-x="imagens" data-g="g1">Ver o que é</button></div>
+            <div><b>Diárias de gravação em São Paulo</b><span><span id="diaVal"></span> por diária. Vocês recebem as fotos tratadas e os vídeos de cada obra, organizados numa pasta.</span><button type="button" class="info" data-x="imagens" data-g="gx">Ver o que é</button></div>
             <div class="stepper" role="group" aria-label="Diárias de gravação">
               <button type="button" id="capMinus" aria-label="Menos uma diária">−</button>
               <output id="capOut" aria-live="polite">1</output>
@@ -757,7 +762,7 @@ footer.end a{color:#fff}
           </div>
         </article>
         <article class="lv" aria-labelledby="b2">
-          <div class="lv-h"><span class="n" style="background:var(--navy-700)">2</span><div><h3 id="b2">Estrutura: os canais <span class="tag later">depois, pago uma vez</span></h3><p>Valores de referência, já com <b id="cmpPct"></b> de desconto para quem faz a fundação. A estrutura usa a marca e as imagens do nível 1.</p></div></div>
+          <div class="lv-h"><span class="n" style="background:var(--navy-700)">2</span><div><h3 id="b2">Estrutura: os canais <span class="tag later">depois, pago uma vez</span></h3><p>Valores de referência, já com <b id="cmpPct"></b> de desconto para quem faz a fundação. A estrutura usa a marca do nível 1 e as imagens das gravações.</p></div></div>
           <div class="opts" id="optE"></div>
         </article>
         <article class="lv" aria-labelledby="b3">
@@ -780,6 +785,7 @@ footer.end a{color:#fff}
         </div>
         <div class="tot">
           <div class="row main"><div><b>Nível 1, agora</b><small id="payNote"></small></div><output id="t1">R$ 0</output></div>
+          <div class="row" id="rowDia"><div><b>Gravação, à parte</b><small id="diaNote">fornecedor, sem desconto</small></div><output id="tD">—</output></div>
           <div class="row dim"><div><b>Nível 2, depois</b><small>pago uma vez, referência</small></div><output id="t2">—</output></div>
           <div class="row dim"><div><b>Nível 3, depois</b><small>por mês, referência</small></div><output id="t3">—</output></div>
         </div>
@@ -817,7 +823,7 @@ footer.end a{color:#fff}
       <div class="gr wk m4" aria-hidden="true"><span class="lbl"></span><div class="row"><span style="grid-column:span 2">Mês 1</span><span style="grid-column:span 2">Mês 2</span></div></div>
       <div class="gr m4"><span class="lbl">Leitura e posicionamento</span><div class="row"><span></span><span></span><span></span><span></span><b class="bar ap" style="left:0;width:calc(50% - 4px)">vocês aprovam</b></div></div>
       <div class="gr m4"><span class="lbl">Logo, cores e fontes</span><div class="row"><span></span><span></span><span></span><span></span><b class="bar ap" style="left:25%;width:calc(50% - 4px)">vocês aprovam</b></div></div>
-      <div class="gr m4"><span class="lbl">Gravação nas obras</span><div class="row"><span></span><span></span><span></span><span></span><b class="bar" style="left:50%;width:calc(25% - 4px)">diárias</b></div></div>
+      <div class="gr m4"><span class="lbl">Gravação nas obras (à parte)</span><div class="row"><span></span><span></span><span></span><span></span><b class="bar" style="left:50%;width:calc(25% - 4px)">diárias</b></div></div>
       <div class="gr m4"><span class="lbl">Manual e entrega</span><div class="row"><span></span><span></span><span></span><span></span><b class="bar ap" style="left:75%;width:calc(25% - 4px)">entrega</b></div></div>
     </div>
     <div class="legend"><span><i></i>Vocês aprovam por escrito</span></div>
@@ -1015,7 +1021,7 @@ var PRECOS = {
     pos:["1","Posicionamento","Para quem a Real Polar fala primeiro e o que ela promete. Vira os textos do site, das redes e da proposta comercial."],
     voz:["1","Jeito de falar","As palavras e o tom da marca com arquitetos, clientes e empresas. Toda frase publicada depois segue isso."],
     logo:["1","Logo, cores e fontes","A parte visual. É o que aparece no site, nas redes, na proposta, no uniforme e na placa de obra."],
-    img:["1","Imagens reais de obra","Diárias de gravação com fotógrafo ou videomaker nas obras e com a equipe. Formam o banco de imagens da marca: o site, as redes e a proposta usam obra de verdade, não imagem gerada por IA."],
+    img:["+","Imagens reais de obra","Diárias de gravação com fotógrafo ou videomaker terceirizado, contratadas à parte. Formam o banco de imagens da marca: o site, as redes e a proposta usam obra de verdade, não imagem gerada por IA."],
     manual:["1","Manual da marca","Reúne tudo num guia. Qualquer fornecedor, nosso ou de vocês, consegue aplicar a marca sem errar."],
     site:["2","Site","Usa o posicionamento nos textos e a identidade no visual. Depois recebe quem chega pelos anúncios e pelos arquitetos."],
     redes:["2","Perfil, capa e destaques","A estrutura visual do Instagram e do LinkedIn: foto de perfil, capa, destaques e bio. Ainda não são postagens; é a base onde os posts e anúncios vão rodar."],
@@ -1067,7 +1073,7 @@ var PRECOS = {
      f:[["Vocês enviam","Logo original, fotos de obra, serviços e regiões"],["Vocês recebem","O que manter, o que corrigir e o que falta"]],ap:"Vocês aprovam a leitura",pic:"diag"},
     {dur:"Mês 1",t:"Posicionamento",d:"Definimos para quem a Real Polar fala primeiro, o que ela promete, o que comprova isso e o jeito de falar com cada tipo de cliente.",
      f:[["Vocês fazem","Uma reunião para escolher o caminho"],["Vocês recebem","O posicionamento e o guia de como falar"]],ap:"Vocês aprovam o posicionamento",pic:"strat"},
-    {dur:"Mês 2",t:"Visual e gravação",d:"Ajustamos o logo atual (refresh) ou mostramos propostas de logo novo (rebranding). Definimos cores e fontes e fazemos as diárias de gravação nas obras, para ter imagens reais da marca.",
+    {dur:"Mês 2",t:"Visual e gravação",d:"Ajustamos o logo atual (refresh) ou mostramos propostas de logo novo (rebranding). Definimos cores e fontes. Se as diárias de gravação foram contratadas, é aqui que gravamos nas obras para ter imagens reais da marca.",
      f:[["Vocês fazem","A escolha e os ajustes numa única mensagem"],["Vocês recebem","Logo em todas as versões, cores, fontes e o banco de imagens"]],ap:"Vocês aprovam o visual",pic:"ident"},
     {dur:"Fim do mês 2",t:"Entrega",d:"Entregamos o manual da marca e todos os arquivos organizados. Se escolheram peças prontas, elas vêm junto. Na reunião final, olhamos juntos o que a fundação mostrou e escolhemos o próximo passo.",
      f:[["Vocês fazem","A reunião final com quem aprova"],["Vocês recebem","A marca pronta e a sugestão do próximo passo"]],ap:"Nível 1 concluído",pic:"deliv"}
@@ -1145,7 +1151,7 @@ var PRECOS = {
   function find(list,id){for(var i=0;i<list.length;i++) if(list[i].id===id) return list[i]}
   function items(){
     var f=find(P.fundacao,S.f),a=[{k:"f-"+f.id,lv:1,n:f.n,v:f.v}];
-    if(S.cap) a.push({k:"cap"+S.cap,lv:1,n:S.cap+(S.cap>1?" diárias":" diária")+" de gravação",v:S.cap*P.diaria.v});
+    if(S.cap) a.push({k:"cap"+S.cap,lv:"x",n:S.cap+(S.cap>1?" diárias":" diária")+" de gravação",v:S.cap*P.diaria.v});
     P.estrutura.forEach(function(o){if(S.e[o.id]) a.push({k:"e-"+o.id,lv:2,n:o.n,v:cmp(o.v),cheio:o.v})});
     var c=find(P.constancia,S.c);
     if(c&&c.v) a.push({k:"c-"+c.id,lv:3,n:"Plano "+c.n,v:c.v,m:1});
@@ -1171,11 +1177,14 @@ var PRECOS = {
   }
   function render(){
     var a=items(),full=0,t2=0,t3=0;
-    a.forEach(function(x){if(x.lv===1) full+=x.v; else if(x.lv===2) t2+=x.v; else t3+=x.v});
+    var dia=0;
+    a.forEach(function(x){if(x.lv===1) full+=x.v; else if(x.lv===2) t2+=x.v; else if(x.lv===3) t3+=x.v; else dia+=x.v});
+    /* nível 1 = trabalho da Lokat; diária é custo de fornecedor, fora do desconto e das parcelas */
     var pct=P.avista.pct,disc=Math.round(full*pct/100),avista=full-disc,parc=Math.round(full/2);
     var t1=S.pay==="avista"?avista:full;
     renderBlocks(a);
-    countTo($("#t1"),t1);countTo($("#t2"),t2);countTo($("#t3"),t3,"/mês");
+    countTo($("#t1"),t1);countTo($("#t2"),t2);countTo($("#t3"),t3,"/mês");countTo($("#tD"),dia);
+    $("#diaNote").textContent=dia?S.cap+(S.cap>1?" diárias":" diária")+", fornecedor, sem desconto":"nenhuma diária escolhida";
     $("#mT1").textContent=S.pay==="avista"?brl(avista):"2x de "+brl(parc);
     $("#payNote").textContent=S.pay==="avista"?"à vista na assinatura, economia de "+brl(disc):"2x de "+brl(parc)+": na assinatura e 30 dias depois";
     var prazo=find(P.fundacao,S.f).prazo;
@@ -1183,7 +1192,9 @@ var PRECOS = {
     var who=$("#who").value.trim();
     var lines=["Montagem da Real Polar (proposta Lokat)","","AGORA, nível 1 ("+prazo+", pago uma vez):"];
     a.filter(function(x){return x.lv===1}).forEach(function(x){lines.push("  - "+x.n+": "+brl(x.v))});
+    var linhasDia=dia?["","À PARTE, gravação nas obras (fornecedor, sem desconto): "+S.cap+(S.cap>1?" diárias":" diária")+" = "+brl(dia)]:["","À PARTE, gravação nas obras: nenhuma diária escolhida"];
     lines.push(S.pay==="avista"?"  Pagamento: à vista com "+pct+"% de desconto, "+brl(avista)+" (valor cheio "+brl(full)+")":"  Pagamento: 2x de "+brl(parc)+" (total "+brl(full)+"), na assinatura e 30 dias depois");
+    lines.push.apply(lines,linhasDia);
     if(t2){lines.push("","DEPOIS, nível 2 (referência, pago uma vez, com "+P.complemento.pct+"% de desconto): "+brl(t2));a.filter(function(x){return x.lv===2}).forEach(function(x){lines.push("  - "+x.n+": "+brl(x.v)+" (de "+brl(x.cheio)+")")})}
     if(t3){lines.push("","DEPOIS, nível 3 (referência, mensal): "+brl(t3)+"/mês");a.filter(function(x){return x.lv===3}).forEach(function(x){lines.push("  - "+x.n)})}
     lines.push("","Níveis 2 e 3 entram em contratos separados, depois da fundação.");
@@ -1211,7 +1222,7 @@ var PRECOS = {
     voz:["Jeito de falar","O tom e as palavras da marca.","Um guia com palavras que usamos, palavras que evitamos e exemplos prontos para arquitetos, clientes e empresas.","Para a marca soar igual em qualquer lugar, não importa quem escreva."],
     logo:["Logo","A assinatura visual da Real Polar.","O logo em todas as versões: horizontal, vertical, pequena e em uma cor, nos formatos SVG, PNG e PDF.","Para usar certo em tudo, do cartão ao uniforme e à fachada."],
     cores:["Cores e fontes","A paleta e as letras oficiais.","Os códigos exatos das cores para tela e impressão e as fontes da marca.","Para gráfica, site e redes usarem exatamente o mesmo tom."],
-    imagens:["Imagens reais de obra","Gravação com fotógrafo ou videomaker nas obras e com a equipe.","Fotos tratadas e vídeos de cada obra, organizados numa pasta.","Para o site, as redes e a proposta mostrarem obra de verdade, não imagem de banco ou feita por IA."],
+    imagens:["Imagens reais de obra","Gravação com fotógrafo ou videomaker terceirizado, contratada à parte, por diária.","Fotos tratadas e vídeos de cada obra, organizados numa pasta.","Para o site, as redes e a proposta mostrarem obra de verdade, não imagem de banco ou feita por IA."],
     manual:["Manual da marca","O livro de regras da marca.","Um PDF com logo, cores, fontes, jeito de falar e exemplos do que pode e do que não pode.","Para qualquer fornecedor aplicar a marca sem errar, mesmo sem falar com a gente."],
     perfil:["Perfil, capa e destaques","A estrutura visual das redes.","Foto de perfil, capa do LinkedIn, capas dos destaques do Instagram e a bio escrita. Não são postagens.","Para quem visita o perfil entender em segundos quem é a Real Polar."],
     papelaria:["Kit papelaria","As peças do dia a dia comercial.","Cartão de visita, papel timbrado, assinatura de e-mail e capa de proposta, prontos para usar e imprimir.","Para cada contato com cliente já ter a cara da marca."],
@@ -1247,8 +1258,8 @@ var PRECOS = {
     google:"O endereço certo no mapa, para ninguém se perder.",
     relatorio:"A medição do mês: o que andou, o que travou e o próximo passo."
   };
-  var XG={g1:["refresh","rebranding","leitura","pos","voz","logo","cores","imagens","manual"],g2:["perfil","papelaria","apresentacao","obra","site"],g3:["plan","artes","videos","anuncios","google","relatorio"]};
-  var XL={g1:"Nível 1. Fundação",g2:"Nível 2. Estrutura",g3:"Nível 3. Constância"};
+  var XG={gx:["imagens"],g1:["refresh","rebranding","leitura","pos","voz","logo","cores","manual"],g2:["perfil","papelaria","apresentacao","obra","site"],g3:["plan","artes","videos","anuncios","google","relatorio"]};
+  var XL={gx:"À parte. Gravação nas obras",g1:"Nível 1. Fundação",g2:"Nível 2. Estrutura",g3:"Nível 3. Constância"};
   var V='<svg viewBox="0 0 320 220" aria-hidden="true">',E='</svg>';
   var ILL={
     refresh:V+'<rect x="14" y="14" width="292" height="192" rx="12" fill="#123a54"/><path d="M14 54h292M14 94h292M14 134h292M14 174h292M54 14v192M94 14v192M134 14v192M174 14v192M214 14v192M254 14v192M294 14v192" stroke="#1d4c6c" stroke-width="1"/><g class="a"><path class="st" d="M50 44h150v130H50z"/><path class="st" d="M50 104h70M120 44v60M200 104h-40"/><path class="lt" d="M70 174v-14h24v14"/></g><path class="ac draw" d="M160 104v70"/><path class="ac draw" d="M200 104h56v70h-56"/><g class="a float"><path d="M262 54l18-18 10 10-18 18z" fill="#e3b341"/><path d="M262 54l-6 16 16-6z" fill="#e9f2f6"/></g><text x="30" y="198">a mesma casa, com a planta ajustada</text>'+E,

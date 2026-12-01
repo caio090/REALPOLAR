@@ -133,6 +133,8 @@ Visual sugerido: fluxo de nós conectados, cartões com rótulos curtos, linhas 
 
 ## 8. Histórico de alterações
 
+- **01/12/2026 | Gravação à parte:** diárias de gravação (R$ 1.200, fornecedor terceirizado) saem do nível 1 e viram bloco próprio "Gravação nas obras, à parte"; não entram no desconto à vista nem nas parcelas do nível 1; linha própria no resumo. "Imagens reais" deixa de aparecer como entrega incluída na fundação. Testado (Playwright, desktop e celular): nível 1 R$ 2.890 (2x R$ 1.445 ou R$ 2.601 à vista), gravação R$ 1.200 por diária, sem erro de console.
+
 - **01/12/2026 | Correção:** diária de gravação volta para **R$ 1.200**. É custo de fornecedor terceirizado em SP e não entra em desconto nem redução.
 
 - **01/12/2026 | Revisão 7 (Claude Code):** cada entregável ganha **explicação ilustrada e animada** (painel com ilustração, o que é, o que vocês recebem, para que serve e "Na obra, é como"), aberta por botões "Ver o que é" e por cards ilustrados nos níveis 1, 2 e 3 (20 peças). Analogia da **planta da casa**: refresh = reforma da planta, rebranding = planta nova. **Preços revistos para baixo:** refresh R$ 2.890, rebranding R$ 3.490, diária R$ 990; complementos do nível 2 com **15% de desconto** para quem faz a fundação (`PRECOS.complemento`). Nível 3 mantido. **Testado (Playwright + Chrome, desktop e celular com toque):** painel abre, navega e fecha; totais conferidos; sem erro de console. **Publicado:** só prévia do PR #6.
