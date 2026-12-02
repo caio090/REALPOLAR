@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<meta name="color-scheme" content="light" />
+<meta name="robots" content="noindex,nofollow" />
+<meta name="theme-color" content="#102b40" />
+<title>Real Polar | Proposta em A4: marca, canais e constância</title>
+<meta name="description" content="Versão para imprimir da proposta da Lokat para a Real Polar: fundação, estrutura e constância, com valores e condições." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT@9..144,300..600,0..100&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+/* Caderno A4. Os valores vêm de ../precos.js, a mesma fonte da página interativa. */
+:root{--navy:#0b2132;--navy-2:#1e4762;--ink:#14222d;--ink-2:#4b5b67;--line:#c5d0d8;--line-2:#e3e9ed;--paper:#fff;--desk:#dfe5e9;--gelo:#2c8ca3;--gelo-bg:#e6f3f6;--amber:#8a5a00;--amber-bg:#fff2d4;
+  --serif:"Fraunces",Georgia,serif;--sans:"Manrope",system-ui,"Segoe UI",Roboto,Arial,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--desk);color:var(--ink);font:400 10pt/1.5 var(--sans);-webkit-font-smoothing:antialiased}
+:focus-visible{outline:3px solid var(--gelo);outline-offset:3px}
+.toolbar{position:sticky;top:0;z-index:5;background:var(--navy);color:#fff}
+.toolbar .in{max-width:210mm;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 16px;font-size:9.5pt}
+.toolbar p{margin:0;color:#c9d6df}
+.btn{font:600 9.5pt var(--sans);background:#fff;color:var(--navy);border:0;border-radius:999px;padding:8px 14px;cursor:pointer;white-space:nowrap;text-decoration:none}
+.btn.ghost{background:transparent;color:#fff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.4)}
+.doc{padding:24px 0 48px;display:grid;gap:24px;justify-content:center}
+.sheet{width:210mm;height:297mm;background:var(--paper);box-shadow:0 1px 2px rgba(11,33,50,.12),0 8px 24px rgba(11,33,50,.08);display:flex;flex-direction:column;padding:16mm 16mm 0;overflow:hidden}
+.body{flex:1;min-height:0;display:flex;flex-direction:column}
+.stamp{margin:0 -16mm;border-top:1.2pt solid var(--navy);display:grid;grid-template-columns:1fr 2.4fr .8fr .9fr 1fr;font-size:7.5pt;line-height:1.3}
+.stamp div{padding:2.4mm 3mm 2.8mm;border-left:.6pt solid var(--line)}
+.stamp div:first-child{border-left:0;padding-left:16mm}
+.stamp div:last-child{padding-right:16mm}
+.stamp span{display:block;color:var(--ink-2);font-size:6.5pt;margin-bottom:.6mm}
+.stamp b{font-weight:600;font-size:8pt;white-space:nowrap}
+h1,h2,h3{font-family:var(--serif);font-weight:400;color:var(--navy);margin:0;font-variation-settings:"SOFT" 100}
+h1{font-size:38pt;line-height:1.02;max-width:12ch}
+h2{font-size:21pt;line-height:1.12;margin-bottom:4mm;max-width:26ch}
+h3{font-size:12.5pt;line-height:1.25;margin-bottom:1.5mm}
+p{margin:0 0 2.5mm}
+.lead{font-size:11pt;color:var(--ink-2);max-width:62ch;margin-bottom:6mm}
+.small{font-size:8.5pt;color:var(--ink-2)}
+ul{margin:0;padding-left:4.5mm}li{margin:0 0 1.2mm}
+.tag{display:inline-block;font-size:7.5pt;font-weight:700;padding:.4mm 2.2mm;border-radius:99px;background:var(--line-2);color:var(--ink-2);vertical-align:middle}
+.tag.now{background:var(--navy);color:#fff}.tag.ext{background:var(--amber-bg);color:var(--amber)}
+table{width:100%;border-collapse:collapse;font-size:8.8pt;margin-bottom:5mm}
+th,td{text-align:left;vertical-align:top;padding:2mm 2.2mm;border-bottom:.6pt solid var(--line-2)}
+thead th{font-weight:600;font-size:7.8pt;color:var(--ink-2);border-bottom:1pt solid var(--navy)}
+td.v{white-space:nowrap;font-weight:600;color:var(--navy)}
+td s{color:#9aaab6;font-weight:400;margin-right:1.5mm}
+.cover .body{justify-content:space-between;padding-bottom:10mm}
+.levels{display:grid;grid-template-columns:repeat(3,1fr);gap:2mm}
+.levels div{border-top:3pt solid var(--line);padding-top:3mm}
+.levels div.on{border-color:var(--navy)}
+.levels b{display:block;font-family:var(--serif);font-weight:400;color:var(--navy);font-size:12.5pt}
+.levels span{font-size:8.5pt;color:var(--ink-2)}
+.note{border-left:2pt solid var(--navy);padding:1mm 0 1mm 4mm;font-size:9pt;color:var(--ink-2);max-width:130mm}
+.paths{display:grid;grid-template-columns:1fr 1fr;border:.6pt solid var(--line);margin-bottom:5mm}
+.path{padding:4.5mm 5mm}.path+.path{border-left:.6pt solid var(--line)}
+.path h3{margin-bottom:1mm}
+.path dl{margin:3mm 0 0;display:grid;gap:2mm;font-size:9pt}
+.path dt{font-weight:700;font-size:7.8pt;color:var(--ink-2)}
+.path dd{margin:0}
+.box{background:#f4f7f9;border-radius:3mm;padding:4mm 5mm;margin-bottom:5mm}
+.pay{display:grid;grid-template-columns:1fr 1fr;gap:4mm;margin-bottom:5mm}
+.pay > div{border:.6pt solid var(--line);padding:4mm 5mm;border-radius:2mm}
+.pay b{display:block;font-family:var(--serif);font-weight:400;font-size:15pt;color:var(--navy)}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:6mm}
+.cyc{display:grid;grid-template-columns:repeat(3,1fr);gap:2.5mm;margin-bottom:5mm}
+.cyc div{border:.6pt solid var(--line);border-radius:2mm;padding:3mm}
+.cyc b{display:block;color:var(--navy);font-size:9.5pt}
+.cyc span{font-size:8.2pt;color:var(--ink-2)}
+.next{display:grid;grid-template-columns:repeat(3,1fr);border-top:1pt solid var(--navy)}
+.next div{padding:4mm 4mm 0 0}.next div+div{padding-left:4mm;border-left:.6pt solid var(--line)}
+.next b{display:block;font-family:var(--serif);font-weight:400;color:var(--navy);font-size:11.5pt;margin-bottom:1mm}
+@media screen and (max-width:820px){
+  body{background:#fff;font-size:15px}.doc{padding:0;gap:0}
+  .sheet{width:100%;height:auto;box-shadow:none;padding:26px 18px 0;border-bottom:8px solid var(--desk)}
+  .stamp{margin:22px -18px 0;grid-template-columns:1fr 1fr;font-size:11px}.stamp div{border-left:0;border-top:.6pt solid var(--line);padding:8px 18px!important}
+  .stamp div:nth-child(2){grid-column:1/-1;order:-1;border-top:0}
+  h1{font-size:38px}h2{font-size:26px}
+  .levels,.paths,.pay,.cols,.cyc,.next{grid-template-columns:1fr}.path+.path{border-left:0;border-top:.6pt solid var(--line)}
+  .next div,.next div+div{padding:12px 0;border-left:0}
+  table{display:block;overflow-x:auto;font-size:13px}
+  .toolbar p{display:none}
+}
+.docs{display:grid;grid-template-columns:1fr 1fr;gap:3mm;margin-bottom:4mm}
+.docs > div{border:.6pt solid var(--line);border-radius:2mm;padding:3mm 3.5mm;break-inside:avoid}
+.docs svg{width:12mm;height:10mm;float:right;margin:0 0 1mm 2mm}
+.docs b{display:block;color:var(--navy);font-size:9.5pt;margin-bottom:1mm}
+.docs p{font-size:8.2pt;color:var(--ink-2);margin:0 0 .8mm}
+.docs i{font-style:normal;font-weight:700;color:var(--ink)}
+.chainp{padding-left:5mm;margin:0 0 2mm}.chainp li{margin:0 0 .6mm}
+@media screen and (max-width:820px){.docs{grid-template-columns:1fr}}
+@media print{@page{size:A4;margin:0}body{background:#fff}.toolbar{display:none}.doc{display:block;padding:0}
+  .sheet{box-shadow:none;break-after:page}.sheet:last-child{break-after:auto}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+</style>
+</head>
+<body>
+<div class="toolbar"><div class="in"><p>Versão para imprimir. Os valores são os mesmos da página interativa.</p>
+  <span style="display:flex;gap:8px"><a class="btn ghost" href="../">Ver apresentação</a><button class="btn" type="button" onclick="window.print()">Imprimir ou salvar em PDF</button></span></div></div>
+
+<main class="doc">
+
+<section class="sheet cover" aria-labelledby="c1"><div class="body">
+  <p class="small"><b style="color:var(--navy)">Real Polar</b> / proposta da Lokat</p>
+  <div><h1 id="c1">Primeiro a marca. Depois os canais. Depois a constância.</h1>
+  <p class="lead" style="margin-top:6mm">Vamos organizar a forma como a Real Polar se apresenta. Com essa base pronta, cada material futuro segue a mesma direção. Agora contratamos só a fundação.</p></div>
+  <div class="levels">
+    <div class="on"><b>1. Fundação</b><span>Agora. <span data-prazo></span>, pago uma vez.</span></div>
+    <div><b>2. Estrutura</b><span>Depois, se fizer sentido. Orçamento próprio.</span></div>
+    <div><b>3. Constância</b><span>Depois, se fizer sentido. Mensal.</span></div>
+  </div>
+  <p class="note">Nada começa antes de proposta aprovada e contrato assinado. Os valores dos níveis 2 e 3 são referência e podem ser revistos quando a fundação estiver pronta.</p>
+</div><footer class="stamp" data-folha></footer></section>
+
+<section class="sheet" aria-labelledby="c2"><div class="body">
+  <h2 id="c2">Por que a fundação vem antes</h2>
+  <p class="lead">Hoje cada material nasce de um jeito: site, redes, proposta, uniforme e placa falam línguas diferentes. A fundação cria a regra que une tudo. Contratar a fundação não obriga a contratar os outros níveis.</p>
+  <table><thead><tr><th>Nível</th><th>O que resolve</th><th>Quando</th><th>Como paga</th></tr></thead><tbody>
+    <tr><td><b>1. Fundação</b></td><td>Define como a marca se apresenta, o que promete e como fala, e organiza o visual num manual.</td><td><span class="tag now">agora</span></td><td>Pago uma vez</td></tr>
+    <tr><td><b>2. Estrutura</b></td><td>Aplica a marca onde o cliente encontra a Real Polar: perfis, materiais, obra, site e imagens reais. Escolhemos juntos o que vem primeiro.</td><td>Depois</td><td>Pago uma vez</td></tr>
+    <tr><td><b>3. Constância</b></td><td>A rotina: planejar, produzir, revisar, publicar, medir e ajustar.</td><td>Depois</td><td>Mensal</td></tr>
+  </tbody></table>
+  <h3>Como uma parte puxa a outra</h3>
+  <table><thead><tr><th>Da fundação</th><th>Orienta depois</th></tr></thead><tbody>
+    <tr><td><b>Posicionamento</b></td><td>Texto do site, da apresentação e da mensagem comercial</td></tr>
+    <tr><td><b>Jeito de falar</b></td><td>Bio, apresentação, propostas e conteúdos</td></tr>
+    <tr><td><b>Identidade visual</b></td><td>Perfil, peças de obra, site e documentos comerciais</td></tr>
+    <tr><td><b>Manual da marca</b></td><td>Todas as aplicações futuras, feitas por nós ou por outro fornecedor</td></tr>
+  </tbody></table>
+  <p class="small">As imagens reais das obras (nível 2) alimentam site, apresentação e conteúdos. Com a estrutura pronta, a constância usa esse material todo mês, sem imagem fictícia.</p>
+</div><footer class="stamp" data-folha></footer></section>
+
+<section class="sheet" aria-labelledby="c3"><div class="body">
+  <h2 id="c3">Nível 1: dois caminhos para o visual</h2>
+  <p class="lead">A estratégia é a mesma nos dois. O que muda é quanto se mexe no logo. Escolhe-se um só.</p>
+  <div class="paths" id="paths"></div>
+  <div class="box"><b>Nos dois caminhos:</b> <span id="comum"></span>. Essas entregas não são cobradas duas vezes.</div>
+  <h3>Refresh, redesign ou rebranding?</h3>
+  <p class="small">Rebranding é quando muda a direção da empresa: promessa, mercado ou nome. Aqui o nome e a direção continuam. Por isso o primeiro caminho é uma atualização da marca (brand refresh) e o segundo é uma identidade visual nova (redesign de identidade visual).</p>
+</div><footer class="stamp" data-folha></footer></section>
+
+<section class="sheet" aria-labelledby="c4"><div class="body">
+  <h2 id="c4">O que tem dentro da fundação</h2>
+  <p class="lead">Sete documentos que viram a regra da marca. Não é um pacote à parte: é a entrega do nível 1, peça por peça.</p>
+  <div class="docs" id="docs"></div>
+  <p class="small">As ilustrações são esquemáticas. Não representam a marca final da Real Polar.</p>
+</div><footer class="stamp" data-folha></footer></section>
+
+<section class="sheet" aria-labelledby="c5"><div class="body">
+  <h2 id="c5">A fundação em <span data-prazo></span></h2>
+  <p class="lead">Quatro semanas depois do contrato. Em cada uma, vocês aprovam por escrito antes da próxima começar.</p>
+  <table><thead><tr><th>Quando</th><th>Passo</th><th>Vocês enviam ou fazem</th><th>Vocês recebem</th><th>Quem aprova</th></tr></thead><tbody id="crono"></tbody></table>
+  <div class="cols">
+    <div><h3>O que a Real Polar envia</h3><ul class="small"><li>Logo original, fontes e materiais atuais</li><li>Lista de serviços, regiões e obras que podem aparecer</li><li>Uma pessoa que aprova cada passo</li></ul></div>
+    <div><h3>Condição do prazo</h3><p class="small">Planejamento proposto, não garantia: conta a partir do contrato e do envio dos materiais, e anda conforme as aprovações. Pedidos fora do escopo são combinados à parte. Gravação, site e peças do nível 2 não entram nesta conta.</p></div>
+  </div>
+</div><footer class="stamp" data-folha></footer></section>
+
+<section class="sheet" aria-labelledby="c6"><div class="body">
+  <h2 id="c6">Depois: estrutura, valores de referência</h2>
+  <p class="lead">Pode ser desenvolvido depois, com orçamento próprio. Nada é obrigatório. Itens da Lokat com <b id="cmp"></b> de desconto para quem faz a fundação.</p>
+  <table><thead><tr><th>Item</th><th>O que vocês recebem</th><th>Não inclui</th><th>Referência</th></tr></thead><tbody id="estrut"></tbody></table>
+</div><footer class="stamp" data-folha></footer></section>
+
+<section class="sheet" aria-labelledby="c7"><div class="body">
+  <h2 id="c7">Imagens reais e constância</h2>
+  <h3>Imagens reais das obras <span class="tag ext">fornecedor, sem desconto</span></h3>
+  <ol class="small chainp" id="chain"></ol>
+  <p class="small" id="grav"></p>
+  <h3 style="margin-top:3mm">Constância: valor mensal futuro</h3>
+  <p class="small">Não começa agora, mas os valores já ficam definidos. Escopo, volume de peças e canais definimos depois.</p>
+  <div class="cyc" id="ciclo"></div>
+  <table><thead><tr><th>Plano</th><th>O que entra</th><th>Por mês</th></tr></thead><tbody id="planos"></tbody></table>
+  <p class="small">A verba dos anúncios é paga direto à Meta ou ao Google, fora do plano. Contatos e vendas dependem também de oferta, atendimento e mercado; não prometemos números.</p>
+</div><footer class="stamp" data-folha></footer></section>
+
+<section class="sheet" aria-labelledby="c8"><div class="body">
+  <h2 id="c8">Resumo comercial e próximo passo</h2>
+  <p class="small" style="margin-bottom:3mm">O nível 1 é o único investimento desta proposta a aprovar agora: <span data-prazo></span>, pago uma vez. O desconto à vista é forma de pagamento, não outro serviço.</p>
+  <table><thead><tr><th>Caminho</th><th>2x no valor cheio</th><th>À vista</th></tr></thead><tbody id="payTable"></tbody></table>
+  <div class="cols" style="margin-bottom:4mm">
+    <div><h3>Fora do nível 1</h3><ul class="small" id="fora"></ul></div>
+    <div><h3>Fora dos valores, quando houver</h3><ul class="small" id="ext"></ul>
+      <h3 style="margin-top:3mm">Arquivos, dados e aprovação</h3><ul class="small"><li>Arquivos finais da Real Polar após o pagamento completo</li><li>Aprovação por escrito; ajustes de cada passo numa única mensagem</li><li>Fotos de obras e de pessoas só com autorização; dados tratados conforme a LGPD</li></ul></div>
+  </div>
+  <div class="next">
+    <div><b>1. Vocês respondem</b><p class="small">Caminho do nível 1 e forma de pagamento.</p></div>
+    <div><b>2. Mandamos o contrato</b><p class="small">Com o que entra, prazo e pagamento.</p></div>
+    <div><b>3. Assinatura e início</b><p class="small">Entrada e reunião de começo.</p></div>
+  </div>
+  <p class="small" style="margin-top:auto;padding-bottom:5mm">Proposta da Lokat para a Real Polar. Valores válidos por 30 dias. Este documento não é contrato.</p>
+</div><footer class="stamp" data-folha></footer></section>
+
+</main>
+
+<script src="../precos.js"></script>
+<script>
+(function(){
+  var P=PRECOS,S=SERVICOS,$=function(s){return document.querySelector(s)};
+  function brl(v){return "R$ "+Math.round(v).toLocaleString("pt-BR")}
+  function cmp(v){return Math.round(v*(100-P.complemento.pct)/1000)*10}
+  document.querySelectorAll("[data-prazo]").forEach(function(s){s.textContent=s.closest("h2")?P.prazo.n1Longo:P.prazo.n1});
+  var key={organizar:"refresh",nova:"rebranding"};
+  $("#paths").innerHTML=P.fundacao.map(function(o,k){var sv=S[key[o.id]],d=Math.round(o.v*P.avista.pct/100);return '<div class="path"><h3>'+(k?"B. ":"A. ")+o.n+'</h3><span class="tag">'+o.tag+'</span><dl><div><dt>Fica</dt><dd>'+o.fica+'</dd></div><div><dt>Muda</dt><dd>'+o.muda+'</dd></div><div><dt>Vocês recebem</dt><dd>'+o.inc.join("; ")+'</dd></div><div><dt>Não inclui</dt><dd>'+o.nao+'</dd></div><div><dt>Marco</dt><dd>'+sv.marco+'</dd></div><div><dt>Investimento</dt><dd><b>'+brl(o.v)+'</b>, '+o.prazo+', pago uma vez. 2x de '+brl(Math.round(o.v/2))+' ou à vista '+brl(o.v-d)+'.</dd></div></dl></div>'}).join("");
+  $("#comum").textContent=P.comum.join(", ");
+  var IC={leitura:'<rect x="4" y="6" width="14" height="10" rx="2" fill="#2a62c9"/><rect x="4" y="20" width="14" height="10" rx="2" fill="#b9541f"/><rect x="22" y="4" width="22" height="30" rx="3" fill="none" stroke="#0b2132" stroke-width="2"/><path d="M27 20l4 4 8-9" stroke="#2c8ca3" stroke-width="2.4" fill="none"/>',
+    pos:'<path d="M4 20h36" stroke="#2c8ca3" stroke-width="2.6"/><path d="M44 20l-7-5v10z" fill="#2c8ca3"/><circle cx="10" cy="20" r="3" fill="#0b2132"/><circle cx="20" cy="20" r="4.5" fill="#0b2132"/><circle cx="30" cy="20" r="3" fill="#0b2132"/>',
+    voz:'<rect x="2" y="6" width="28" height="12" rx="5" fill="none" stroke="#0b2132" stroke-width="2"/><rect x="16" y="22" width="28" height="12" rx="5" fill="none" stroke="#0b2132" stroke-width="2"/><path d="M8 12h16M22 28h16" stroke="#2c8ca3" stroke-width="2"/>',
+    ident:'<circle cx="24" cy="18" r="11" fill="none" stroke="#0b2132" stroke-width="3"/><path d="M17 20c3-5 6 4 10-2s4-2 4-2" stroke="#2c8ca3" stroke-width="2.4" fill="none"/><path d="M8 4v28M40 4v28" stroke="#9aaab6" stroke-dasharray="2 3"/>',
+    cores:'<rect x="2" y="8" width="10" height="10" rx="2" fill="#0b2132"/><rect x="14" y="8" width="10" height="10" rx="2" fill="#2c8ca3"/><rect x="26" y="8" width="10" height="10" rx="2" fill="#c5d0d8"/><text x="4" y="34" font-family="Georgia,serif" font-size="14" fill="#0b2132">Aa</text>',
+    manual:'<rect x="10" y="3" width="26" height="32" rx="3" fill="none" stroke="#0b2132" stroke-width="2"/><path d="M10 3v32" stroke="#0b2132" stroke-width="5"/><path d="M17 12h14M17 18h10M17 24h12" stroke="#2c8ca3" stroke-width="2"/>',
+    arquivos:'<path d="M4 12h12l3 3h21v18H4z" fill="none" stroke="#0b2132" stroke-width="2"/><rect x="12" y="4" width="9" height="12" rx="1.5" fill="#2c8ca3"/><rect x="24" y="6" width="9" height="12" rx="1.5" fill="#0b2132"/>'};
+  $("#docs").innerHTML=DOCS.map(function(d,i){var rec=d.anim==="ident"?"A: logo atual ajustado. B: 3 propostas e a escolhida ajustada. Em todas as versões.":d.recebe;return '<div><svg viewBox="0 0 46 38" aria-hidden="true">'+IC[d.anim]+'</svg><b>'+String(i+1).padStart(2,"0")+'. '+d.nome+'</b><p>'+d.oque+'</p><p><i>Recebem:</i> '+rec+'</p><p><i>Serve depois:</i> '+d.depois+'</p><p><i>Aprova:</i> '+d.aprova+'</p></div>'}).join("");
+  $("#crono").innerHTML=CRONO.map(function(c){return '<tr><td>'+c.quando+'</td><td><b>'+c.t+'</b><br><span class="small">'+c.d+'</span></td><td>'+c.envia+'</td><td>'+c.recebe+'</td><td>'+c.aprova+'</td></tr>'}).join("");
+  $("#cmp").textContent=P.complemento.pct+"%";
+  $("#estrut").innerHTML=P.estrutura.map(function(o){var sv=S[o.id];return '<tr><td><b>'+o.n+'</b>'+(o.bonus?'<br><span class="tag now">bonificação</span>':'')+'</td><td>'+sv.recebe+'</td><td>'+sv.nao+'</td><td class="v"><s>'+brl(o.v)+'</s>'+(o.bonus?'R$ 0<br><span class="small">para quem fecha a fundação</span>':brl(cmp(o.v)))+'</td></tr>'}).join("");
+  $("#chain").innerHTML=["Escolher as obras e obter a autorização de uso da imagem.","Definir a pauta: ambientes, equipamentos, processo e equipe.","Contratar fotógrafo ou videomaker local, por diária.","Receber o material na qualidade e no formato combinados.","Organizar e catalogar o acervo.","Escolher depois o que vai para site, apresentações e conteúdos."].map(function(x){return "<li>"+x+"</li>"}).join("");
+  var g=S.imagens;$("#grav").textContent="Referência: "+brl(P.diaria.v)+" por diária em São Paulo, de 0 a "+P.diaria.max+" diárias, custo de fornecedor sem desconto. "+g.recebe+" Não inclui: "+g.nao;
+  $("#ciclo").innerHTML=CICLO.map(function(c){return '<div><b>'+c.n+'</b><span>'+c.feito+'</span></div>'}).join("");
+  $("#planos").innerHTML=P.constancia.filter(function(o){return o.v}).map(function(o){return '<tr><td><b>'+o.n+'</b><br><span class="tag">'+o.quem+'</span><br><span class="small">'+o.d+'</span></td><td>'+o.inc.join("; ")+(o.obs?'<br><span class="small">'+o.obs+'</span>':'')+'</td><td class="v">'+brl(o.v)+'</td></tr>'}).join("")+'<tr><td colspan="3" class="small">'+P.ajusteN3+'</td></tr>';
+  $("#payTable").innerHTML=P.fundacao.map(function(o,k){var d=Math.round(o.v*P.avista.pct/100);return '<tr><td><b>'+(k?"B. ":"A. ")+o.n+'</b><br><span class="small">'+o.tag+'</span></td><td class="v">2x de '+brl(Math.round(o.v/2))+'<br><span class="small">total '+brl(o.v)+', na assinatura e em 30 dias</span></td><td class="v">'+brl(o.v-d)+'<br><span class="small">'+P.avista.pct+'% de desconto, na assinatura</span></td></tr>'}).join("");
+  $("#fora").innerHTML=P.foraN1.map(function(x){return '<li>'+x+'</li>'}).join("");
+  $("#ext").innerHTML=P.externos.map(function(x){return '<li>'+x+'</li>'}).join("");
+  var fs=document.querySelectorAll("[data-folha]"),n=fs.length,hoje=new Date().toLocaleDateString("pt-BR");
+  fs.forEach(function(f,i){f.innerHTML='<div><span>Cliente</span><b>Real Polar</b></div><div><span>Documento</span><b>Proposta: marca, canais e constância</b></div><div><span>Revisão</span><b>R2</b></div><div><span>Data</span><b>'+hoje+'</b></div><div><span>Folha</span><b>'+String(i+1).padStart(2,"0")+' de '+String(n).padStart(2,"0")+'</b></div>'});
+})();
+</script>
+</body>
+</html>

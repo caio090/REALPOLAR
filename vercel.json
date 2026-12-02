@@ -1,0 +1,6 @@
+{
+  "redirects": [
+    { "source": "/", "has": [{ "type": "host", "value": "realpolar-marca.vercel.app" }], "destination": "/branding/", "permanent": false },
+    { "source": "/imprimir/:path*", "has": [{ "type": "host", "value": "realpolar-marca.vercel.app" }], "destination": "/branding/imprimir/:path*", "permanent": false }
+  ]
+}
