@@ -8,6 +8,14 @@
 <meta name="theme-color" content="#0b2132" />
 <title>Real Polar | Marca, canais e constância</title>
 <meta name="description" content="Por onde a Real Polar começa: primeiro a marca, depois os canais, depois a constância. Monte o investimento por nível." />
+<script>
+/* Preloader só na primeira visita da sessão, sem movimento reduzido e sem âncora na URL. Se algo falhar, a página abre normal. */
+(function(){try{var d=document.documentElement,seen=false;
+  try{seen=sessionStorage.getItem("rp-pre")==="1"}catch(e){}
+  var rm=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if(!rm&&!seen&&!location.hash&&!/[?&]nopre\b/.test(location.search)){d.classList.add("pre");d.setAttribute("data-pre-t",String(Date.now()))}
+}catch(e){}})();
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT@9..144,300..600,0..100&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -528,6 +536,145 @@ footer.end{background:var(--navy-950);color:#8fa6b6;padding:44px 0 90px;font-siz
 footer.end .in{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:center}
 footer.end a{color:#fff}
 
+/* PRELOADER: só aparece com html.pre (decidido no head). Some sozinho por CSS em 1,85 s mesmo se o JS falhar. */
+#pre{display:none}
+html.pre #pre{display:block;position:fixed;inset:0;z-index:100;pointer-events:none;animation:preFail .01s 1.85s forwards}
+#pre .bg{position:absolute;inset:0;background:radial-gradient(70% 60% at 50% 48%,#10304a 0%,#081c2c 58%,#050f19 100%);transition:opacity .6s var(--ease)}
+#pre .glow{position:absolute;left:50%;top:48%;width:min(70vw,560px);height:min(70vw,560px);transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,rgba(214,229,238,.10) 0%,rgba(214,229,238,0) 62%);opacity:0;animation:preIn .9s .05s var(--ease) forwards}
+#pre svg{position:absolute;inset:0;width:100%;height:100%}
+#pre .fl{fill:none;stroke-linecap:round;stroke-dasharray:1500;stroke-dashoffset:1500}
+#pre .f1{stroke:url(#preG);stroke-width:1.6;animation:preDraw 1.05s .1s cubic-bezier(.6,.05,.3,1) forwards}
+#pre .f2{stroke:url(#preG);stroke-width:1;opacity:.55;animation:preDraw 1.15s .22s cubic-bezier(.6,.05,.3,1) forwards}
+#pre .dew{fill:#d8e8f0;opacity:0;animation:preDew .7s ease-out forwards}
+#pre .nm{position:absolute;left:0;right:0;top:48%;transform:translateY(-50%);text-align:center;font-family:var(--serif);font-variation-settings:"SOFT" 100,"opsz" 144;font-weight:350;font-size:clamp(34px,6.4vw,72px);letter-spacing:.01em;color:#e9f1f5;opacity:0;animation:preName .8s .38s var(--ease) forwards}
+#pre .nm span{display:block;font-family:var(--sans);font-size:12px;font-weight:600;letter-spacing:.32em;color:#7f9db1;margin-top:14px;text-transform:uppercase}
+html.pre-out #pre .bg,html.pre-out #pre .glow{opacity:0!important;animation:none}
+html.pre-out #pre .nm{opacity:0;transform:translateY(calc(-50% - 14px));transition:opacity .45s,transform .6s var(--ease);animation:none}
+html.pre-out #pre .f2,html.pre-out #pre .dew{opacity:0;transition:opacity .4s;animation:none}
+html.pre-out #pre .f1{animation:preGo .9s cubic-bezier(.5,0,.3,1) forwards}
+@keyframes preDraw{to{stroke-dashoffset:0}}
+@keyframes preGo{from{stroke-dashoffset:0;opacity:1}to{stroke-dashoffset:-1500;opacity:.2}}
+@keyframes preIn{to{opacity:1}}
+@keyframes preDew{0%{opacity:0;transform:translateY(-3px)}100%{opacity:.7;transform:none}}
+@keyframes preName{from{opacity:0;letter-spacing:.09em;filter:blur(6px)}to{opacity:1;letter-spacing:.01em;filter:blur(0)}}
+@keyframes preFail{to{opacity:0;visibility:hidden}}
+@media print{#pre{display:none!important}}
+.topnav .btn-nav{background:transparent;color:#fff;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.32)}
+.topnav .btn-nav:hover{box-shadow:inset 0 0 0 1.5px #fff}
+.topnav.solid .btn-nav{color:var(--navy-900);box-shadow:inset 0 0 0 1.5px var(--silver-200)}
+.hero .ctas .btn-ghost{padding:12px 20px;font-size:15px}
+.lvl-panel .go{margin-top:18px}
+#lvA{cursor:pointer}
+#lvA:hover .found,#lvA:focus-visible .found{fill:#1f5578}
+
+/* NÚCLEO DA FUNDAÇÃO */
+.core{background:var(--silver-50);padding:clamp(90px,13vw,160px) 0;position:relative}
+.core .head,.paths .head,.struct .head{display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:end;margin-bottom:44px}
+.core-in{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(20px,4vw,56px);align-items:start}
+.house{position:sticky;top:90px}
+.house .hs{width:100%;height:auto;transition:opacity .5s var(--ease)}
+.house .hs .st{fill:none;stroke:#7fa3bb;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.house .hs .glass{fill:rgba(79,191,213,.08);stroke:#9fbcd0;stroke-width:1.6}
+.core.focus .house .hs{opacity:.3}
+.bricks{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:-2px;padding:8px;background:#16405b;border-radius:14px}
+.brick{border:0;cursor:pointer;border-radius:9px;padding:9px 9px 10px;min-height:62px;background:#1e4f70;color:#e3edf3;font-weight:600;font-size:13px;line-height:1.2;text-align:left;box-shadow:inset 0 -3px 0 rgba(0,0,0,.2);transition:background .3s,transform .35s var(--ease),opacity .3s,color .3s}
+.brick i{display:block;font-style:normal;font-size:11px;font-weight:700;color:var(--gelo);margin-bottom:3px}
+.brick:hover{background:#265f86}
+.brick[aria-pressed="true"]{background:var(--gelo);color:var(--navy-950);transform:translateY(-7px)}
+.brick[aria-pressed="true"] i{color:var(--navy-900)}
+.brick:last-child{grid-column:span 2}
+.core.focus .brick:not([aria-pressed="true"]){opacity:.5}
+.house .cap{margin:12px 2px 0;font-size:14px;color:var(--silver-600)}
+.dpanel{background:#fff;border-radius:26px;overflow:hidden;box-shadow:0 2px 4px rgba(11,33,50,.04),0 30px 60px -20px rgba(11,33,50,.18)}
+.dstage{position:relative;background:radial-gradient(100% 100% at 30% 20%,#174563,var(--navy-900));display:grid;place-items:center;padding:34px 18px 14px;min-height:250px}
+#dS{width:100%;display:grid;place-items:center}
+.dstage svg{width:100%;max-width:460px;height:auto}
+.brick{overflow-wrap:anywhere;hyphens:auto}
+.opts.two .optw .opt{height:100%}
+.dstage .lbl{position:absolute;left:18px;top:12px;font-size:12px;font-weight:700;color:var(--gelo)}
+.dtxt{padding:22px 26px 22px}
+.dtxt h3{font-size:30px;margin-bottom:4px}
+.dtxt .oq{font-size:17px;color:var(--silver-600);margin:0 0 16px}
+.drows{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:0 0 14px}
+.drows dt{font-size:12.5px;font-weight:700;color:var(--navy-500);margin-bottom:2px}
+.drows dd{margin:0;font-size:14.5px;line-height:1.5}
+.dmore{margin:0 0 14px;font-size:14.5px}
+.dmore summary{cursor:pointer;font-weight:700;color:var(--navy-700);font-size:14px;list-style:none;display:inline-flex;align-items:center;gap:6px}
+.dmore summary::-webkit-details-marker{display:none}
+.dmore summary::after{content:"+";font-size:18px;line-height:1;color:var(--gelo)}
+.dmore[open] summary::after{content:"−"}
+.dmore p{margin:8px 0 0;color:var(--silver-600)}
+.fut{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:0 0 16px}
+.fut > span{font-size:12.5px;font-weight:700;color:var(--navy-500);margin-right:4px}
+.fut b{font-size:12.5px;font-weight:600;padding:5px 11px;border-radius:999px;background:var(--silver-100);color:var(--silver-400);transition:background .4s,color .4s}
+.fut b.on{background:var(--gelo-bg);color:#15707f}
+.fut small{flex-basis:100%;font-size:12px;color:var(--silver-400)}
+.dnav{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.dnav .back{margin-right:auto}
+.abs{display:inline-flex;gap:6px;background:var(--silver-50);border-radius:999px;padding:4px;margin:0 0 14px;box-shadow:inset 0 0 0 1.5px var(--silver-200)}
+.abs button{border:0;cursor:pointer;border-radius:999px;padding:7px 13px;font-weight:700;font-size:13px;background:transparent;color:var(--silver-600)}
+.abs button[aria-checked="true"]{background:var(--navy-900);color:#fff}
+.ghostfly{position:fixed;z-index:70;border-radius:10px;background:var(--gelo);color:var(--navy-950);font-weight:700;font-size:13px;padding:10px;pointer-events:none;overflow:hidden;white-space:nowrap}
+.dl text{font-family:var(--sans);font-size:11px;font-weight:600;fill:#a9c0cf}
+.dl .h{font-family:var(--serif);font-size:15px;font-weight:400;fill:#0b2132}
+.dl .ink{fill:#557a94;font-size:10px}
+@media (max-width:900px){
+  .core .head,.paths .head,.struct .head{grid-template-columns:1fr}
+  .core-in{grid-template-columns:minmax(0,1fr)}
+  .house{position:relative;top:auto;max-width:460px;margin:0 auto;width:100%}
+  .house .hs{max-width:300px;display:block;margin:0 auto}
+  .drows{grid-template-columns:minmax(0,1fr);gap:10px}
+}
+@media (max-width:420px){.bricks{grid-template-columns:repeat(2,minmax(0,1fr))}.dtxt{padding:18px 16px}.dtxt h3{font-size:25px}.dstage{min-height:200px}}
+
+/* DOIS CAMINHOS */
+.paths{padding:clamp(90px,13vw,160px) 0;background:#fff}
+.pgrid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.pcard{background:var(--silver-50);border-radius:26px;overflow:hidden;box-shadow:inset 0 0 0 1.5px transparent;transition:box-shadow .3s,background .3s}
+.pcard.on{box-shadow:inset 0 0 0 2px var(--gelo);background:#fff}
+.pcard .pill{background:radial-gradient(100% 100% at 30% 20%,#174563,var(--navy-900));padding:16px}
+.pcard .pill svg{width:100%;height:auto;max-height:200px}
+.pcard .pt2{padding:20px 22px 22px}
+.pcard h3{font-size:26px;margin-bottom:2px}
+.pcard dl{margin:12px 0 16px;display:grid;gap:10px}
+.pcard dt{font-size:12.5px;font-weight:700;color:var(--navy-500)}
+.pcard dd{margin:0;font-size:15px}
+.pcard .sel[aria-pressed="true"]{background:var(--navy-900);color:#fff}
+.why{margin-top:18px;background:var(--silver-50);border-radius:18px;padding:16px 20px}
+.why summary{cursor:pointer;font-weight:700;color:var(--navy-900)}
+.why p{margin:10px 0 0;color:var(--silver-600);font-size:15px;max-width:80ch}
+@media (max-width:760px){.pgrid{grid-template-columns:minmax(0,1fr)}}
+
+/* ESTRUTURA E AUDIOVISUAL */
+.struct{padding:clamp(90px,13vw,160px) 0;background:var(--silver-50)}
+.sgrid,.av{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:center}
+.av{margin-top:clamp(56px,8vw,96px);grid-template-columns:minmax(0,1fr) minmax(0,1.1fr)}
+.sfig{margin:0;background:radial-gradient(100% 100% at 30% 20%,#174563,var(--navy-900));border-radius:26px;padding:18px 18px 14px}
+.sfig svg{width:100%;height:auto}
+.sfig figcaption{font-size:12.5px;font-weight:700;color:var(--gelo);margin-top:8px}
+.struct h3{font-size:26px;margin-bottom:10px}
+.struct .xgrid{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
+.chain{margin:14px 0 14px;padding:0;list-style:none;counter-reset:c;display:grid;gap:8px}
+.chain li{counter-increment:c;display:grid;grid-template-columns:30px 1fr;gap:10px;align-items:start;font-size:15px;color:var(--ink)}
+.chain li::before{content:counter(c);width:30px;height:30px;border-radius:50%;background:var(--navy-900);color:#fff;display:grid;place-items:center;font-family:var(--serif);font-size:15px}
+.av .info{position:static;margin-top:6px}
+.sv text{font-family:var(--sans);font-size:12px;font-weight:600;fill:#a9c0cf}
+@media (max-width:900px){.sgrid,.av{grid-template-columns:minmax(0,1fr)}.av .sfig{order:-1}}
+
+/* CENAS DO CICLO */
+.cscene{display:block;width:100%;max-width:300px;height:auto;margin:10px 0 4px}
+.cscene text{font-family:var(--sans);font-size:11px;font-weight:600;fill:#8fb2c8}
+.cyc-panel details{margin-top:8px}
+.cyc-panel summary{cursor:pointer;font-size:13.5px;font-weight:700;color:var(--gelo)}
+.cycle.slow .orbit{animation-duration:46s}
+.cart .tog{border:0;background:none;color:#9fd3e0;font-size:12.5px;font-weight:700;cursor:pointer;padding:0;text-align:left;text-decoration:underline;text-underline-offset:3px}
+.tot .row.sum[hidden]{display:none}
+.lv .lnk{font-size:14px;font-weight:700;color:var(--navy-700)}
+.stp .nm small{display:block;font-weight:500;font-size:12px;color:var(--silver-400);margin-top:2px}
+@media (max-width:640px){.stp .nm small{font-size:10px}}
+/* animação parada fora da tela */
+.idle *, .idle *::before, .idle *::after{animation-play-state:paused!important}
+
 .no-anim .lvl-panel{position:relative;margin-bottom:28px}
 .no-anim .lvl-panels{min-height:0}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
@@ -546,19 +693,30 @@ footer.end a{color:#fff}
   <filter id="handSoft" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence id="handNoise2" type="fractalNoise" baseFrequency="0.03" numOctaves="2" seed="5"/><feDisplacementMap in="SourceGraphic" scale="2.2"/></filter>
 </svg>
 
+<div id="pre" aria-hidden="true">
+  <div class="bg"></div><div class="glow"></div>
+  <svg viewBox="0 0 1200 700" preserveAspectRatio="xMidYMid slice" focusable="false">
+    <defs><linearGradient id="preG" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#9fd8e6" stop-opacity="0"/><stop offset=".35" stop-color="#cfe6ef" stop-opacity=".9"/><stop offset=".7" stop-color="#4fbfd5"/><stop offset="1" stop-color="#4fbfd5" stop-opacity=".2"/></linearGradient></defs>
+    <path class="fl f1" d="M-60 392 C 180 392, 300 262, 600 262 C 880 262, 990 352, 1260 338"/>
+    <path class="fl f2" d="M-60 420 C 220 420, 360 444, 600 444 C 850 444, 1000 368, 1260 350"/>
+    <circle class="dew" cx="452" cy="276" r="1.6" style="animation-delay:.8s"/><circle class="dew" cx="748" cy="268" r="1.3" style="animation-delay:.9s"/><circle class="dew" cx="610" cy="452" r="1.4" style="animation-delay:.95s"/>
+  </svg>
+  <div class="nm">Real Polar</div>
+</div>
+
 <div class="progress" aria-hidden="true"></div>
 
 <header class="topnav" id="topnav">
   <div class="in">
     <a class="brand" href="#inicio">Real Polar <span>/ Lokat</span></a>
     <nav aria-label="Seções">
-      <a href="#hoje">Hoje</a>
       <a href="#niveis">Três níveis</a>
+      <a href="#nucleo">A fundação</a>
       <a href="#conexoes">Como se conecta</a>
-      <a href="#comecar">Por onde começar</a>
-      <a href="#montagem">Monte o investimento</a>
+      <a href="#comecar">Em <span data-prazo>um mês</span></a>
+      <a href="#estrutura">Depois</a>
     </nav>
-    <a class="btn btn-gelo btn-sm" href="#montagem"><span class="lg">Montar investimento</span><span class="xs">Montar</span></a>
+    <a class="btn btn-nav btn-sm" href="#montagem"><span class="lg">Ver investimento</span><span class="xs">Investimento</span></a>
   </div>
 </header>
 
@@ -577,11 +735,11 @@ footer.end a{color:#fff}
   </svg>
   <div class="wrap in">
     <h1 id="t-hero" data-split>Primeiro a marca. <span class="soft">Depois os canais. Depois a constância.</span></h1>
-    <p class="lead hero-lead">Como numa obra: fundação, estrutura e o sistema funcionando. Começamos pela fundação, a marca da Real Polar organizada antes de qualquer anúncio, post ou brinde.</p>
+    <p class="lead hero-lead">Vamos organizar a forma como a Real Polar se apresenta. Com essa base pronta, cada material futuro segue a mesma direção.</p>
     <div class="ctas hero-ctas">
-      <a class="btn btn-gelo magnet" href="#niveis">Ver os três níveis
+      <a class="btn btn-gelo magnet" href="#niveis">Entender o projeto
         <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10 4v12m0 0 5-5m-5 5-5-5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-      <a class="btn btn-ghost magnet" href="#montagem">Montar investimento</a>
+      <a class="btn btn-ghost magnet" href="#montagem">Ver investimento</a>
     </div>
   </div>
 </section>
@@ -631,22 +789,23 @@ footer.end a{color:#fff}
           <div class="lvl-panel" id="lv1" role="tabpanel" aria-labelledby="lt1">
             <span class="when">Nível 1. Começa agora</span>
             <h3>A marca</h3>
-            <p>Definimos como a Real Polar se apresenta, o que promete e como fala. Ajustamos ou criamos o logo e deixamos tudo num manual. Um projeto de dois meses, pago uma vez. As imagens reais vêm das gravações nas obras, no nível 2.</p>
-            <ul><li>Posicionamento</li><li>Jeito de falar</li><li>Logo, cores e fontes</li><li>Manual da marca</li></ul>
+            <p>Definimos como a Real Polar se apresenta, o que promete e como fala, e organizamos o visual num manual. Um projeto de <span data-prazo>um mês</span>, pago uma vez.</p>
+            <ul><li>Posicionamento</li><li>Jeito de falar</li><li>Identidade visual</li><li>Manual da marca</li></ul>
             <span class="from" data-from="1"></span>
+            <div class="go"><a class="btn btn-ghost btn-sm" href="#nucleo">Abrir a fundação</a></div>
           </div>
           <div class="lvl-panel" id="lv2" role="tabpanel" aria-labelledby="lt2">
-            <span class="when">Nível 2. Depois da marca pronta, contrato separado</span>
+            <span class="when">Nível 2. Depois da marca pronta, orçamento próprio</span>
             <h3>Os canais</h3>
-            <p>Com a marca aprovada, montamos a estrutura onde o cliente encontra a Real Polar: perfil, capa e destaques do Instagram e LinkedIn, materiais comerciais e site. Ainda não são postagens; é a casa pronta para receber conteúdo.</p>
-            <ul><li>Gravação nas obras</li><li>Perfil, capa e destaques</li><li>Proposta e apresentação</li><li>Site</li></ul>
+            <p>A marca aplicada onde o cliente encontra a Real Polar. Escolhemos juntos o que vem primeiro; nada aqui é obrigatório. Ainda não são postagens.</p>
+            <ul><li>Perfil, capa e destaques</li><li>Apresentação e papelaria</li><li>Site</li><li>Imagens reais das obras</li></ul>
             <span class="from" data-from="2"></span>
           </div>
           <div class="lvl-panel" id="lv3" role="tabpanel" aria-labelledby="lt3">
-            <span class="when">Nível 3. Com marca e canais prontos, contrato separado</span>
+            <span class="when">Nível 3. Com marca e canais prontos, orçamento próprio</span>
             <h3>A constância</h3>
-            <p>É o ar circulando: todo mês a gente planeja, produz, publica, anuncia e ajusta. A casa já está de pé; agora ela funciona sem parar.</p>
-            <ul><li>Posts e vídeos</li><li>Anúncios</li><li>Relatório do mês</li></ul>
+            <p>É o ar circulando: uma rotina de planejar, produzir, aprovar, publicar, medir e ajustar. Uma operação futura, contratada à parte.</p>
+            <ul><li>Conteúdo do mês</li><li>Anúncios, se fizer sentido</li><li>Relatório e ajustes</li></ul>
             <span class="from" data-from="3"></span>
           </div>
         </div>
@@ -690,15 +849,152 @@ footer.end a{color:#fff}
   </div>
 </section>
 
+<section class="core" id="nucleo" aria-labelledby="t-core">
+  <div class="wrap">
+    <div class="head">
+      <div><h2 id="t-core">O que tem dentro da fundação</h2></div>
+      <p class="lead">Não é um logo solto. São sete documentos que viram a regra da marca, e é isso que a Real Polar recebe ao fim de <span data-prazo>um mês</span>.</p>
+    </div>
+    <div class="core-in">
+      <div class="house">
+        <svg class="hs hand" viewBox="0 0 400 230" aria-hidden="true">
+          <path class="st" d="M44 226 V 92 M356 226 V 92 M200 226 V 92"/>
+          <path class="st" d="M30 94 C 100 62, 160 34, 200 18 C 240 34, 300 62, 370 94"/>
+          <path class="glass" d="M74 226 V 180 c0 -6, 46 -6, 46 0 V 226"/>
+          <path class="glass" d="M238 112 h70 v42 h-70 Z M 273 112 v42"/>
+          <path class="glass" d="M74 112 h86 v42 h-86 Z"/>
+        </svg>
+        <div class="bricks" id="bricks" aria-label="Documentos da fundação"></div>
+        <p class="cap">A fundação da casa, aberta peça por peça.</p>
+      </div>
+      <div class="dpanel" id="dpanel" aria-live="polite">
+        <div class="dstage"><span class="lbl" id="dLbl"></span><div id="dS" class="dl"></div></div>
+        <div class="dtxt" id="dT"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="paths" id="caminhos" aria-labelledby="t-paths">
+  <div class="wrap">
+    <div class="head">
+      <div><h2 id="t-paths">Dois caminhos para o visual</h2></div>
+      <p class="lead">Leitura, posicionamento, jeito de falar, cores, manual e arquivos são iguais nos dois. Muda só quanto se mexe no logo.</p>
+    </div>
+    <div class="pgrid" id="pgrid"></div>
+    <details class="why"><summary>Refresh, redesign ou rebranding?</summary>
+      <p><b>Branding</b> é o trabalho de definir como a empresa é percebida. <b>Refresh</b> atualiza a marca que existe sem perder o reconhecimento. <b>Redesign</b> cria um visual novo mantendo nome e direção. <b>Rebranding</b> é quando muda a direção da empresa: promessa, mercado ou nome. Aqui nome e direção continuam, por isso os dois caminhos são refresh ou redesign.</p>
+    </details>
+  </div>
+</section>
+
+
+<section class="conn" id="conexoes" aria-labelledby="t-conn">
+  <div class="wrap">
+    <div class="head">
+      <div>
+        <h2 id="t-conn">Uma parte puxa a outra</h2>
+      </div>
+      <p class="lead">A planta orienta a estrutura, e a estrutura pronta permite a casa funcionar todo mês. Toque numa parte para ver de onde ela vem e o que ela alimenta. É só explicação: não muda o orçamento.</p>
+    </div>
+    <div class="map" id="map">
+      <svg class="links" id="links" aria-hidden="true"></svg>
+      <div class="col now">
+        <div class="col-h"><b>1. Fundação</b><span class="now">o que fazemos agora</span></div>
+        <button class="mnode now" data-n="pos">Posicionamento</button>
+        <button class="mnode now" data-n="voz">Jeito de falar</button>
+        <button class="mnode now" data-n="logo">Identidade visual</button>
+        <button class="mnode now" data-n="manual">Manual da marca</button>
+      </div>
+      <div class="col later">
+        <div class="col-h"><b>2. Estrutura</b><span class="later">pode vir depois</span></div>
+        <button class="mnode" data-n="img">Imagens reais das obras</button>
+        <button class="mnode" data-n="site">Site</button>
+        <button class="mnode" data-n="redes">Perfil, capa e bio</button>
+        <button class="mnode" data-n="com">Apresentação e proposta</button>
+        <button class="mnode" data-n="obra">Peças de obra</button>
+      </div>
+      <div class="col later">
+        <div class="col-h"><b>3. Constância</b><span class="later">pode vir depois</span></div>
+        <button class="mnode" data-n="cons">Rotina do mês</button>
+        <button class="mnode" data-n="posts">Conteúdos publicados</button>
+        <button class="mnode" data-n="rel">Aprendizado e ajustes</button>
+      </div>
+    </div>
+    <div id="mflow"><p class="fhint">Escolha uma parte:</p><div id="fchips"></div><div id="ftrail" aria-live="polite"></div></div>
+    <div class="explain" aria-live="polite"><i id="exN">1</i><div><b id="exT">Posicionamento</b><p id="exD"></p><p class="exl" id="exL"></p></div></div>
+    <div class="grow">
+      <div><b>Agora</b>Fechamos a fundação: <span data-prazo>um mês</span>, valor fechado, pago uma vez.</div>
+      <div><b>No fim da fundação</b>Olhamos juntos o que ela mostrou e escolhemos o que vem primeiro.</div>
+      <div><b>Cada próximo nível</b>Já tem valor de referência, mas ganha escopo e contrato próprios na hora certa. Crescemos aos poucos.</div>
+    </div>
+  </div>
+</section>
+
+<section class="start" id="comecar" aria-labelledby="t-comecar">
+  <div class="wrap">
+    <div class="head">
+      <div>
+        <h2 id="t-comecar">A fundação em <span data-prazo>um mês</span></h2>
+      </div>
+      <p class="lead">Depois do contrato, quatro semanas. Em cada uma vocês aprovam antes da próxima começar.</p>
+    </div>
+    <div class="track" role="tablist" aria-label="Passos do nível 1">
+      <svg class="wire" viewBox="0 0 800 36" preserveAspectRatio="none" aria-hidden="true">
+        <path class="bg" d="M0 18 C 100 4, 100 32, 200 18 S 300 4, 400 18 S 500 32, 600 18 S 700 4, 800 18"/>
+        <path class="fg" id="wireFg" d="M0 18 C 100 4, 100 32, 200 18 S 300 4, 400 18 S 500 32, 600 18 S 700 4, 800 18"/>
+      </svg>
+    </div>
+    <div class="stage" role="tabpanel" aria-live="polite">
+      <div class="txt" id="stageTxt"></div>
+      <div class="pic" id="stagePic" aria-hidden="true"></div>
+    </div>
+    <div class="stepnav">
+      <button class="ibtn" id="prevStep" aria-label="Passo anterior"><svg viewBox="0 0 20 20" fill="none"><path d="M12 4 6 10l6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <button class="ibtn" id="nextStep" aria-label="Próximo passo"><svg viewBox="0 0 20 20" fill="none"><path d="m8 4 6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    </div>
+    <p class="small-note">Planejamento proposto: o prazo conta a partir do contrato e do envio dos materiais, e anda conforme as aprovações. Pedidos fora do escopo são combinados à parte. Gravação, site e peças do nível 2 não entram nesta conta.</p>
+  </div>
+</section>
+
+<section class="struct" id="estrutura" aria-labelledby="t-struct">
+  <div class="wrap">
+    <div class="head">
+      <div><h2 id="t-struct">Depois: a marca aplicada nos canais</h2></div>
+      <p class="lead">Com a fundação pronta, escolhemos juntos o que organizar primeiro. Nada aqui é obrigatório: cada item pode ser desenvolvido depois, com orçamento próprio.</p>
+    </div>
+    <div class="sgrid">
+      <figure class="sfig"><svg class="sv" id="structSvg" viewBox="0 0 520 330" role="img" aria-label="O manual da marca orienta perfil, site, apresentação e placa de obra; as imagens reais alimentam site e apresentação"></svg><figcaption>Exemplo de aplicação futura. Não faz parte do contrato da fundação.</figcaption></figure>
+      <div><h3>O que pode vir depois</h3><p class="small-note" style="margin:0 0 12px">Valores de referência aparecem na montagem do investimento.</p><div class="xgrid" data-xg="g2"></div></div>
+    </div>
+    <div class="av">
+      <div>
+        <h3>Imagens reais das obras</h3>
+        <p style="color:var(--silver-600)">Comunicação confiável precisa de obra de verdade, não de imagem gerada por IA. Por isso o acervo é uma peça importante da estrutura, e depois alimenta a constância.</p>
+        <ol class="chain">
+          <li>Escolher as obras e obter a autorização de uso da imagem.</li>
+          <li>Definir a pauta: ambientes, equipamentos, processo e equipe.</li>
+          <li>Contratar fotógrafo ou videomaker local, por diária.</li>
+          <li>Receber o material na qualidade e no formato combinados.</li>
+          <li>Organizar e catalogar o acervo.</li>
+          <li>Escolher depois o que vai para site, apresentações e conteúdos.</li>
+        </ol>
+        <p class="small-note" id="avNote"></p>
+        <button type="button" class="info" data-x="imagens" data-g="gx">Ver o que é</button>
+      </div>
+      <figure class="sfig"><svg class="sv" id="avSvg" viewBox="0 0 420 250" role="img" aria-label="Uma obra é fotografada, as fotos viram um acervo organizado e esse acervo alimenta site, proposta e calendário"></svg><figcaption>Material real autorizado. Exemplo de uso futuro.</figcaption></figure>
+    </div>
+  </div>
+</section>
+
 <section class="loop dark" id="constancia" aria-labelledby="t-loop">
   <canvas class="air-canvas" data-air="loop" aria-hidden="true"></canvas>
   <div class="wrap in">
     <div>
       <h2 id="t-loop">Constância é um ciclo, não uma campanha</h2>
-      <p class="lead">Com a marca e os canais prontos, o marketing vira rotina. Todo mês o ciclo se repete e melhora com o que o mês anterior mostrou.</p>
-      <p style="color:#8fa6b6;font-size:15px;margin:22px 0 10px">Toque em cada etapa do ciclo para ver do que se trata.</p>
-      <div class="cyc-panel" aria-live="polite"><b id="cycT">Planejar</b><dl id="cycD"></dl></div>
-      <p style="margin-top:22px;color:#8fa6b6;font-size:15px">É o único nível com mensalidade. Os planos aparecem na montagem com valor de referência; o formato final combinamos quando marca e canais estiverem prontos. O que importa medir são contatos e propostas, não seguidores.</p>
+      <p class="lead">Com marca e canais prontos, o marketing vira rotina. É uma operação futura, contratada à parte quando fizer sentido.</p>
+      <div class="cyc-panel" aria-live="polite" style="margin-top:22px"><b id="cycT">Planejar</b><svg class="cscene" id="cycS" viewBox="0 0 300 90" aria-hidden="true"></svg><dl id="cycD"></dl><details><summary>Ver detalhes</summary><dl id="cycX"></dl></details></div>
+      <p style="margin-top:22px;color:#8fa6b6;font-size:15px">Valor mensal futuro: os planos aparecem na montagem como referência. Escopo, volume de peças e canais definimos depois. A verba de anúncios é paga direto à plataforma.</p>
     </div>
     <svg class="cycle" viewBox="0 0 520 520" role="img" aria-label="Ciclo mensal: planejar, produzir, revisar, publicar, medir e ajustar">
       <circle class="ring" cx="260" cy="260" r="180"/>
@@ -715,83 +1011,6 @@ footer.end a{color:#fff}
   </div>
 </section>
 
-<section class="conn" id="conexoes" aria-labelledby="t-conn">
-  <div class="wrap">
-    <div class="head">
-      <div>
-        <h2 id="t-conn">Uma parte puxa a outra</h2>
-      </div>
-      <p class="lead">É a mesma lógica de uma obra: a planta orienta a estrutura, e a estrutura pronta é o que permite a casa funcionar todo mês. Toque numa parte para ver de onde ela vem e o que ela alimenta.</p>
-    </div>
-    <div class="map" id="map">
-      <svg class="links" id="links" aria-hidden="true"></svg>
-      <div class="col now">
-        <div class="col-h"><b>1. Fundação</b><span class="now">o que fazemos agora</span></div>
-        <button class="mnode now" data-n="pos">Posicionamento</button>
-        <button class="mnode now" data-n="voz">Jeito de falar</button>
-        <button class="mnode now" data-n="logo">Logo, cores e fontes</button>
-        <button class="mnode now" data-n="manual">Manual da marca</button>
-      </div>
-      <div class="col later">
-        <div class="col-h"><b>2. Estrutura</b><span class="later">contrato depois</span></div>
-        <button class="mnode" data-n="img">Gravação nas obras</button>
-        <button class="mnode" data-n="site">Site</button>
-        <button class="mnode" data-n="redes">Perfil, capa e destaques</button>
-        <button class="mnode" data-n="com">Proposta e apresentação</button>
-        <button class="mnode" data-n="obra">Uniforme, placa e veículo</button>
-      </div>
-      <div class="col later">
-        <div class="col-h"><b>3. Constância</b><span class="later">contrato depois</span></div>
-        <button class="mnode" data-n="posts">Posts e vídeos</button>
-        <button class="mnode" data-n="ads">Anúncios</button>
-        <button class="mnode" data-n="arq">Relação com arquitetos</button>
-        <button class="mnode" data-n="rel">Relatório do mês</button>
-      </div>
-    </div>
-    <div id="mflow"><p class="fhint">Escolha uma parte:</p><div id="fchips"></div><div id="ftrail" aria-live="polite"></div></div>
-    <div class="explain" aria-live="polite"><i id="exN">1</i><div><b id="exT">Posicionamento</b><p id="exD"></p><p class="exl" id="exL"></p></div></div>
-    <div class="grow">
-      <div><b>Agora</b>Fechamos a fundação: dois meses, valor fechado, pago uma vez.</div>
-      <div><b>No fim da fundação</b>Olhamos juntos o que ela mostrou e escolhemos o que vem primeiro.</div>
-      <div><b>Cada próximo nível</b>Já tem valor de referência, mas ganha escopo e contrato próprios na hora certa. Crescemos aos poucos.</div>
-    </div>
-  </div>
-</section>
-
-<section class="start" id="comecar" aria-labelledby="t-comecar">
-  <div class="wrap">
-    <div class="head">
-      <div>
-        <h2 id="t-comecar">Por onde começar</h2>
-      </div>
-      <p class="lead">Depois do contrato, são dois meses em cinco passos. Em cada um vocês aprovam antes do próximo começar. Toque em cada passo.</p>
-    </div>
-    <div class="track" role="tablist" aria-label="Passos do nível 1">
-      <svg class="wire" viewBox="0 0 800 36" preserveAspectRatio="none" aria-hidden="true">
-        <path class="bg" d="M0 18 C 100 4, 100 32, 200 18 S 300 4, 400 18 S 500 32, 600 18 S 700 4, 800 18"/>
-        <path class="fg" id="wireFg" d="M0 18 C 100 4, 100 32, 200 18 S 300 4, 400 18 S 500 32, 600 18 S 700 4, 800 18"/>
-      </svg>
-      <button class="stp" role="tab" data-i="0" aria-selected="true"><span class="dot">0</span><span class="nm">Contrato</span></button>
-      <button class="stp" role="tab" data-i="1" aria-selected="false"><span class="dot">1</span><span class="nm">Leitura</span></button>
-      <button class="stp" role="tab" data-i="2" aria-selected="false"><span class="dot">2</span><span class="nm">Posicionamento</span></button>
-      <button class="stp" role="tab" data-i="3" aria-selected="false"><span class="dot">3</span><span class="nm">Logo e cores</span></button>
-      <button class="stp" role="tab" data-i="4" aria-selected="false"><span class="dot">4</span><span class="nm">Entrega</span></button>
-    </div>
-    <div class="stage" role="tabpanel" aria-live="polite">
-      <div class="txt" id="stageTxt">
-        <span class="dur">Antes de tudo</span>
-        <h3>Contrato assinado</h3>
-        <p>Vocês aprovam a proposta, assinamos o contrato e combinamos quem aprova cada passo. Sem isso, nada começa.</p>
-      </div>
-      <div class="pic" id="stagePic" aria-hidden="true"></div>
-    </div>
-    <div class="stepnav">
-      <button class="ibtn" id="prevStep" aria-label="Passo anterior"><svg viewBox="0 0 20 20" fill="none"><path d="M12 4 6 10l6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-      <button class="ibtn" id="nextStep" aria-label="Próximo passo"><svg viewBox="0 0 20 20" fill="none"><path d="m8 4 6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-    </div>
-  </div>
-</section>
-
 <section class="build" id="montagem" aria-labelledby="t-build">
   <div class="wrap">
     <div class="head">
@@ -804,17 +1023,16 @@ footer.end a{color:#fff}
     <div class="bld">
       <div>
         <article class="lv" aria-labelledby="b1">
-          <div class="lv-h"><span class="n">1</span><div><h3 id="b1">Fundação: a marca <span class="tag now">agora</span></h3><p>A marca é a planta da casa: tudo o que vem depois segue ela. Projeto de dois meses, pago uma vez. Escolham entre atualizar a marca atual (reformar a planta) ou criar uma identidade visual nova (planta nova).</p></div></div>
+          <div class="lv-h"><span class="n">1</span><div><h3 id="b1">Fundação: a marca <span class="tag now">agora</span></h3><p>O único investimento desta proposta que vocês aprovam agora. Projeto de <span data-prazo>um mês</span>, pago uma vez. Escolham um caminho; o resto da fundação é igual nos dois.</p></div></div>
           <div class="opts two" role="radiogroup" aria-labelledby="b1" id="optF"></div>
-          <h4>O que é cada entrega? Toque para ver</h4>
-          <div class="xgrid" data-xg="g1"></div>
+          <p class="small-note"><a class="lnk" href="#caminhos">Comparar os caminhos</a> · <a class="lnk" href="#nucleo">Rever os sete documentos</a></p>
         </article>
         <article class="lv" aria-labelledby="b2">
           <div class="lv-h"><span class="n" style="background:var(--navy-700)">2</span><div><h3 id="b2">Estrutura: os canais <span class="tag later">depois, pago uma vez</span></h3><p>Pago uma vez, depois da marca pronta. Valores de referência, já com <b id="cmpPct"></b> de desconto nos itens da Lokat para quem faz a fundação.</p></div></div>
           <div class="opts" id="optE"></div>
           <h4>Gravação nas obras <span class="tag xtag">fornecedor, sem desconto</span></h4>
           <div class="extra-row">
-            <div><b>Diárias de gravação em São Paulo</b><span>Fotógrafo ou videomaker terceirizado, <span id="diaVal"></span> por diária. Vocês recebem as fotos tratadas e os vídeos de cada obra, organizados numa pasta. É daqui que saem as imagens reais do site, das redes e dos posts.</span><button type="button" class="info" data-x="imagens" data-g="gx">Ver o que é</button></div>
+            <div><b>Diárias de gravação em São Paulo</b><span>Fotógrafo ou videomaker terceirizado, <span id="diaVal"></span> por diária. O que vem tratado ou editado, e em que prazo, fica escrito na cotação do fornecedor, antes da gravação. É daqui que saem as imagens reais do site, da apresentação e dos conteúdos.</span><button type="button" class="info" data-x="imagens" data-g="gx">Ver o que é</button></div>
             <div class="stepper" role="group" aria-label="Diárias de gravação">
               <button type="button" id="capMinus" aria-label="Menos uma diária">−</button>
               <output id="capOut" aria-live="polite">0</output>
@@ -836,7 +1054,7 @@ footer.end a{color:#fff}
         <div class="paybox">
           <b>Como pagar o nível 1</b>
           <div class="pt" role="radiogroup" aria-label="Forma de pagamento do nível 1">
-            <button type="button" role="radio" aria-checked="true" data-pay="2x">2x<small>um por mês de trabalho</small></button>
+            <button type="button" role="radio" aria-checked="true" data-pay="2x">2x<small>na assinatura e em 30 dias</small></button>
             <button type="button" role="radio" aria-checked="false" data-pay="avista">À vista<small id="avLbl">com desconto</small></button>
           </div>
         </div>
@@ -846,7 +1064,8 @@ footer.end a{color:#fff}
           <div class="grp">Depois: referência, contratos separados</div>
           <div class="row dim"><div><b>Nível 2, estrutura</b><small>itens da Lokat com desconto</small></div><output id="t2">—</output></div>
           <div class="row dim" id="rowDia"><div><b>Gravação nas obras</b><small id="diaNote">fornecedor, sem desconto</small></div><output id="tD">—</output></div>
-          <div class="row sum"><div><b>Total ilustrativo da implantação</b><small>na assinatura entra só o nível 1</small></div><output id="tImp">R$ 0</output></div>
+          <div class="row sum" id="rowImp"><div><b>Total ilustrativo da implantação</b><small>simulação de momentos diferentes, sem valor de contrato. Na assinatura entra só o nível 1</small></div><output id="tImp">R$ 0</output></div>
+          <button type="button" class="tog" id="impTog" aria-controls="rowImp" aria-expanded="true">Ocultar total ilustrativo</button>
           <div class="grp">Depois da implantação, todo mês</div>
           <div class="row dim"><div><b>Nível 3, constância</b><small id="t3Note">referência</small></div><output id="t3">—</output></div>
         </div>
@@ -877,19 +1096,6 @@ footer.end a{color:#fff}
 
 <div class="mbar" id="mbar" aria-hidden="true"><div><small id="mL">Implantação</small><b id="mT1">R$ 0</b></div><a href="#cart">Ver resumo</a></div>
 
-<section class="timeline" id="prazo" aria-labelledby="t-prazo">
-  <div class="wrap">
-    <h2 id="t-prazo">O nível 1 em dois meses</h2>
-    <p class="lead" style="margin-top:16px">Conta a partir do contrato. O prazo anda conforme vocês enviam os materiais e aprovam cada passo. Ao terminar, orçamos juntos o próximo nível.</p>
-    <div class="gantt" role="img" aria-label="Mês 1: leitura da marca, posicionamento e início do visual. Mês 2: logo, cores, gravação nas obras, manual e entrega.">
-      <div class="gr wk m4" aria-hidden="true"><span class="lbl"></span><div class="row"><span style="grid-column:span 2">Mês 1</span><span style="grid-column:span 2">Mês 2</span></div></div>
-      <div class="gr m4"><span class="lbl">Leitura e posicionamento</span><div class="row"><span></span><span></span><span></span><span></span><b class="bar ap" style="left:0;width:calc(50% - 4px)">vocês aprovam</b></div></div>
-      <div class="gr m4"><span class="lbl">Logo, cores e fontes</span><div class="row"><span></span><span></span><span></span><span></span><b class="bar ap" style="left:25%;width:calc(50% - 4px)">vocês aprovam</b></div></div>
-      <div class="gr m4"><span class="lbl">Manual e entrega</span><div class="row"><span></span><span></span><span></span><span></span><b class="bar ap" style="left:75%;width:calc(25% - 4px)">entrega</b></div></div>
-    </div>
-    <div class="legend"><span><i></i>Vocês aprovam por escrito</span></div>
-  </div>
-</section>
 
 <section class="rules" id="regras" aria-labelledby="t-regras">
   <div class="wrap">
@@ -897,7 +1103,7 @@ footer.end a{color:#fff}
     <div class="acc">
       <details><summary>O que a Real Polar envia<i aria-hidden="true"></i></summary><div class="body"><ul><li>Logo original, fontes e materiais atuais</li><li>Lista de serviços, regiões atendidas e obras que podem aparecer</li><li>Uma pessoa que aprova cada passo</li></ul></div></details>
       <details><summary>Como aprovamos<i aria-hidden="true"></i></summary><div class="body"><ul><li>Cada passo é aprovado por escrito, por mensagem ou e-mail</li><li>Os ajustes de cada passo vêm juntos numa única mensagem</li><li>Pedido fora do que foi contratado é orçado antes de ser feito</li></ul></div></details>
-      <details><summary>O que não está no nível 1<i aria-hidden="true"></i></summary><div class="body"><ul><li>Site, redes sociais, posts, vídeos e anúncios (são os níveis 2 e 3)</li><li>Gravações além das diárias escolhidas</li><li>Impressão de brindes, uniformes, placas e papelaria (entregamos as artes prontas para a gráfica)</li><li>Registro da marca no INPI</li></ul></div></details>
+      <details><summary>O que não está no nível 1<i aria-hidden="true"></i></summary><div class="body"><ul id="foraList"><li>Site, redes sociais, posts, vídeos e anúncios (são os níveis 2 e 3)</li><li>Registro da marca no INPI</li></ul></div></details>
       <details><summary>Arquivos e direitos<i aria-hidden="true"></i></summary><div class="body"><ul><li>Os arquivos finais são da Real Polar depois do pagamento completo</li><li>Fontes ou imagens pagas, se houver, ficam em nome da Real Polar</li><li>Fotos de obras e de clientes só com autorização</li></ul></div></details>
     </div>
   </div>
@@ -916,7 +1122,7 @@ footer.end a{color:#fff}
     </div>
     <div class="box">
       <label for="who">Quem aprova pela Real Polar e alguma data importante</label>
-      <input type="text" id="who" placeholder="Ex.: Matheus aprova; precisamos da marca até março" />
+      <input type="text" id="who" placeholder="Ex.: a diretoria aprova; precisamos da marca até março" />
       <label>Resumo que será copiado</label>
       <pre id="preview"></pre>
       <button type="button" class="btn btn-navy magnet" id="copyBtn">
@@ -950,6 +1156,38 @@ footer.end a{color:#fff}
   if(!anim) document.documentElement.classList.add("no-anim");
   function brl(v){return "R$ "+Math.round(v).toLocaleString("pt-BR")}
   var P=PRECOS;
+
+  /* PRELOADER: libera entre ~1,15 s e 1,75 s (fontes prontas ou não). O CSS esconde em 1,85 s se este script nem rodar. */
+  var preDone=false,preCbs=[];
+  function onPre(cb){if(preDone) cb(); else preCbs.push(cb)}
+  (function(){
+    var d=document.documentElement;
+    if(!d.classList.contains("pre")){preDone=true;return}
+    var t0=+d.getAttribute("data-pre-t")||Date.now(),MIN=1150,CAP=1750,minOk=false,fontsOk=!(document.fonts&&document.fonts.ready),fin=false;
+    function finish(){
+      if(fin) return;fin=true;
+      try{sessionStorage.setItem("rp-pre","1")}catch(e){}
+      d.classList.add("pre-out");
+      preDone=true;preCbs.splice(0).forEach(function(f){try{f()}catch(e){}});
+      setTimeout(function(){d.classList.remove("pre","pre-out");var el=document.getElementById("pre");if(el&&el.parentNode) el.parentNode.removeChild(el)},950);
+    }
+    function tryFinish(){if(minOk&&fontsOk) finish()}
+    if(!fontsOk) document.fonts.ready.then(function(){fontsOk=true;tryFinish()});
+    setTimeout(function(){minOk=true;tryFinish()},Math.max(0,MIN-(Date.now()-t0)));
+    setTimeout(finish,Math.max(0,CAP-(Date.now()-t0)));
+  })();
+
+  /* prazo e listas vindos da fonte única */
+  $$("[data-prazo]").forEach(function(s){s.textContent=P.prazo.n1Longo});
+  $("#foraList").innerHTML=P.foraN1.map(function(x){return "<li>"+x+"</li>"}).join("");
+  $("#avNote").textContent="Referência: "+brl(P.diaria.v)+" por diária em São Paulo, fornecedor terceirizado, sem desconto. Entrega, tratamento, deslocamento e prazo ficam escritos na cotação antes de qualquer gravação.";
+
+  /* nada anima fora da tela: CSS pausado e SVG com SMIL parado */
+  var idleIO=new IntersectionObserver(function(es){es.forEach(function(e){
+    e.target.classList.toggle("idle",!e.isIntersecting);
+    $$("svg.building",e.target).forEach(function(sv){if(sv.pauseAnimations){e.isIntersecting?sv.unpauseAnimations():sv.pauseAnimations()}});
+  })});
+  $$(".levels,.loop,.struct,.build,.core,.paths").forEach(function(s){idleIO.observe(s)});
 
   /* AR */
   function Air(canvas,opt){
@@ -990,25 +1228,58 @@ footer.end a{color:#fff}
     if(k==="loop") Air(c,{density:6500,speed:.8,swirl:1,cx:.72,cy:.5});
   });
   if(!reduce){
-    var seeds=[2,3,4,5],si=0,n1=$("#handNoise"),n2=$("#handNoise2");
-    setInterval(function(){si=(si+1)%seeds.length;n1.setAttribute("seed",seeds[si]);n2.setAttribute("seed",seeds[(si+2)%4])},220);
+    /* traço "à mão" só treme quando há desenho com esse filtro na tela */
+    var seeds=[2,3,4,5],si=0,n1=$("#handNoise"),n2=$("#handNoise2"),hT=0,hSecs=$$(".hero,.levels,.start,.core");
+    var hio=new IntersectionObserver(function(es){
+      es.forEach(function(e){e.target._vis=e.isIntersecting});
+      var any=hSecs.some(function(s){return s._vis});
+      if(any&&!hT) hT=setInterval(function(){si=(si+1)%seeds.length;n1.setAttribute("seed",seeds[si]);n2.setAttribute("seed",seeds[(si+2)%4])},220);
+      if(!any&&hT){clearInterval(hT);hT=0}
+    });
+    hSecs.forEach(function(s){hio.observe(s)});
   }
 
   /* "a partir de" nos níveis */
   var minOf=function(a){return Math.min.apply(null,a.filter(function(x){return x.v>0}).map(function(x){return x.v}))};
-  $('[data-from="1"]').innerHTML="a partir de "+brl(minOf(P.fundacao))+"<small>2 meses, pago uma vez</small>";
+  $('[data-from="1"]').innerHTML="a partir de "+brl(minOf(P.fundacao))+"<small>"+P.prazo.n1+", pago uma vez</small>";
   $('[data-from="2"]').innerHTML="itens a partir de "+brl(Math.round(minOf(P.estrutura)*(100-P.complemento.pct)/1000)*10)+"<small>pago uma vez, referência</small>";
   $('[data-from="3"]').innerHTML="a partir de "+brl(minOf(P.constancia))+"<small>por mês, referência</small>";
 
   /* CICLO DA CONSTÂNCIA: cada etapa explica o que é */
   (function(){
-    var CYC=CICLO;
+    var CYC=CICLO,cyc=$(".cycle"),sc=$("#cycS"),scTL=null;
     var gs=$$(".cycle .node");
+    function rows(a){return a.map(function(r){return '<div><dt>'+r[0]+'</dt><dd>'+r[1]+'</dd></div>'}).join("")}
+    /* cada etapa tem uma cena curta: mostra o gesto, não só a palavra */
+    var CARD=function(x,y){return '<g class="k"><rect x="'+x+'" y="'+y+'" width="40" height="52" rx="6" fill="#e9f2f6"/><rect x="'+(x+7)+'" y="'+(y+7)+'" width="12" height="12" rx="3" fill="#4fbfd5"/><rect x="'+(x+7)+'" y="'+(y+28)+'" width="26" height="4" rx="2" fill="#9aaab6"/><rect x="'+(x+7)+'" y="'+(y+37)+'" width="18" height="4" rx="2" fill="#9aaab6"/></g>'};
+    var SC=[
+      function(){var o='<rect x="8" y="8" width="128" height="74" rx="9" fill="#123a54"/>';for(var r=0;r<3;r++)for(var c=0;c<5;c++)o+='<rect class="c'+((r*5+c)%3===0?' on':'')+'" x="'+(18+c*23)+'" y="'+(20+r*19)+'" width="18" height="14" rx="3" fill="'+((r*5+c)%3===0?'#4fbfd5':'#245878')+'"/>';return o+'<text x="152" y="50">pauta aprovada</text>'},
+      function(){return CARD(10,18)+CARD(60,18)+CARD(110,18)+'<text x="166" y="50">peças no padrão</text>'},
+      function(){return '<g class="k"><rect x="14" y="10" width="54" height="70" rx="6" fill="#e9f2f6"/><rect x="24" y="24" width="34" height="4" rx="2" fill="#9aaab6"/><rect x="24" y="34" width="26" height="4" rx="2" fill="#9aaab6"/><rect x="24" y="44" width="30" height="4" rx="2" fill="#9aaab6"/></g><g class="ck"><circle cx="66" cy="18" r="13" fill="#4fbfd5"/><path d="M60 18l4 4 8-9" stroke="#0b2132" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g><text x="96" y="50">aprovado por escrito</text>'},
+      function(){return '<rect x="210" y="6" width="44" height="78" rx="9" fill="none" stroke="#8fb2c8" stroke-width="2"/><rect x="218" y="18" width="28" height="34" rx="3" fill="#245878"/>'+CARD(14,20).replace('class="k"','class="k fly"')+'<path class="tr" d="M60 46 C 110 30, 160 30, 206 40" stroke="#4fbfd5" stroke-width="2" stroke-dasharray="4 6" fill="none"/><text x="70" y="84">no canal definido</text>'},
+      function(){var o='<circle cx="150" cy="44" r="13" fill="#4fbfd5"/>',pts=[[30,14],[40,74],[270,18],[262,72],[96,82],[206,6]];pts.forEach(function(p){o+='<circle class="pt" data-x="'+p[0]+'" data-y="'+p[1]+'" cx="150" cy="44" r="4" fill="#a6e4f0"/>'});return o+'<text x="176" y="86">contatos e pedidos</text>'},
+      function(){return '<path d="M14 70 L 70 54 L 126 60 L 182 30" stroke="#557a94" stroke-width="2" stroke-dasharray="4 5" fill="none"/><path class="nw" d="M14 70 L 70 54 L 126 60 L 182 22" stroke="#4fbfd5" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle class="nd" cx="182" cy="22" r="5" fill="#4fbfd5"/><text x="196" y="50">próximo mês</text>'}
+    ];
+    function scene(i){
+      if(scTL){scTL.kill();scTL=null}
+      sc.innerHTML=SC[i]();
+      if(!anim) return;
+      var tl=scTL=gsap.timeline();
+      if(i===0) tl.from($$(".c.on",sc),{scale:0,transformOrigin:"50% 50%",duration:.35,stagger:.12,ease:"back.out(2)"});
+      if(i===1) tl.from($$(".k",sc),{y:16,autoAlpha:0,duration:.45,stagger:.12,ease:"power3.out"});
+      if(i===2) tl.from($$(".k",sc),{autoAlpha:0,y:6,duration:.6,ease:"power2.out"}).from($$(".ck",sc),{scale:0,transformOrigin:"66px 18px",duration:.5,ease:"back.out(2.4)"},"+=.5");
+      if(i===3) tl.from($$(".tr",sc),{autoAlpha:0,duration:.3}).to($$(".fly",sc),{x:196,y:-8,scale:.62,duration:1,ease:"power2.inOut"}).to($$(".fly",sc),{autoAlpha:0,duration:.2});
+      if(i===4) $$(".pt",sc).forEach(function(c,k){tl.fromTo(c,{attr:{cx:+c.dataset.x,cy:+c.dataset.y}},{attr:{cx:150,cy:44},duration:.9,ease:"power2.in"},k*.12)});
+      if(i===5){var p=$(".nw",sc),L=p.getTotalLength();tl.fromTo(p,{strokeDasharray:L,strokeDashoffset:L},{strokeDashoffset:0,duration:1.1,ease:"power2.inOut"}).from($(".nd",sc),{scale:0,transformOrigin:"182px 22px",duration:.3})}
+    }
     function pick(i){
       gs.forEach(function(g,k){g.classList.toggle("on",k===i);g.setAttribute("aria-pressed",k===i?"true":"false")});
       var c=CYC[i];$("#cycT").textContent=c.n;
-      $("#cycD").innerHTML=[["O que fazemos",c.feito],["Usa",c.precisa],["Papel da Real Polar",c.rp],["Fica pronto",c.entrega],["Alimenta",c.alimenta]].map(function(r){return '<div><dt>'+r[0]+'</dt><dd>'+r[1]+'</dd></div>'}).join("");
-      if(window.gsap&&!reduce) gsap.fromTo(".cyc-panel",{autoAlpha:.5,y:6},{autoAlpha:1,y:0,duration:.35});
+      $("#cycD").innerHTML=rows([["O que fazemos",c.feito],["Papel da Real Polar",c.rp]]);
+      $("#cycX").innerHTML=rows([["Usa",c.precisa],["Fica pronto",c.entrega],["Alimenta",c.alimenta]]);
+      cyc.classList.toggle("slow",i===2);
+      scene(i);
+      if(anim) gsap.fromTo(".cyc-panel",{autoAlpha:.6,y:6},{autoAlpha:1,y:0,duration:.35});
     }
     gs.forEach(function(g,i){
       g.setAttribute("role","button");g.setAttribute("tabindex","0");g.setAttribute("aria-label",CYC[i].n);
@@ -1019,32 +1290,31 @@ footer.end a{color:#fff}
   })();
 
   /* MAPA DE CONEXÕES */
-  var LINKS={pos:["site","redes","com"],voz:["site","redes","com"],logo:["site","redes","com","obra"],manual:["site","redes","com","obra","img"],img:["posts","ads","arq"],
-    site:["ads","arq"],redes:["posts","ads"],com:["arq"],obra:["posts"]};
+  var LINKS={pos:["site","redes","com"],voz:["redes","com","cons"],logo:["redes","obra","site","com"],manual:["img","site","redes","com","obra"],
+    img:["site","com","cons"],site:["cons"],redes:["cons"],com:["cons"],obra:["cons"],cons:["posts","rel"]};
   var INFO={
-    pos:["1","Posicionamento","Para quem a Real Polar fala primeiro e o que ela promete. Vira os textos do site, das redes e da proposta comercial."],
-    voz:["1","Jeito de falar","As palavras e o tom da marca com arquitetos, clientes e empresas. Toda frase publicada depois segue isso."],
-    logo:["1","Logo, cores e fontes","A parte visual. É o que aparece no site, nas redes, na proposta, no uniforme e na placa de obra."],
-    img:["2","Gravação nas obras","Diárias com fotógrafo ou videomaker terceirizado, seguindo o manual da marca. Formam o banco de imagens da marca: o site, as redes e a proposta usam obra de verdade, não imagem gerada por IA."],
-    manual:["1","Manual da marca","Reúne tudo num guia. Qualquer fornecedor, nosso ou de vocês, consegue aplicar a marca sem errar."],
-    site:["2","Site","Usa o posicionamento nos textos e a identidade no visual. Depois recebe quem chega pelos anúncios e pelos arquitetos."],
-    redes:["2","Perfil, capa e destaques","A estrutura visual do Instagram e do LinkedIn: foto de perfil, capa, destaques e bio. Ainda não são postagens; é a base onde os posts e anúncios vão rodar."],
-    com:["2","Proposta e apresentação","Os materiais que a equipe comercial usa. Ajudam na conversa com arquitetos e clientes."],
-    obra:["2","Uniforme, placa e veículo","A marca na obra. Gera fotos e vídeos de obra com padrão, que viram conteúdo."],
-    posts:["3","Posts e vídeos","Feitos com as imagens reais das obras, com a marca e o jeito de falar já definidos."],
-    ads:["3","Anúncios","Levam gente ao site e às redes. Só fazem sentido com a base pronta."],
-    arq:["3","Relação com arquitetos","Usa o site e a apresentação para mostrar trabalho e abrir conversa."],
-    rel:["3","Relatório do mês","Mostra o que trouxe contato e orienta o próximo mês."]
+    pos:["1","Posicionamento","Como a Real Polar quer ser percebida e o que comunica primeiro. Vira o texto do site, da apresentação e da mensagem comercial."],
+    voz:["1","Jeito de falar","A regra comum de linguagem. Orienta a bio, a apresentação e os conteúdos futuros."],
+    logo:["1","Identidade visual","Logo, cores e fontes. Aparecem no perfil, nas peças de obra, no site e nos documentos comerciais."],
+    manual:["1","Manual da marca","O documento de consulta. Padroniza todas as aplicações futuras, feitas por nós ou por outro fornecedor."],
+    img:["2","Imagens reais das obras","Acervo de fotos e vídeos de obras, com autorização. Alimenta site, apresentação e a rotina de conteúdo. Depende de diária de fornecedor, contratada à parte."],
+    site:["2","Site","Usa o posicionamento nos textos e a identidade no visual. Recebe quem chega pelo Google, pelos anúncios e por indicação."],
+    redes:["2","Perfil, capa e bio","Foto de perfil, capa, destaques e bio no padrão da marca. Ainda não são postagens: é a base onde o conteúdo vai rodar."],
+    com:["2","Apresentação e proposta","Os materiais da conversa comercial, com a mesma promessa e o mesmo visual."],
+    obra:["2","Peças de obra","Uniforme, placa e adesivo com a marca. Cada obra vira vitrine e rende fotos com padrão."],
+    cons:["3","Rotina do mês","Usa a marca, os canais e o acervo para planejar, produzir, aprovar e publicar todo mês."],
+    posts:["3","Conteúdos publicados","O que sai da rotina: publicações e, se contratados, anúncios."],
+    rel:["3","Aprendizado e ajustes","O que o mês mostrou volta para o planejamento do mês seguinte."]
   };
   (function(){
     var map=$("#map"),svg=$("#links"),nodes=$$("#map .mnode"),paths=[];
-    nodes.forEach(function(n){if(n.dataset.n==="posts"||n.dataset.n==="ads"||n.dataset.n==="arq") LINKS[n.dataset.n]=(LINKS[n.dataset.n]||[]).concat(["rel"])});
     function byId(id){return map.querySelector('[data-n="'+id+'"]')}
     function draw(){
       var m=map.getBoundingClientRect(),horiz=getComputedStyle(map).gridTemplateColumns.split(" ").length>1,html="";
       paths=[];
       Object.keys(LINKS).forEach(function(a){LINKS[a].forEach(function(b){
         var A=byId(a),B=byId(b);if(!A||!B) return;
+        if(A.parentNode===B.parentNode) return; /* mesma coluna: só acende, sem linha cruzando texto */
         var ra=A.getBoundingClientRect(),rb=B.getBoundingClientRect(),d;
         if(horiz){var x1=ra.right-m.left,y1=ra.top+ra.height/2-m.top,x2=rb.left-m.left,y2=rb.top+rb.height/2-m.top,c=(x2-x1)/2;d="M"+x1+" "+y1+" C "+(x1+c)+" "+y1+", "+(x2-c)+" "+y2+", "+x2+" "+y2}
         else{var X1=ra.left+ra.width*.85-m.left,Y1=ra.bottom-m.top,X2=rb.left+rb.width*.85-m.left,Y2=rb.top-m.top;d="M"+X1+" "+Y1+" C "+(X1+60)+" "+(Y1+40)+", "+(X2+60)+" "+(Y2-40)+", "+X2+" "+Y2}
@@ -1095,18 +1365,9 @@ footer.end a{color:#fff}
   })();
 
   /* PASSOS */
-  var STEPS=[
-    {dur:"Antes de tudo",t:"Contrato assinado",d:"Vocês aprovam a proposta e assinamos o contrato do nível 1. Sem isso, nada começa.",
-     f:[["Vocês enviam","Contrato assinado, entrada e quem aprova"],["Vocês recebem","Cronograma e lista de materiais"],["Quem aprova","A direção da Real Polar"],["Passa adiante","Os materiais para a leitura"]],ap:"Começamos",pic:"contract"},
-    {dur:"Mês 1",t:"Leitura da marca",d:"Olhamos logo, site, redes, fotos e propostas de hoje e comparamos com empresas do setor.",
-     f:[["Vocês enviam","Logo original, fotos, propostas e lista de serviços"],["Vocês recebem","Relatório: o que manter, corrigir e o que falta"],["Quem aprova","A pessoa definida no contrato, por escrito"],["Passa adiante","A base para o posicionamento"]],ap:"Vocês aprovam a leitura",pic:"diag"},
-    {dur:"Mês 1",t:"Posicionamento",d:"Definimos para quem a Real Polar fala primeiro, o que promete, a prova de cada promessa e o jeito de falar.",
-     f:[["Vocês fazem","Uma reunião para escolher o caminho"],["Vocês recebem","Posicionamento e guia de como falar"],["Quem aprova","A pessoa definida no contrato, por escrito"],["Passa adiante","A direção para o visual"]],ap:"Vocês aprovam o posicionamento",pic:"strat"},
-    {dur:"Mês 2",t:"Logo e cores",d:"Ajustamos o logo atual ou mostramos 3 propostas de logo novo, conforme o caminho. Definimos cores e fontes e testamos em tamanho pequeno, no celular e impresso.",
-     f:[["Vocês fazem","A escolha e os ajustes numa única mensagem"],["Vocês recebem","Logo em todas as versões, cores e fontes"],["Quem aprova","A pessoa definida no contrato, por escrito"],["Passa adiante","O sistema visual para o manual"]],ap:"Vocês aprovam o visual",pic:"ident"},
-    {dur:"Fim do mês 2",t:"Entrega",d:"Entregamos o manual e os arquivos organizados. Na reunião final, olhamos juntos o que a fundação mostrou e o que faz sentido no nível 2.",
-     f:[["Vocês fazem","A reunião final com quem aprova"],["Vocês recebem","Manual, arquivos e a sugestão do próximo passo"],["Quem aprova","A direção, com o aceite final"],["Passa adiante","Manual e arquivos para o nível 2, se contratado"]],ap:"Nível 1 concluído",pic:"deliv"}
-  ];
+  var PICK=["contract","diag","strat","ident","deliv"],SHORT=["Contrato","Leitura","Direção","Identidade","Entrega"];
+  var STEPS=CRONO.map(function(c,i){return {dur:c.quando,t:c.t,d:c.d,f:[[i===0?"Vocês enviam":"Vocês enviam ou fazem",c.envia],["Vocês recebem",c.recebe],["Quem aprova",c.aprova],["Passa adiante",c.passa]],ap:c.ap,pic:PICK[i]}});
+  $(".track").insertAdjacentHTML("beforeend",CRONO.map(function(c,i){return '<button class="stp" role="tab" data-i="'+i+'" aria-selected="'+(i?"false":"true")+'"><span class="dot">'+i+'</span><span class="nm">'+SHORT[i]+'<small>'+c.quando.toLowerCase()+'</small></span></button>'}).join(""));
   var PICS={
     contract:'<svg viewBox="0 0 320 240" class="hand-soft"><path class="nf" d="M96 24 C 96 20, 224 20, 224 24 L 226 206 C 226 212, 98 212, 96 206 Z"/><path class="lt draw" d="M116 58 C 150 56, 180 60, 204 58 M116 80 C 150 78, 180 82, 204 80 M116 102 C 140 100, 160 104, 184 102"/><path class="ac draw" d="M118 176 C 128 160, 138 186, 150 172 S 168 158, 176 174 S 190 176, 204 164"/><circle class="acf" cx="230" cy="56" r="18"/><path d="M222 56 l6 6 l10 -12" stroke="#0b2132" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>',
     diag:'<svg viewBox="0 0 320 240" class="hand-soft"><path class="nf" d="M34 44 C 34 40, 120 40, 120 44 V 108 C 120 112, 34 112, 34 108 Z"/><path class="nf" d="M132 44 C 132 40, 198 40, 198 44 V 108 C 198 112, 132 112, 132 108 Z"/><path class="nf" d="M34 124 C 34 120, 96 120, 96 124 V 196 C 96 200, 34 200, 34 196 Z"/><path class="nf" d="M108 124 C 108 120, 198 120, 198 124 V 196 C 198 200, 108 200, 108 196 Z"/><circle class="st draw" cx="232" cy="120" r="44"/><path class="ac draw" d="M264 152 C 276 164, 286 174, 296 186"/><path class="ac draw" d="M214 120 C 226 106, 238 134, 250 120"/></svg>',
@@ -1144,7 +1405,7 @@ footer.end a{color:#fff}
   setStep(0,true);
 
   /* MONTAGEM */
-  var S={f:"organizar",e:{},c:"nenhum",cap:P.diaria.padrao,pay:"2x"};
+  var S={f:"organizar",e:{},c:"nenhum",cap:P.diaria.padrao,pay:"2x",touched:false,imp:true};
   function cmp(v){return Math.round(v*(100-P.complemento.pct)/1000)*10}
   $("#cmpPct").textContent=P.complemento.pct+"%";
   $("#diaVal").textContent=brl(P.diaria.v);
@@ -1156,7 +1417,7 @@ footer.end a{color:#fff}
     var val=group==="e"?'<s>'+brl(o.v)+'</s>'+brl(cmp(o.v)):brl(o.v);
     var pr=o.v?val+'<small>'+(o.prazo?o.prazo+", pago uma vez":(unit||""))+'</small>':'<small>sem valor agora</small>';
     var btn='<button type="button" class="opt '+(type==="check"?"check":"")+'" role="'+(type==="check"?"checkbox":"radio")+'" aria-checked="false" data-g="'+group+'" data-id="'+o.id+'">'+
-      '<span class="mark">'+CHECK+'</span><span><b>'+o.n+'</b>'+(o.tag?'<span class="ttag">'+o.tag+'</span>':'')+'<span class="d">'+(o.fica?'Fica: '+o.fica+'. Muda: '+o.muda+'.':o.d)+'</span>'+inc+(o.nao?'<span class="nao">Não inclui: '+o.nao+'</span>':'')+'</span><span class="pr">'+pr+'</span></button>';
+      '<span class="mark">'+CHECK+'</span><span><b>'+o.n+'</b>'+(o.tag?'<span class="ttag">'+o.tag+'</span>':'')+(o.fica?'':'<span class="d">'+o.d+'</span>')+inc+(o.nao?'<span class="nao">Não inclui: '+o.nao+'</span>':'')+'</span><span class="pr">'+pr+'</span></button>';
     var k=XKEY[o.id];
     return k?'<div class="optw">'+btn+'<button type="button" class="info" data-x="'+k+'" data-g="'+(group==="e"?"g2":"g1")+'">Ver o que é</button></div>':btn;
   }
@@ -1174,10 +1435,15 @@ footer.end a{color:#fff}
   $$(".opt").forEach(function(b){b.addEventListener("click",function(){
     var g=b.dataset.g,id=b.dataset.id;
     if(g==="f") S.f=id; else if(g==="c") S.c=id; else S.e[id]=!S.e[id];
-    syncOpts();render();
+    S.touched=true;syncOpts();render();
+    if(g==="f") pathChanged();
     if(anim) gsap.fromTo(b,{scale:.97},{scale:1,duration:.5,ease:"elastic.out(1,.5)"});
   })});
-  $$(".pt button").forEach(function(b){b.addEventListener("click",function(){S.pay=b.dataset.pay;syncOpts();render()})});
+  $$(".pt button").forEach(function(b){b.addEventListener("click",function(){S.pay=b.dataset.pay;S.touched=true;syncOpts();render()})});
+  $("#impTog").addEventListener("click",function(){
+    S.imp=!S.imp;$("#rowImp").hidden=!S.imp;
+    this.setAttribute("aria-expanded",S.imp?"true":"false");this.textContent=S.imp?"Ocultar total ilustrativo":"Mostrar total ilustrativo";render();
+  });
   function find(list,id){for(var i=0;i<list.length;i++) if(list[i].id===id) return list[i]}
   function items(){
     var f=find(P.fundacao,S.f),a=[{k:"f-"+f.id,lv:1,n:f.n,v:f.v}];
@@ -1220,28 +1486,28 @@ footer.end a{color:#fff}
     $("#mL").textContent="Agora, nível 1";
     $("#mT1").textContent=S.pay==="avista"?brl(t1):"2x de "+brl(parc);
     $("#payNote").textContent=S.pay==="avista"?"à vista, economia de "+brl(disc):"2x de "+brl(parc)+", na assinatura e 30 dias depois";
-    $("#prazoNote").textContent="Nível 1: "+prazo+" a partir do contrato. Ao terminar, orçamos juntos o próximo nível.";
+    $("#prazoNote").textContent="Nível 1: "+prazo+" a partir do contrato e do envio dos materiais. Ao terminar, orçamos juntos o próximo nível.";
     $("#extNote").textContent="Fora dos valores: "+P.externos.join("; ")+".";
-    var who=$("#who").value.trim();
-    var lines=["Montagem da Real Polar (proposta Lokat)","","AGORA, contrato do nível 1: fundação ("+prazo+", pago uma vez)"];
-    a.filter(function(x){return x.lv===1}).forEach(function(x){var f=find(P.fundacao,x.k.slice(2));lines.push("  - "+x.n+(f&&f.tag?" ("+f.tag+")":"")+": "+brl(x.v))});
-    lines.push("  Nos dois caminhos: "+P.comum.join(", ")+".");
-    lines.push(S.pay==="avista"?"  Pagamento: à vista com "+pct+"% de desconto, "+brl(avista)+" (valor cheio "+brl(full)+")":"  Pagamento: 2x de "+brl(parc)+" (total "+brl(full)+"), na assinatura e 30 dias depois");
-    lines.push("","DEPOIS, referência (contratos separados; valores podem ser revistos):");
+    var who=$("#who").value.trim(),fd=find(P.fundacao,S.f);
+    var lines=["Montagem da Real Polar (proposta Lokat)","","AGORA, contrato do nível 1: fundação"];
+    lines.push("  - Caminho "+(S.f==="nova"?"B":"A")+": "+fd.n+" ("+fd.tag+"): "+brl(fd.v));
+    lines.push(S.pay==="avista"?"  Pagamento: à vista com "+pct+"% de desconto, "+brl(avista)+" (valor cheio "+brl(full)+")":"  Pagamento: 2x de "+brl(parc)+" (total "+brl(full)+"), na assinatura e em 30 dias");
+    lines.push("  Prazo: "+prazo+" a partir do contrato e do envio dos materiais.");
+    lines.push("  Entregas: "+fd.inc.join("; ")+"; "+P.comum.join("; ")+".");
+    lines.push("","INTERESSE NOS PRÓXIMOS NÍVEIS (não contratado; valores de referência, podem ser revistos):");
     a.filter(function(x){return x.lv===2}).forEach(function(x){lines.push("  - "+x.n+": "+brl(x.v)+" (de "+brl(x.cheio)+")")});
     if(dia) lines.push("  - Gravação nas obras, "+S.cap+(S.cap>1?" diárias":" diária")+" (fornecedor, sem desconto): "+brl(dia));
     if(!t2&&!dia) lines.push("  Nada marcado no nível 2.");
-    lines.push("  Total ilustrativo da implantação: "+brl(imp)+" (na assinatura entra só o nível 1)");
-    lines.push("","DEPOIS DA IMPLANTAÇÃO, todo mês (referência):");
-    lines.push(t3?"  - Plano "+plano.n+": "+brl(t3)+"/mês":"  Decidir depois, sem custo agora.");
+    if(S.imp) lines.push("  Total ilustrativo da implantação: "+brl(imp)+" (simulação; na assinatura entra só o nível 1)");
+    lines.push(t3?"  - Nível 3, plano "+plano.n+": "+brl(t3)+"/mês (valor mensal futuro)":"  - Nível 3: decidir depois, sem custo agora.");
     lines.push("","Fora dos valores: "+P.externos.join("; ")+".");
     if(who) lines.push("","Quem aprova e datas: "+who);
     $("#preview").textContent=lines.join("\n");
   }
   $("#who").addEventListener("input",render);
   function setCap(n){S.cap=Math.max(P.diaria.min,Math.min(P.diaria.max,n));$("#capOut").textContent=S.cap;$("#capMinus").disabled=S.cap<=P.diaria.min;$("#capPlus").disabled=S.cap>=P.diaria.max;render()}
-  $("#capMinus").addEventListener("click",function(){setCap(S.cap-1)});
-  $("#capPlus").addEventListener("click",function(){setCap(S.cap+1)});
+  $("#capMinus").addEventListener("click",function(){S.touched=true;setCap(S.cap-1)});
+  $("#capPlus").addEventListener("click",function(){S.touched=true;setCap(S.cap+1)});
   syncOpts();setCap(S.cap);
   $("#copyBtn").addEventListener("click",function(){
     var text=$("#preview").textContent,msg=$("#copyMsg");
@@ -1305,13 +1571,210 @@ footer.end a{color:#fff}
   });
   document.addEventListener("click",function(e){var t=e.target.closest("[data-x]");if(t){e.preventDefault();openX(t.dataset.x,t.dataset.g)}});
 
+  /* ===== NÚCLEO DA FUNDAÇÃO: a segunda camada da casa ===== */
+  var W='<svg viewBox="0 0 360 220" aria-hidden="true">',WE='</svg>';
+  var T=function(x,y,s,st){return '<text x="'+x+'" y="'+y+'"'+(st?' style="'+st+'"':'')+'>'+s+'</text>'};
+  var PG=function(cls,x,y,inner){return '<g class="'+cls+'"><rect x="'+x+'" y="'+y+'" width="92" height="120" rx="6" fill="#fff"/>'+inner+'</g>'};
+  /* desenho final no markup; o GSAP anima a partir do estado "antes". Sem GSAP, fica o estado final. */
+  var DSVG={
+    leitura:W+'<g class="fi"><rect x="150" y="18" width="192" height="184" rx="12" fill="#e9f2f6"/>'+T(166,44,"Leitura da marca",'font-family:Fraunces,Georgia,serif;font-size:15px;font-weight:400;fill:#0b2132')+'<path d="M166 54h160" stroke="#c5d4de" stroke-width="1.5"/>'+T(166,72,"manter","fill:#557a94;font-size:10.5px")+T(230,72,"corrigir","fill:#557a94;font-size:10.5px")+T(294,72,"falta","fill:#557a94;font-size:10.5px")+'<path d="M222 62v128M286 62v128" stroke="#d5dfe6" stroke-width="1.2"/><rect x="292" y="80" width="44" height="26" rx="5" fill="none" stroke="#9aaab6" stroke-dasharray="4 4"/><rect x="292" y="114" width="44" height="26" rx="5" fill="none" stroke="#9aaab6" stroke-dasharray="4 4"/></g>'+
+      '<rect class="cd" x="166" y="80" width="48" height="26" rx="5" fill="#2a62c9"/><rect class="cd" x="166" y="114" width="48" height="26" rx="5" fill="#16704a"/><rect class="cd" x="230" y="80" width="48" height="26" rx="5" fill="#b9541f"/><rect class="cd" x="230" y="114" width="48" height="26" rx="5" fill="#7a3f8f"/><rect class="cd" x="230" y="148" width="48" height="26" rx="5" fill="#d9b43a"/>'+
+      '<path class="ok" d="M298 170l8 8 16-18" stroke="#2c8ca3" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>'+T(18,206,"materiais de hoje")+WE,
+    pos:W+(function(){var o='<path class="ax" d="M36 112 H 312" stroke="#4fbfd5" stroke-width="3" stroke-linecap="round"/><path class="ah" d="M326 112 l-16 -10 v20 z" fill="#4fbfd5"/>';for(var i=0;i<9;i++){o+='<circle class="dt" cx="'+(60+i*30)+'" cy="112" r="'+(i===4?9:5)+'" fill="'+(i===4?'#fff':'#a6e4f0')+'"/>'}return o})()+
+      '<g class="lb">'+T(60,146,"público")+T(180,146,"promessa","text-anchor:middle")+T(300,146,"provas","text-anchor:end")+T(326,90,"uma direção","text-anchor:end;fill:#4fbfd5")+'</g>'+WE,
+    voz:W+'<g class="av" opacity="0"><g class="b1"><rect x="20" y="28" width="210" height="52" rx="4" fill="#f5d142"/>'+T(34,61,"ORÇAMENTO JÁ!!!","font-family:Impact,Haettenschweiler,sans-serif;font-size:20px;font-weight:400;fill:#1d1d1d")+'</g><g class="b2"><rect x="128" y="104" width="214" height="52" rx="26" fill="#e9fbf2"/>'+T(146,136,"oi, segue o preço kkk","font-family:\'Comic Sans MS\',cursive;font-size:15px;font-weight:400;fill:#16704a")+'</g></g>'+
+      '<g class="dp"><rect x="20" y="28" width="210" height="52" rx="16" fill="#fff"/>'+T(36,59,"Segue a proposta da sua obra.","font-size:13.5px;fill:#0b2132")+'<rect x="128" y="104" width="214" height="52" rx="16" fill="#fff"/>'+T(144,135,"Explicamos cada etapa antes.","font-size:13.5px;fill:#0b2132")+'</g>'+
+      '<path class="rl" d="M10 54 V 130" stroke="#4fbfd5" stroke-width="3" stroke-linecap="round"/><g class="ck"><circle cx="330" cy="40" r="14" fill="#4fbfd5"/><path d="M323 40l5 5 9-10" stroke="#0b2132" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g>'+T(20,196,"mesmo critério em qualquer canal")+WE,
+    identA:W+'<g class="gd" stroke="#4f7a96" stroke-width="1" stroke-dasharray="3 5" fill="none"><path d="M130 30v156M230 30v156M110 58h140M110 138h140"/><rect x="122" y="48" width="116" height="100" rx="4"/></g>'+
+      '<g class="sy"><circle class="rg" cx="180" cy="98" r="38" fill="none" stroke="#e9f2f6" stroke-width="6"/><path d="M156 104 C 168 86, 180 120, 194 98 S 206 92, 206 92" stroke="#4fbfd5" stroke-width="5" fill="none" stroke-linecap="round"/></g>'+
+      '<g class="wm"><rect x="138" y="158" width="84" height="8" rx="4" fill="#e9f2f6"/><rect x="154" y="172" width="52" height="5" rx="2.5" fill="#8fb2c8"/></g>'+T(18,206,"mesmo símbolo, com proporção e respiro ajustados")+WE,
+    identB:W+(function(){
+      var sh=['<circle cx="0" cy="-4" r="20" fill="none" stroke="#e9f2f6" stroke-width="5"/><path d="M-22 22h44" stroke="#e9f2f6" stroke-width="4" stroke-linecap="round"/>',
+              '<path d="M-22 12 L 0 -14 L 22 12" stroke="#4fbfd5" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="0" cy="22" r="5" fill="#e9f2f6"/>',
+              '<rect x="-20" y="-20" width="26" height="26" rx="7" fill="#e9f2f6"/><rect x="-6" y="-6" width="26" height="26" rx="7" fill="none" stroke="#e9f2f6" stroke-width="4"/>'],o="";
+      for(var i=0;i<3;i++){var x=22+i*112;o+='<g class="rt r'+(i+1)+'"'+(i!==1?' opacity=".35"':'')+'><rect x="'+x+'" y="18" width="94" height="94" rx="14" fill="#123a54" stroke="#3f6782" stroke-width="1.5"/><g transform="translate('+(x+47)+' 65)">'+sh[i]+'</g>'+T(x+47,132,"rota "+(i+1),"text-anchor:middle")+'</g>'}
+      return o+'<rect class="pick" x="132" y="16" width="98" height="98" rx="16" fill="none" stroke="#4fbfd5" stroke-width="3"/><g class="sw"><circle cx="128" cy="172" r="11" fill="#0b2132" stroke="#55809b" stroke-width="2"/><circle cx="156" cy="172" r="11" fill="#4fbfd5"/><circle cx="184" cy="172" r="11" fill="#d5dfe6"/><circle cx="212" cy="172" r="11" fill="#fff"/></g>'+T(232,182,"Aa","font-family:Fraunces,Georgia,serif;font-size:28px;font-weight:400;fill:#fff")+T(18,212,"simulação: as 3 propostas saem da direção aprovada")})()+WE,
+    cores:W+'<g class="sws"><rect x="34" y="26" width="58" height="58" rx="10" fill="#0b2132" stroke="#55809b" stroke-width="2"/><rect x="104" y="26" width="58" height="58" rx="10" fill="#4fbfd5"/><rect x="174" y="26" width="58" height="58" rx="10" fill="#d5dfe6"/><rect x="244" y="26" width="58" height="58" rx="10" fill="#fff"/></g>'+
+      '<g class="cds"><rect x="34" y="92" width="40" height="5" rx="2.5" fill="#557a94"/><rect x="104" y="92" width="40" height="5" rx="2.5" fill="#557a94"/><rect x="174" y="92" width="40" height="5" rx="2.5" fill="#557a94"/><rect x="244" y="92" width="40" height="5" rx="2.5" fill="#557a94"/></g>'+
+      '<g class="mx" opacity="0">'+T(40,150,"Título","font-family:Impact,sans-serif;font-size:26px;font-weight:400;fill:#f5d142")+T(150,168,"texto","font-family:\'Comic Sans MS\',cursive;font-size:20px;font-weight:400;fill:#e9fbf2")+T(230,140,"Aviso","font-family:\'Courier New\',monospace;font-size:18px;fill:#c96b5b")+'</g>'+
+      '<g class="cl">'+T(34,176,"Aa","font-family:Fraunces,Georgia,serif;font-size:46px;font-weight:400;fill:#fff")+T(112,146,"Título","font-family:Fraunces,Georgia,serif;font-size:19px;font-weight:400;fill:#fff")+T(112,166,"Texto corrido, sempre com a mesma letra.","font-size:11.5px;fill:#cfe0ea")+'<rect x="112" y="178" width="150" height="5" rx="2.5" fill="#557a94"/><rect x="112" y="190" width="110" height="5" rx="2.5" fill="#557a94"/></g>'+WE,
+    manual:W+PG("pg p1",134,40,'<circle cx="160" cy="70" r="10" fill="#0b2132"/><circle cx="186" cy="70" r="10" fill="#4fbfd5"/><rect x="146" y="96" width="60" height="5" rx="2.5" fill="#9aaab6"/>')+PG("pg p2",140,36,'<rect x="152" y="54" width="30" height="30" rx="8" fill="#0b2132"/><rect x="190" y="62" width="18" height="18" rx="5" fill="#0b2132"/><rect x="152" y="96" width="60" height="5" rx="2.5" fill="#9aaab6"/>')+PG("pg p3",146,32,'<path d="M160 70l6 6 12-14" stroke="#2c8ca3" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M196 62l14 14m0-14-14 14" stroke="#c96b5b" stroke-width="3" stroke-linecap="round"/><rect x="158" y="96" width="60" height="5" rx="2.5" fill="#9aaab6"/>')+
+      '<g class="cv"><rect x="118" y="20" width="140" height="182" rx="8" fill="#e9f2f6"/><rect x="118" y="20" width="16" height="182" rx="5" fill="#c5d4de"/><circle cx="126" cy="54" r="4" fill="#9aaab6"/><circle cx="126" cy="111" r="4" fill="#9aaab6"/><circle cx="126" cy="168" r="4" fill="#9aaab6"/>'+T(146,48,"Manual da marca",'font-family:Fraunces,Georgia,serif;font-size:13.5px;font-weight:400;fill:#0b2132')+
+      (function(){var o="",L=["logo","cores","fontes","jeito de falar","uso certo e errado"];L.forEach(function(s,i){o+=T(146,76+i*22,s,"fill:#557a94;font-size:10.5px")+'<path d="M'+(150+s.length*5.4)+' '+(73+i*22)+' H 242" stroke="#c5d4de" stroke-dasharray="2 3"/>'+T(246,76+i*22,String(i+2),"fill:#557a94;font-size:10px")});return o})()+'</g>'+WE,
+    arquivos:W+'<path d="M96 96 h52 l12 12 h104 v86 H96 z" fill="#1d4c6c"/>'+
+      (function(){var o="",F=["SVG","PNG","PDF"];F.forEach(function(s,i){var x=118+i*46;o+='<g class="fl"><rect x="'+x+'" y="66" width="40" height="54" rx="5" fill="#e9f2f6"/><path d="M'+(x+28)+' 66 v10 h12" fill="none" stroke="#c5d4de" stroke-width="1.5"/>'+T(x+20,104,s,"text-anchor:middle;fill:#0b2132;font-weight:700;font-size:11px")+'</g>'});return o})()+
+      '<path class="ff" d="M90 120 h184 l-10 76 H100 z" fill="#245878"/>'+T(110,168,"Real Polar / marca","fill:#cfe0ea")+
+      '<path class="ln" d="M274 132 C 290 132, 290 62, 300 62" stroke="#4fbfd5" stroke-width="2" stroke-dasharray="4 5" fill="none"/><path class="ln" d="M274 142 C 288 142, 290 112, 300 112" stroke="#4fbfd5" stroke-width="2" stroke-dasharray="4 5" fill="none"/><path class="ln" d="M274 152 C 290 152, 290 162, 300 162" stroke="#4fbfd5" stroke-width="2" stroke-dasharray="4 5" fill="none"/>'+
+      (function(){var o="";[["site",50],["perfil",100],["placa",150]].forEach(function(p){o+='<g class="pl"><rect x="300" y="'+p[1]+'" width="54" height="24" rx="12" fill="#123a54" stroke="#4fbfd5" stroke-width="1.5"/>'+T(327,p[1]+16,p[0],"text-anchor:middle;fill:#e9f2f6")+'</g>'});return o})()+T(18,212,"pronto para quem fizer o próximo material")+WE
+  };
+  var DLBL={leitura:"Exemplo ilustrativo",pos:"Exemplo ilustrativo",voz:"Frases de exemplo, não são textos finais",identA:"Símbolo ilustrativo, não é a marca da Real Polar",identB:"Simulação didática, não é a aparência final",cores:"Exemplo ilustrativo",manual:"Exemplo ilustrativo",arquivos:"Exemplo ilustrativo"};
+  function sel(s,c){return $$(c,s)}
+  function draw1(p,d,delay){if(!p) return;var L=p.getTotalLength?p.getTotalLength():300;return gsap.fromTo(p,{strokeDasharray:L,strokeDashoffset:L},{strokeDashoffset:0,duration:d||.8,delay:delay||0,ease:"power2.inOut"})}
+  var DTL={
+    leitura:function(s,tl){gsap.set(sel(s,".cd"),{x:function(){return gsap.utils.random(-210,-130)},y:function(){return gsap.utils.random(-50,60)},rotation:function(){return gsap.utils.random(-30,30)},transformOrigin:"50% 50%"});
+      tl.from(sel(s,".fi"),{autoAlpha:0,x:20,duration:.6,ease:"power2.out"},.3)
+      .to(sel(s,".cd"),{x:0,y:0,rotation:0,duration:.9,stagger:.09,ease:"power3.inOut"},.6)
+      .add(draw1(sel(s,".ok")[0],.5),"+=.1")},
+    pos:function(s,tl){tl.from(sel(s,".dt"),{x:function(){return gsap.utils.random(-130,130)},y:function(){return gsap.utils.random(-90,90)},scale:.5,autoAlpha:.4,duration:1.1,stagger:{each:.05,from:"random"},ease:"power3.inOut"})
+      .add(draw1(sel(s,".ax")[0],.7),.8).from(sel(s,".ah"),{autoAlpha:0,x:-10,duration:.3},1.4).from(sel(s,".lb text"),{autoAlpha:0,y:6,duration:.4,stagger:.08},1.5)},
+    voz:function(s,tl){var av=sel(s,".av")[0],dp=sel(s,".dp")[0];gsap.set(av,{opacity:1});gsap.set(dp,{opacity:0});
+      tl.from(sel(s,".av g"),{autoAlpha:0,y:10,duration:.4,stagger:.15})
+        .to(sel(s,".av g"),{rotation:function(i){return i?2:-2},transformOrigin:"50% 50%",duration:.08,repeat:5,yoyo:true},"+=.4")
+        .to(av,{opacity:0,duration:.35}).to(dp,{opacity:1,duration:.45},"<.1").add(draw1(sel(s,".rl")[0],.5),"<")
+        .from(sel(s,".ck"),{scale:0,transformOrigin:"330px 40px",duration:.45,ease:"back.out(2.4)"})},
+    identA:function(s,tl){var sy=sel(s,".sy")[0];
+      gsap.set(sy,{rotation:-10,x:-18,y:6,scale:1.14,transformOrigin:"180px 98px"});gsap.set(sel(s,".rg"),{attr:{"stroke-width":10}});gsap.set(sel(s,".wm"),{x:14,y:-6});
+      tl.from(sel(s,".gd"),{autoAlpha:0,duration:.6},.5)
+        .to(sy,{rotation:0,x:0,y:0,scale:1,duration:1,ease:"power3.inOut"},.9).to(sel(s,".rg"),{attr:{"stroke-width":6},duration:1},.9).to(sel(s,".wm"),{x:0,y:0,duration:.9,ease:"power3.inOut"},1)},
+    identB:function(s,tl){gsap.set(sel(s,".r1,.r3"),{opacity:1});
+      tl.from(sel(s,".rt"),{y:24,autoAlpha:0,duration:.5,stagger:.15,ease:"power3.out"})
+        .to(sel(s,".r1,.r3"),{opacity:.35,duration:.4},"+=.5").from(sel(s,".pick"),{autoAlpha:0,scale:1.1,transformOrigin:"181px 65px",duration:.4},"<")
+        .from(sel(s,".sw circle"),{scale:0,transformOrigin:"50% 50%",duration:.35,stagger:.08,ease:"back.out(2)"}).from(sel(s,"text"),{autoAlpha:0,duration:.4},"<")},
+    cores:function(s,tl){gsap.set(sel(s,".mx"),{opacity:1});gsap.set(sel(s,".cl"),{opacity:0});
+      tl.from(sel(s,".sws rect"),{x:function(){return gsap.utils.random(-60,60)},y:function(){return gsap.utils.random(30,110)},rotation:function(){return gsap.utils.random(-35,35)},duration:.9,stagger:.08,ease:"power3.inOut"})
+        .from(sel(s,".cds rect"),{scaleX:0,transformOrigin:"0 50%",duration:.4,stagger:.06})
+        .to(sel(s,".mx"),{opacity:0,duration:.4},"+=.3").to(sel(s,".cl"),{opacity:1,duration:.5},"<.1")},
+    manual:function(s,tl){gsap.set(sel(s,".cv"),{autoAlpha:0});
+      gsap.set(sel(s,".p1"),{x:-120,y:20,rotation:-14,transformOrigin:"50% 100%"});gsap.set(sel(s,".p3"),{x:110,y:24,rotation:14,transformOrigin:"50% 100%"});gsap.set(sel(s,".p2"),{y:-10});
+      tl.from(sel(s,".pg"),{autoAlpha:0,duration:.4,stagger:.1})
+        .to(sel(s,".pg"),{x:0,y:0,rotation:0,duration:.8,stagger:.08,ease:"power3.inOut"},"+=.5")
+        .to(sel(s,".cv"),{autoAlpha:1,duration:.45}).from(sel(s,".cv text"),{autoAlpha:0,x:-6,duration:.3,stagger:.05},"<.15")},
+    arquivos:function(s,tl){tl.from(sel(s,".fl"),{y:-120,autoAlpha:0,duration:.7,stagger:.14,ease:"bounce.out"}).from(sel(s,".ff"),{y:8,duration:.4},"-=.3");
+      sel(s,".ln").forEach(function(p,i){tl.add(draw1(p,.5),i?"<.12":"+=.1")});tl.from(sel(s,".pl"),{scale:0,transformOrigin:"50% 50%",duration:.35,stagger:.1,ease:"back.out(2)"})}
+  };
+  var FUT={site:"Site",perfil:"Perfil",proposta:"Apresentação e proposta",placa:"Placa de obra",conteudo:"Conteúdos"};
+  var PASTA=W+'<rect x="40" y="26" width="200" height="168" rx="12" fill="#e9f2f6"/><rect x="40" y="26" width="16" height="168" rx="6" fill="#c5d4de"/>'+T(72,62,"Fundação",'font-family:Fraunces,Georgia,serif;font-size:19px;font-weight:400;fill:#0b2132')+T(72,82,"Real Polar","fill:#557a94")+'<rect x="72" y="106" width="120" height="5" rx="2.5" fill="#c5d4de"/><rect x="72" y="118" width="96" height="5" rx="2.5" fill="#c5d4de"/><rect x="72" y="130" width="108" height="5" rx="2.5" fill="#c5d4de"/>'+
+    DOCS.map(function(d,i){var y=28+i*23;return '<g class="tb" data-i="'+i+'"><rect x="236" y="'+y+'" width="112" height="20" rx="5" fill="#245878"/>'+T(246,y+14,d.nome,"fill:#dbe6ee;font-size:10.5px")+'</g>'}).join("")+WE;
+  var core=$("#nucleo"),dS=$("#dS"),dT=$("#dT"),dL=$("#dLbl"),bricksEl=$("#bricks"),curDoc=-1,dTL=null;
+  bricksEl.innerHTML=DOCS.map(function(d,i){return '<button type="button" class="brick" aria-pressed="false" aria-controls="dpanel" data-d="'+i+'"><i>'+String(i+1).padStart(2,"0")+'</i>'+d.nome+'</button>'}).join("");
+  var bricks=$$(".brick",bricksEl);
+  function docKey(d){return d.anim==="ident"?(S.f==="nova"?"identB":"identA"):d.anim}
+  function killD(){if(dTL){dTL.kill();dTL=null}}
+  function overview(pulse){
+    killD();curDoc=-1;core.classList.remove("focus");
+    bricks.forEach(function(b){b.setAttribute("aria-pressed","false")});
+    dL.textContent="A pasta da fundação";dS.innerHTML=PASTA;
+    dT.innerHTML='<h3>Sete documentos, uma pasta</h3><p class="oq">Cada documento vira regra para o que vem depois. Toque num bloco da fundação para abrir.</p><p class="small-note" style="margin:-6px 0 16px">Não é um pacote à parte: é a entrega do nível 1, peça por peça.</p><button type="button" class="btn btn-navy btn-sm" data-dopen="0">Ver o manual e os outros documentos</button>';
+    if(anim&&pulse!=null){var tb=$('.tb[data-i="'+pulse+'"] rect',dS);if(tb) gsap.fromTo(tb,{attr:{fill:"#4fbfd5"}},{attr:{fill:"#245878"},duration:1.4,delay:.2,ease:"power2.out"})}
+  }
+  function docHTML(d,i){
+    var isId=d.anim==="ident",fd=find(P.fundacao,S.f),rec=isId?fd.inc.join("; ")+". Versões horizontal, vertical, reduzida e em uma cor.":d.recebe;
+    return '<h3>'+d.nome+'</h3>'+
+      (isId?'<div class="abs" role="radiogroup" aria-label="Caminho da fundação">'+P.fundacao.map(function(o,k){return '<button type="button" role="radio" aria-checked="'+(S.f===o.id)+'" data-path="'+o.id+'">'+(k?"B. Nova":"A. Atualizar")+'</button>'}).join("")+'</div>':'')+
+      '<p class="oq">'+d.oque+'</p><dl class="drows"><div><dt>Vocês recebem</dt><dd>'+rec+'</dd></div><div><dt>Serve depois para</dt><dd>'+d.depois+'</dd></div><div><dt>Quem aprova</dt><dd>'+d.aprova+'</dd></div></dl>'+
+      '<div class="fut"><span>Usado depois em</span>'+Object.keys(FUT).map(function(k){return '<b class="'+(d.usa.indexOf(k)>-1?"on":"")+'">'+FUT[k]+'</b>'}).join("")+'<small>Exemplo de aplicação futura, não incluída no nível 1.</small></div>'+
+      '<details class="dmore"><summary>Ver detalhes</summary><p><b>Não inclui:</b> '+d.nao+'</p>'+(isId?'<p><b>'+fd.n+'</b> ('+fd.tag+'). Fica: '+fd.fica+'. Muda: '+fd.muda+'. Não inclui: '+fd.nao+'</p>':'')+'</details>'+
+      '<div class="dnav"><button type="button" class="btn btn-navy btn-sm back" data-dback>Voltar à fundação</button><span class="small-note" style="margin:0">'+(i+1)+' de '+DOCS.length+'</span>'+
+      '<button type="button" class="ibtn" data-dstep="-1" aria-label="Documento anterior"><svg viewBox="0 0 20 20" fill="none"><path d="M12 4 6 10l6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button type="button" class="ibtn" data-dstep="1" aria-label="Próximo documento"><svg viewBox="0 0 20 20" fill="none"><path d="m8 4 6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>';
+  }
+  function fly(from,to,label,cb){
+    if(!anim||!from||!to){cb&&cb();return}
+    var a=from.getBoundingClientRect(),b=to.getBoundingClientRect(),g=document.createElement("div");
+    g.className="ghostfly";g.textContent=label;document.body.appendChild(g);
+    gsap.fromTo(g,{left:a.left,top:a.top,width:a.width,height:a.height,opacity:1},{left:b.left,top:b.top,width:b.width,height:b.height,opacity:0,duration:.55,ease:"power3.inOut",onComplete:function(){g.remove();cb&&cb()}});
+  }
+  function openDoc(i,viaBrick){
+    i=(i+DOCS.length)%DOCS.length;var d=DOCS[i],k=docKey(d);
+    killD();curDoc=i;core.classList.add("focus");
+    bricks.forEach(function(b,j){b.setAttribute("aria-pressed",j===i?"true":"false")});
+    dL.textContent=DLBL[k];dS.innerHTML=DSVG[k];dT.innerHTML=docHTML(d,i);
+    if(anim){
+      var tl=dTL=gsap.timeline({delay:viaBrick?.25:0});DTL[k](dS.firstChild,tl);
+      gsap.fromTo(dT.children,{autoAlpha:0,y:8},{autoAlpha:1,y:0,duration:.35,stagger:.04});
+      if(viaBrick) fly(bricks[i],$(".dstage"),d.nome);
+    }
+    var pn=$("#dpanel"),r=pn.getBoundingClientRect();
+    if(viaBrick&&(r.top<0||r.top>innerHeight*.55)) pn.scrollIntoView({behavior:anim?"smooth":"auto",block:"start"});
+  }
+  function closeDoc(){
+    var i=curDoc;if(i<0) return;
+    var b=bricks[i];
+    if(anim) fly($(".dstage"),b,DOCS[i].nome);
+    overview(i);
+    var r=b.getBoundingClientRect();if(r.top<60||r.bottom>innerHeight) b.scrollIntoView({behavior:anim?"smooth":"auto",block:"center"});
+    b.focus({preventScroll:true});
+  }
+  bricks.forEach(function(b,i){b.addEventListener("click",function(){curDoc===i?closeDoc():openDoc(i,true)})});
+  $("#dpanel").addEventListener("click",function(e){
+    var t=e.target.closest("[data-dback],[data-dstep],[data-dopen],[data-path]");if(!t) return;
+    if(t.hasAttribute("data-dback")) closeDoc();
+    else if(t.hasAttribute("data-dstep")) openDoc(curDoc+(+t.dataset.dstep));
+    else if(t.hasAttribute("data-dopen")) openDoc(5,true);
+    else{S.f=t.dataset.path;syncOpts();render();pathChanged()}
+  });
+  core.addEventListener("keydown",function(e){if(e.key==="Escape"&&curDoc>-1){e.preventDefault();closeDoc()}});
+  overview();
+
+  /* DOIS CAMINHOS: comparação antes do dinheiro */
+  var PK={organizar:"refresh",nova:"rebranding"};
+  $("#pgrid").innerHTML=P.fundacao.map(function(o,k){
+    return '<article class="pcard" data-p="'+o.id+'"><div class="pill il">'+ILL[PK[o.id]]+'</div><div class="pt2"><h3>'+(k?"B. ":"A. ")+o.n+'</h3><span class="ttag">'+o.tag+'</span>'+
+      '<dl><div><dt>Fica</dt><dd>'+o.fica+'</dd></div><div><dt>Muda</dt><dd>'+o.muda+'</dd></div><div><dt>Vocês recebem</dt><dd>'+o.inc.join("; ")+', mais tudo o que é comum aos dois caminhos.</dd></div><div><dt>Não inclui</dt><dd>'+o.nao+'</dd></div></dl>'+
+      '<button type="button" class="chip sel" data-psel="'+o.id+'" aria-pressed="false">Seguir com este caminho</button></div></article>'}).join("");
+  $("#pgrid").addEventListener("click",function(e){var t=e.target.closest("[data-psel]");if(!t) return;S.f=t.dataset.psel;syncOpts();render();pathChanged()});
+  function pathChanged(){
+    $$(".pcard").forEach(function(c){var on=c.dataset.p===S.f;c.classList.toggle("on",on);var b=$(".sel",c);b.setAttribute("aria-pressed",on?"true":"false");b.textContent=on?"Caminho escolhido":"Seguir com este caminho"});
+    if(curDoc>-1&&DOCS[curDoc].anim==="ident") openDoc(curDoc);
+  }
+  pathChanged();
+
+  /* ESTRUTURA E AUDIOVISUAL: animação única quando a seção entra na tela */
+  (function(){
+    var sv=$("#structSvg"),av=$("#avSvg");
+    function piece(x,y,w,h,rx,mx,cl,lbl,lx,ly){return '<g class="pc"><rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+rx+'" fill="#0f2c40" stroke="#3f6782" stroke-width="1.5"/><g class="mx" opacity="0">'+mx+'</g><g class="cl">'+cl+'</g></g><text x="'+lx+'" y="'+ly+'" text-anchor="middle">'+lbl+'</text>'}
+    sv.innerHTML=
+      '<path class="rl" d="M124 182 C 176 182, 184 112, 230 112" /><path class="rl" d="M124 186 C 210 186, 270 88, 338 88"/><path class="rl" d="M124 192 C 230 192, 280 206, 338 206"/><path class="rl" d="M124 198 C 176 198, 196 236, 230 236"/>'+
+      '<g class="mb"><rect x="28" y="130" width="96" height="120" rx="8" fill="#e9f2f6"/><rect x="28" y="130" width="12" height="120" rx="4" fill="#c5d4de"/><rect x="54" y="150" width="26" height="26" rx="7" fill="#4fbfd5"/><rect x="54" y="190" width="54" height="5" rx="2.5" fill="#9aaab6"/><rect x="54" y="202" width="40" height="5" rx="2.5" fill="#9aaab6"/></g><text x="76" y="270" text-anchor="middle">manual da marca</text>'+
+      piece(230,36,84,150,14,'<circle cx="272" cy="74" r="16" fill="#f5d142"/><rect x="246" y="102" width="52" height="6" rx="3" fill="#b9541f"/><rect x="252" y="114" width="40" height="6" rx="3" fill="#7a3f8f"/><circle cx="252" cy="146" r="8" fill="#2a9d68"/><circle cx="276" cy="146" r="8" fill="#c00"/>',
+        '<circle cx="272" cy="74" r="16" fill="#4fbfd5"/><rect x="246" y="102" width="52" height="6" rx="3" fill="#cfe0ea"/><rect x="252" y="114" width="40" height="6" rx="3" fill="#557a94"/><circle cx="250" cy="146" r="8" fill="none" stroke="#4fbfd5" stroke-width="2.5"/><circle cx="272" cy="146" r="8" fill="none" stroke="#4fbfd5" stroke-width="2.5"/><circle cx="294" cy="146" r="8" fill="none" stroke="#4fbfd5" stroke-width="2.5"/>',"perfil",272,28)+
+      piece(338,36,164,104,10,'<rect x="350" y="58" width="80" height="50" rx="4" fill="#2a62c9"/><rect x="440" y="62" width="50" height="6" rx="3" fill="#f5d142"/><rect x="440" y="76" width="40" height="6" rx="3" fill="#c96b5b"/><rect x="440" y="96" width="44" height="14" rx="7" fill="#b9541f"/>',
+        '<rect x="350" y="58" width="80" height="50" rx="4" fill="#245878"/><rect x="440" y="62" width="50" height="6" rx="3" fill="#cfe0ea"/><rect x="440" y="76" width="40" height="6" rx="3" fill="#557a94"/><rect x="440" y="96" width="44" height="14" rx="7" fill="#4fbfd5"/>',"site",420,156)+
+      piece(338,170,164,84,8,'<rect x="352" y="184" width="70" height="10" rx="3" fill="#2a9d68"/><rect x="352" y="204" width="56" height="34" rx="3" fill="#f5d142"/><rect x="420" y="208" width="66" height="6" rx="3" fill="#7a3f8f"/>',
+        '<rect x="352" y="184" width="70" height="10" rx="3" fill="#cfe0ea"/><rect x="352" y="204" width="56" height="34" rx="3" fill="#245878"/><rect x="420" y="208" width="66" height="6" rx="3" fill="#557a94"/><rect x="474" y="182" width="16" height="16" rx="4" fill="#4fbfd5"/>',"apresentação",420,270)+
+      '<path d="M252 262 V 300 M292 262 V 300" stroke="#3f6782" stroke-width="3"/>'+
+      piece(230,210,84,54,6,'<rect x="240" y="220" width="64" height="34" rx="3" fill="#b9541f"/>','<rect x="240" y="220" width="18" height="18" rx="4" fill="#4fbfd5"/><rect x="264" y="222" width="38" height="5" rx="2.5" fill="#cfe0ea"/><rect x="264" y="232" width="28" height="5" rx="2.5" fill="#557a94"/>',"placa de obra",272,318)+
+      '<g class="cam"><rect x="40" y="288" width="40" height="28" rx="6" fill="#1d4c6c" stroke="#8fb2c8" stroke-width="1.5"/><circle cx="60" cy="302" r="8" fill="#0b2132" stroke="#8fb2c8" stroke-width="2"/></g><text x="90" y="307">imagens reais</text>'+
+      '<path class="il2" d="M80 296 C 170 296, 300 290, 338 238" stroke="#a6e4f0" stroke-width="1.6" stroke-dasharray="2 6" fill="none"/><path class="il2" d="M70 288 C 120 250, 330 160, 338 120" stroke="#a6e4f0" stroke-width="1.6" stroke-dasharray="2 6" fill="none"/>';
+    $$(".rl",sv).forEach(function(p){p.setAttribute("stroke","#4fbfd5");p.setAttribute("stroke-width","2");p.setAttribute("fill","none");p.setAttribute("stroke-dasharray","5 6")});
+    av.innerHTML='<g class="rm"><path d="M30 170 H 214 M30 170 V 40 H 214 V 170" stroke="#4f7a96" stroke-width="1.6" fill="none"/><rect x="58" y="56" width="84" height="20" rx="8" fill="#18435f" stroke="#7fb3c9" stroke-width="1.4"/><path d="M70 82 C 80 100, 104 106, 126 102 M100 82 C 112 104, 136 112, 152 120" stroke="#4fbfd5" stroke-width="2" fill="none" stroke-linecap="round" opacity=".8"/><rect x="160" y="84" width="36" height="52" rx="3" fill="none" stroke="#8fb2c8" stroke-width="1.6"/><path d="M178 84 v52" stroke="#8fb2c8" stroke-width="1.2"/></g>'+
+      '<path class="vf" d="M22 44 v-18 h18 M204 26 h18 v18 M222 166 v18 h-18 M40 184 h-18 v-18" stroke="#e9f2f6" stroke-width="2.5" fill="none" stroke-linecap="round"/><rect class="fx" x="22" y="26" width="200" height="158" fill="#fff" opacity="0"/>'+
+      '<text x="22" y="206">material real autorizado</text><text x="240" y="50">acervo</text>'+
+      (function(){var o="";for(var r=0;r<3;r++)for(var c=0;c<3;c++){var x=240+c*32,y=62+r*30;o+='<g class="th"><rect x="'+x+'" y="'+y+'" width="28" height="24" rx="4" fill="#245878"/><path d="M'+(x+3)+' '+(y+20)+' l7 -8 5 5 4 -3 6 6" stroke="#a6e4f0" stroke-width="1.5" fill="none"/></g>'}return o})()+
+      (function(){var o="";[["site",58],["proposta",104],["calendário",150]].forEach(function(p){o+='<path class="ol" d="M338 '+(p[1]-2)+' C 344 '+(p[1]-2)+', 344 '+(p[1]+11)+', 350 '+(p[1]+11)+'" stroke="#4fbfd5" stroke-width="2" fill="none"/><g class="op"><rect x="350" y="'+p[1]+'" width="64" height="22" rx="11" fill="#123a54" stroke="#4fbfd5" stroke-width="1.5"/><text x="382" y="'+(p[1]+15)+'" text-anchor="middle" style="fill:#e9f2f6;font-size:11px">'+p[0]+'</text></g>'});return o})()+
+      '<text x="240" y="216">exemplo de uso futuro</text>';
+    if(!anim) return;
+    function once(el,build){var io=new IntersectionObserver(function(es){if(es[0].isIntersecting){io.disconnect();build()}},{rootMargin:"0px 0px -20% 0px"});io.observe(el)}
+    var pcs=$$(".pc",sv);
+    pcs.forEach(function(g){gsap.set(g,{rotation:gsap.utils.random(-9,9),transformOrigin:"50% 50%"});gsap.set($(".mx",g),{opacity:1});gsap.set($(".cl",g),{opacity:0})});
+    gsap.set($$(".rl,.il2",sv),{autoAlpha:0});
+    once(sv,function(){
+      var tl=gsap.timeline();
+      tl.from($(".mb",sv),{autoAlpha:0,y:16,duration:.5});
+      $$(".rl",sv).forEach(function(p,i){var L=p.getTotalLength();tl.fromTo(p,{autoAlpha:1,strokeDasharray:L+" "+L,strokeDashoffset:L},{strokeDashoffset:0,duration:.7,ease:"power2.inOut",onComplete:function(){p.setAttribute("stroke-dasharray","5 6")}},.4+i*.18)
+        .to(pcs[i],{rotation:0,duration:.6,ease:"back.out(1.6)"},1+i*.18).to($(".mx",pcs[i]),{opacity:0,duration:.4},"<").to($(".cl",pcs[i]),{opacity:1,duration:.4},"<")});
+      tl.to($$(".il2",sv),{autoAlpha:1,duration:.6,stagger:.2},"+=.2").from($(".cam",sv),{scale:.6,transformOrigin:"60px 302px",duration:.4,ease:"back.out(2)"},"<");
+    });
+    gsap.set($$(".th,.op",av),{autoAlpha:0});gsap.set($$(".ol",av),{autoAlpha:0});
+    once(av,function(){
+      var tl=gsap.timeline();
+      tl.from($(".vf",av),{scale:.85,transformOrigin:"122px 105px",autoAlpha:0,duration:.6,ease:"power3.out"}).fromTo($(".fx",av),{opacity:.75},{opacity:0,duration:.5},"+=.15");
+      $$(".th",av).forEach(function(t,i){tl.fromTo(t,{autoAlpha:0,x:-150,y:gsap.utils.random(-30,30),scale:.6},{autoAlpha:1,x:0,y:0,scale:1,duration:.55,ease:"power3.out"},1.1+i*.08)});
+      tl.to($$(".ol",av),{autoAlpha:1,duration:.3,stagger:.12},"+=.1").to($$(".op",av),{autoAlpha:1,duration:.35,stagger:.12},"<");
+    });
+  })();
+
   /* barra móvel com o total enquanto monta */
-  var mbar=$("#mbar");
-  new IntersectionObserver(function(es){mbar.classList.toggle("on",es[0].isIntersecting)},{rootMargin:"-30% 0px -30% 0px"}).observe($(".bld > div"));
+  var mbar=$("#mbar"),bldIn=false;
+  function mbarSync(){mbar.classList.toggle("on",bldIn&&S.touched)}
+  new IntersectionObserver(function(es){bldIn=es[0].isIntersecting;mbarSync()},{rootMargin:"-30% 0px -30% 0px"}).observe($(".bld > div"));
+  $(".bld").addEventListener("click",function(){setTimeout(mbarSync,0)});
 
   var nav=$("#topnav");
   function onScroll(){nav.classList.toggle("solid",window.scrollY>window.innerHeight*.85)}
   window.addEventListener("scroll",onScroll,{passive:true});onScroll();
+
+  /* a fundação da casa abre a segunda camada (núcleo) */
+  $("#lvA").addEventListener("click",function(){$("#nucleo").scrollIntoView({behavior:anim?"smooth":"auto"})});
 
   var tabs=$$(".lvl-tab"),panels=$$(".lvl-panel");
   if(!anim){
@@ -1335,13 +1798,15 @@ footer.end a{color:#fff}
       });
     }
     wrapWords(h);
-    var tl=gsap.timeline({defaults:{ease:"power4.out"}});
+    /* o hero só entra quando o preloader sai: o último filamento vira o ar do hero */
+    var tl=gsap.timeline({paused:true,defaults:{ease:"power4.out"}});
     tl.from(".hero h1 .w",{yPercent:80,rotation:4,autoAlpha:0,duration:1.1,stagger:.06})
-      .from(".hero .kicker",{autoAlpha:0,y:10,duration:.6},.1)
       .from(".hero-lead",{autoAlpha:0,y:18,duration:.8},.7)
       .from(".hero-ctas .btn",{autoAlpha:0,y:18,duration:.6,stagger:.08},.85)
       .from(".hero .room",{autoAlpha:0,y:30,duration:1.4,ease:"power2.out"},.3)
+      .from(".hero .air-canvas",{autoAlpha:0,duration:1.2,ease:"power1.out"},0)
       ;
+    onPre(function(){tl.play(0)});
     gsap.to(".hero h1 .soft",{color:"#ffffff",ease:"none",scrollTrigger:{trigger:".hero",start:"top top",end:"bottom 45%",scrub:true}});
     gsap.to(".hero .in",{yPercent:-12,opacity:.3,ease:"none",scrollTrigger:{trigger:".hero",start:"top top",end:"bottom top",scrub:true}});
   })();
@@ -1419,7 +1884,8 @@ footer.end a{color:#fff}
     var io=new IntersectionObserver(function(es){if(es[0].isIntersecting){io.disconnect();gsap.to(els,to)}},{rootMargin:"0px 0px -12% 0px"});
     io.observe(tEl);
   }
-  $$(".conn .head, .start .head, .build .head, .timeline h2, .rules h2, .close h2, .loop h2").forEach(function(el){reveal(el,[el],{autoAlpha:0,y:34})});
+  $$(".conn .head, .start .head, .build .head, .core .head, .paths .head, .struct .head, .rules h2, .close h2, .loop h2").forEach(function(el){reveal(el,[el],{autoAlpha:0,y:34})});
+  reveal(".pgrid",".pcard",{autoAlpha:0,y:30},{stagger:.12});
   reveal(".track",".stp",{autoAlpha:0,y:24},{ease:"back.out(1.8)",duration:.7});
   var io2=new IntersectionObserver(function(es){if(es[0].isIntersecting){io2.disconnect();drawPaths(pic,0)}},{rootMargin:"0px 0px -15% 0px"});
   io2.observe($(".stage"));
