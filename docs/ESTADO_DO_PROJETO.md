@@ -133,6 +133,13 @@ Visual sugerido: fluxo de nós conectados, cartões com rótulos curtos, linhas 
 
 ## 8. Histórico de alterações
 
+- **02/12/2026 | Revisão 11: bonificação, novos valores do nível 2 e planos mensais explicados (Claude Code).**
+  - **Pedido do responsável e codado:** "Perfil, capa e destaques" vem marcado na montagem como **bonificação** para quem fecha a fundação (valor cheio riscado, sai por R$ 0; não pode ser desmarcado). Kit papelaria e Apresentação da empresa: **R$ 250** cada (cheio R$ 290 com os 15%). Kit obra aumentado para **R$ 420** (cheio R$ 490), valor escolhido nesta revisão, a confirmar.
+  - **Nível 3:** Econômico = **feito com IA** (publicações com artes e imagens de IA, com aviso de que imagem de IA não substitui foto de obra); Essencial = **com profissional**; Presença ampliada = **com profissional e gestão completa**. Etiqueta "valores de referência, podem ser ajustados de acordo com a necessidade"; valores mensais inalterados.
+  - **Preloader:** um gesto só (um filamento e o nome); `?pre` na URL força a exibição para demonstração.
+  - **Bug corrigido:** a contagem animada de um total antigo podia sobrescrever o valor novo (ex.: escolher "decidir depois" logo após um plano).
+  - **Testado:** contas (estrutura completa R$ 2.780 com bônus zerado; diárias, à vista e planos corretos), bônus não desmarca, 1440/390/320 px sem rolagem lateral, console sem erros, A4 com 8 folhas sem estouro, preloader liberando em ~1,2 s.
+
 - **02/12/2026 | Revisão 10: storytelling, preloader, núcleo da fundação e prazo de um mês (Claude Code).**
   - **Decidido pelo responsável e codado:** prazo do nível 1 passa a ser **um mês** (4 semanas a partir do contrato e do envio dos materiais), num único campo (`PRECOS.prazo`) usado por página, cronograma, resumo copiável e A4. Nenhum "2 meses" ou "3 meses" restante (verificado por teste).
   - **Proposto e aplicado como valor de proposta, sujeito à confirmação final do responsável:** caminho A **R$ 1.790** (2x de R$ 895 ou à vista R$ 1.611) e caminho B **R$ 2.290** (2x de R$ 1.145 ou à vista R$ 2.061). Diferença entre caminhos mantida em R$ 500. Histórico de valores fica no registro interno da Lokat, não aqui. Nível 2, diária (R$ 1.200, fornecedor, sem desconto) e planos do nível 3 **não mudaram**.

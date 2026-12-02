@@ -13,7 +13,8 @@
 (function(){try{var d=document.documentElement,seen=false;
   try{seen=sessionStorage.getItem("rp-pre")==="1"}catch(e){}
   var rm=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
-  if(!rm&&!seen&&!location.hash&&!/[?&]nopre\b/.test(location.search)){d.classList.add("pre");d.setAttribute("data-pre-t",String(Date.now()))}
+  var force=/[?&]pre\b/.test(location.search);
+  if(force||(!rm&&!seen&&!location.hash&&!/[?&]nopre\b/.test(location.search))){d.classList.add("pre");d.setAttribute("data-pre-t",String(Date.now()))}
 }catch(e){}})();
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -540,17 +541,14 @@ footer.end a{color:#fff}
 #pre{display:none}
 html.pre #pre{display:block;position:fixed;inset:0;z-index:100;pointer-events:none;animation:preFail .01s 1.85s forwards}
 #pre .bg{position:absolute;inset:0;background:radial-gradient(70% 60% at 50% 48%,#10304a 0%,#081c2c 58%,#050f19 100%);transition:opacity .6s var(--ease)}
-#pre .glow{position:absolute;left:50%;top:48%;width:min(70vw,560px);height:min(70vw,560px);transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,rgba(214,229,238,.10) 0%,rgba(214,229,238,0) 62%);opacity:0;animation:preIn .9s .05s var(--ease) forwards}
 #pre svg{position:absolute;inset:0;width:100%;height:100%}
 #pre .fl{fill:none;stroke-linecap:round;stroke-dasharray:1500;stroke-dashoffset:1500}
 #pre .f1{stroke:url(#preG);stroke-width:1.6;animation:preDraw 1.05s .1s cubic-bezier(.6,.05,.3,1) forwards}
-#pre .f2{stroke:url(#preG);stroke-width:1;opacity:.55;animation:preDraw 1.15s .22s cubic-bezier(.6,.05,.3,1) forwards}
-#pre .dew{fill:#d8e8f0;opacity:0;animation:preDew .7s ease-out forwards}
 #pre .nm{position:absolute;left:0;right:0;top:48%;transform:translateY(-50%);text-align:center;font-family:var(--serif);font-variation-settings:"SOFT" 100,"opsz" 144;font-weight:350;font-size:clamp(34px,6.4vw,72px);letter-spacing:.01em;color:#e9f1f5;opacity:0;animation:preName .8s .38s var(--ease) forwards}
 #pre .nm span{display:block;font-family:var(--sans);font-size:12px;font-weight:600;letter-spacing:.32em;color:#7f9db1;margin-top:14px;text-transform:uppercase}
-html.pre-out #pre .bg,html.pre-out #pre .glow{opacity:0!important;animation:none}
+html.pre-out #pre .bg{opacity:0!important;animation:none}
 html.pre-out #pre .nm{opacity:0;transform:translateY(calc(-50% - 14px));transition:opacity .45s,transform .6s var(--ease);animation:none}
-html.pre-out #pre .f2,html.pre-out #pre .dew{opacity:0;transition:opacity .4s;animation:none}
+
 html.pre-out #pre .f1{animation:preGo .9s cubic-bezier(.5,0,.3,1) forwards}
 @keyframes preDraw{to{stroke-dashoffset:0}}
 @keyframes preGo{from{stroke-dashoffset:0;opacity:1}to{stroke-dashoffset:-1500;opacity:.2}}
@@ -672,6 +670,17 @@ html.pre-out #pre .f1{animation:preGo .9s cubic-bezier(.5,0,.3,1) forwards}
 .lv .lnk{font-size:14px;font-weight:700;color:var(--navy-700)}
 .stp .nm small{display:block;font-weight:500;font-size:12px;color:var(--silver-400);margin-top:2px}
 @media (max-width:640px){.stp .nm small{font-size:10px}}
+/* bonificação e planos do nível 3 */
+.ttag.bon{background:var(--gelo-bg);color:#15707f}
+.opt[aria-checked="true"] .ttag.bon{background:var(--gelo);color:var(--navy-950)}
+.opt.bonus{cursor:default}
+.opt.bonus .pr{color:#15707f}
+.opt[aria-checked="true"].bonus .pr{color:var(--gelo)}
+.ttag.quem{background:var(--navy-900);color:#fff}
+.opt[aria-checked="true"] .ttag.quem{background:var(--gelo);color:var(--navy-950)}
+.lv-h .adj{display:inline-block;margin-top:8px;font-size:12.5px;font-weight:700;padding:4px 11px;border-radius:999px}
+.opts.three .inc{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:16px}
+@media (max-width:560px){.opts.three .inc{grid-template-columns:minmax(0,1fr)}}
 /* animação parada fora da tela */
 .idle *, .idle *::before, .idle *::after{animation-play-state:paused!important}
 
@@ -694,12 +703,10 @@ html.pre-out #pre .f1{animation:preGo .9s cubic-bezier(.5,0,.3,1) forwards}
 </svg>
 
 <div id="pre" aria-hidden="true">
-  <div class="bg"></div><div class="glow"></div>
+  <div class="bg"></div>
   <svg viewBox="0 0 1200 700" preserveAspectRatio="xMidYMid slice" focusable="false">
     <defs><linearGradient id="preG" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#9fd8e6" stop-opacity="0"/><stop offset=".35" stop-color="#cfe6ef" stop-opacity=".9"/><stop offset=".7" stop-color="#4fbfd5"/><stop offset="1" stop-color="#4fbfd5" stop-opacity=".2"/></linearGradient></defs>
     <path class="fl f1" d="M-60 392 C 180 392, 300 262, 600 262 C 880 262, 990 352, 1260 338"/>
-    <path class="fl f2" d="M-60 420 C 220 420, 360 444, 600 444 C 850 444, 1000 368, 1260 350"/>
-    <circle class="dew" cx="452" cy="276" r="1.6" style="animation-delay:.8s"/><circle class="dew" cx="748" cy="268" r="1.3" style="animation-delay:.9s"/><circle class="dew" cx="610" cy="452" r="1.4" style="animation-delay:.95s"/>
   </svg>
   <div class="nm">Real Polar</div>
 </div>
@@ -1041,8 +1048,8 @@ html.pre-out #pre .f1{animation:preGo .9s cubic-bezier(.5,0,.3,1) forwards}
           </div>
         </article>
         <article class="lv" aria-labelledby="b3">
-          <div class="lv-h"><span class="n" style="background:var(--gelo);color:var(--navy-950)">3</span><div><h3 id="b3">Constância: todo mês <span class="tag later">depois, mensal</span></h3><p>É aqui que começa a mensalidade, quando marca e canais estão prontos. Valores de referência dos planos que já apresentamos.</p></div></div>
-          <div class="opts" role="radiogroup" aria-labelledby="b3" id="optC"></div>
+          <div class="lv-h"><span class="n" style="background:var(--gelo);color:var(--navy-950)">3</span><div><h3 id="b3">Constância: todo mês <span class="tag later">depois, mensal</span></h3><p>Não começa agora, mas os valores já ficam definidos. É aqui que começa a mensalidade, quando marca e canais estiverem prontos.</p><span class="tag xtag adj" id="ajN3"></span></div></div>
+          <div class="opts three" role="radiogroup" aria-labelledby="b3" id="optC"></div>
           <h4>O que entra nos planos? Toque para ver</h4>
           <div class="xgrid" data-xg="g3"></div>
           <p class="small-note">Quantidades de cada plano ficam no contrato do nível 3. A verba dos anúncios é paga direto à plataforma, fora do plano. Gravações novas são cotadas à parte.</p>
@@ -1405,19 +1412,21 @@ html.pre-out #pre .f1{animation:preGo .9s cubic-bezier(.5,0,.3,1) forwards}
   setStep(0,true);
 
   /* MONTAGEM */
-  var S={f:"organizar",e:{},c:"nenhum",cap:P.diaria.padrao,pay:"2x",touched:false,imp:true};
+  var S={f:"organizar",e:(function(){var e={};P.estrutura.forEach(function(o){if(o.bonus) e[o.id]=true});return e})(),c:"nenhum",cap:P.diaria.padrao,pay:"2x",touched:false,imp:true};
   function cmp(v){return Math.round(v*(100-P.complemento.pct)/1000)*10}
   $("#cmpPct").textContent=P.complemento.pct+"%";
+  $("#ajN3").textContent=P.ajusteN3;
   $("#diaVal").textContent=brl(P.diaria.v);
   $("#avLbl").textContent=P.avista.pct+"% de desconto";
   var CHECK='<svg viewBox="0 0 16 16" fill="none"><path d="M3.5 8.5l3 3 6-7" stroke="#0b2132" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   var XKEY={organizar:"refresh",nova:"rebranding",perfil:"perfil",papelaria:"papelaria",apresentacao:"apresentacao",obra:"obra",site:"site"};
   function optHTML(o,type,group,unit){
     var inc=o.inc?'<span class="rec">Vocês recebem</span><ul class="inc">'+o.inc.map(function(x){return '<li>'+x+'</li>'}).join("")+'</ul>':"";
-    var val=group==="e"?'<s>'+brl(o.v)+'</s>'+brl(cmp(o.v)):brl(o.v);
-    var pr=o.v?val+'<small>'+(o.prazo?o.prazo+", pago uma vez":(unit||""))+'</small>':'<small>sem valor agora</small>';
-    var btn='<button type="button" class="opt '+(type==="check"?"check":"")+'" role="'+(type==="check"?"checkbox":"radio")+'" aria-checked="false" data-g="'+group+'" data-id="'+o.id+'">'+
-      '<span class="mark">'+CHECK+'</span><span><b>'+o.n+'</b>'+(o.tag?'<span class="ttag">'+o.tag+'</span>':'')+(o.fica?'':'<span class="d">'+o.d+'</span>')+inc+(o.nao?'<span class="nao">Não inclui: '+o.nao+'</span>':'')+'</span><span class="pr">'+pr+'</span></button>';
+    var val=group==="e"?'<s>'+brl(o.v)+'</s>'+(o.bonus?"R$ 0":brl(cmp(o.v))):brl(o.v);
+    var pr=o.v?val+'<small>'+(o.bonus?"bonificação":(o.prazo?o.prazo+", pago uma vez":(unit||"")))+'</small>':'<small>sem valor agora</small>';
+    var tg=o.bonus?'<span class="ttag bon">Bonificação para quem fecha a fundação</span>':((o.tag||o.quem)?'<span class="ttag'+(o.quem?" quem":"")+'">'+(o.tag||o.quem)+'</span>':'');
+    var btn='<button type="button" class="opt '+(type==="check"?"check":"")+(o.bonus?" bonus":"")+'" role="'+(type==="check"?"checkbox":"radio")+'" aria-checked="false"'+(o.bonus?' aria-disabled="true"':'')+' data-g="'+group+'" data-id="'+o.id+'">'+
+      '<span class="mark">'+CHECK+'</span><span><b>'+o.n+'</b>'+tg+(o.fica?'':'<span class="d">'+o.d+'</span>')+inc+(o.nao?'<span class="nao">Não inclui: '+o.nao+'</span>':'')+(o.obs?'<span class="nao">'+o.obs+'</span>':'')+'</span><span class="pr">'+pr+'</span></button>';
     var k=XKEY[o.id];
     return k?'<div class="optw">'+btn+'<button type="button" class="info" data-x="'+k+'" data-g="'+(group==="e"?"g2":"g1")+'">Ver o que é</button></div>':btn;
   }
@@ -1434,6 +1443,7 @@ html.pre-out #pre .f1{animation:preGo .9s cubic-bezier(.5,0,.3,1) forwards}
   }
   $$(".opt").forEach(function(b){b.addEventListener("click",function(){
     var g=b.dataset.g,id=b.dataset.id;
+    if(b.getAttribute("aria-disabled")==="true"){if(anim) gsap.fromTo(b,{x:-4},{x:0,duration:.4,ease:"elastic.out(1,.3)"});return}
     if(g==="f") S.f=id; else if(g==="c") S.c=id; else S.e[id]=!S.e[id];
     S.touched=true;syncOpts();render();
     if(g==="f") pathChanged();
@@ -1448,7 +1458,7 @@ html.pre-out #pre .f1{animation:preGo .9s cubic-bezier(.5,0,.3,1) forwards}
   function items(){
     var f=find(P.fundacao,S.f),a=[{k:"f-"+f.id,lv:1,n:f.n,v:f.v}];
     if(S.cap) a.push({k:"cap"+S.cap,lv:"x",n:S.cap+(S.cap>1?" diárias":" diária")+" de gravação",v:S.cap*P.diaria.v});
-    P.estrutura.forEach(function(o){if(S.e[o.id]) a.push({k:"e-"+o.id,lv:2,n:o.n,v:cmp(o.v),cheio:o.v})});
+    P.estrutura.forEach(function(o){if(S.e[o.id]) a.push({k:"e-"+o.id,lv:2,n:o.n,v:o.bonus?0:cmp(o.v),cheio:o.v,bonus:!!o.bonus})});
     var c=find(P.constancia,S.c);
     if(c&&c.v) a.push({k:"c-"+c.id,lv:3,n:"Plano "+c.n,v:c.v,m:1});
     return a;
@@ -1456,7 +1466,7 @@ html.pre-out #pre .f1{animation:preGo .9s cubic-bezier(.5,0,.3,1) forwards}
   var prevKeys=null;
   function renderBlocks(a){
     var host=$("#blocks"),has2=a.some(function(x){return x.lv===2}),has3=a.some(function(x){return x.lv===3});
-    host.innerHTML='<div class="blk ground">Contrato do nível 1<span>início</span></div>'+a.map(function(x){return '<div class="blk l'+x.lv+'" data-k="'+x.k+'">'+x.n+'<span>'+brl(x.v)+(x.m?"/mês":"")+'</span></div>'}).join("")+
+    host.innerHTML='<div class="blk ground">Contrato do nível 1<span>início</span></div>'+a.map(function(x){return '<div class="blk l'+x.lv+'" data-k="'+x.k+'">'+x.n+'<span>'+(x.bonus?"bônus":brl(x.v)+(x.m?"/mês":""))+'</span></div>'}).join("")+
       (has2?"":'<div class="ghost">2. Estrutura<span>depois</span></div>')+(has3?"":'<div class="ghost">3. Constância<span>depois</span></div>');
     if(anim&&prevKeys){
       $$(".blk[data-k]",host).forEach(function(el){
@@ -1467,9 +1477,10 @@ html.pre-out #pre .f1{animation:preGo .9s cubic-bezier(.5,0,.3,1) forwards}
   }
   function countTo(el,val,suffix){
     var txtv=val?brl(val)+(suffix||""):"—";
+    if(el._tw){el._tw.kill();el._tw=null} /* uma contagem antiga não pode sobrescrever o valor novo */
     if(!anim||!val){el.textContent=txtv;el._v=val;return}
     var o={v:el._v||0};
-    gsap.to(o,{v:val,duration:.6,ease:"power2.out",onUpdate:function(){el.textContent=brl(o.v)+(suffix||"")},onComplete:function(){el._v=val}});
+    el._tw=gsap.to(o,{v:val,duration:.6,ease:"power2.out",onUpdate:function(){el.textContent=brl(o.v)+(suffix||"")},onComplete:function(){el._v=val;el._tw=null}});
   }
   function render(){
     var a=items(),full=0,t2=0,t3=0;
@@ -1482,7 +1493,7 @@ html.pre-out #pre .f1{animation:preGo .9s cubic-bezier(.5,0,.3,1) forwards}
     var imp=t1+t2+dia,prazo=find(P.fundacao,S.f).prazo,plano=find(P.constancia,S.c);
     countTo($("#t1"),t1);countTo($("#t2"),t2);countTo($("#t3"),t3,"/mês");countTo($("#tD"),dia);countTo($("#tImp"),imp);
     $("#diaNote").textContent=dia?S.cap+(S.cap>1?" diárias":" diária")+", fornecedor, sem desconto":"fornecedor, sem desconto";
-    $("#t3Note").textContent=t3?"plano "+plano.n+", referência":"decidir depois, sem custo agora";
+    $("#t3Note").textContent=t3?"plano "+plano.n+", referência ajustável":"decidir depois, sem custo agora";
     $("#mL").textContent="Agora, nível 1";
     $("#mT1").textContent=S.pay==="avista"?brl(t1):"2x de "+brl(parc);
     $("#payNote").textContent=S.pay==="avista"?"à vista, economia de "+brl(disc):"2x de "+brl(parc)+", na assinatura e 30 dias depois";
@@ -1495,11 +1506,11 @@ html.pre-out #pre .f1{animation:preGo .9s cubic-bezier(.5,0,.3,1) forwards}
     lines.push("  Prazo: "+prazo+" a partir do contrato e do envio dos materiais.");
     lines.push("  Entregas: "+fd.inc.join("; ")+"; "+P.comum.join("; ")+".");
     lines.push("","INTERESSE NOS PRÓXIMOS NÍVEIS (não contratado; valores de referência, podem ser revistos):");
-    a.filter(function(x){return x.lv===2}).forEach(function(x){lines.push("  - "+x.n+": "+brl(x.v)+" (de "+brl(x.cheio)+")")});
+    a.filter(function(x){return x.lv===2}).forEach(function(x){lines.push("  - "+x.n+": "+(x.bonus?"bonificação, R$ 0 (valor cheio "+brl(x.cheio)+")":brl(x.v)+" (de "+brl(x.cheio)+")"))});
     if(dia) lines.push("  - Gravação nas obras, "+S.cap+(S.cap>1?" diárias":" diária")+" (fornecedor, sem desconto): "+brl(dia));
     if(!t2&&!dia) lines.push("  Nada marcado no nível 2.");
     if(S.imp) lines.push("  Total ilustrativo da implantação: "+brl(imp)+" (simulação; na assinatura entra só o nível 1)");
-    lines.push(t3?"  - Nível 3, plano "+plano.n+": "+brl(t3)+"/mês (valor mensal futuro)":"  - Nível 3: decidir depois, sem custo agora.");
+    lines.push(t3?"  - Nível 3, plano "+plano.n+" ("+plano.quem+"): "+brl(t3)+"/mês (valor mensal futuro, ajustável conforme a necessidade)":"  - Nível 3: decidir depois, sem custo agora.");
     lines.push("","Fora dos valores: "+P.externos.join("; ")+".");
     if(who) lines.push("","Quem aprova e datas: "+who);
     $("#preview").textContent=lines.join("\n");

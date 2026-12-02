@@ -24,23 +24,27 @@ var PRECOS = {
   avista: {pct:10},
   /* NÍVEL 2: referência, pago uma vez, contrato separado. Desconto só nos itens da Lokat. */
   complemento: {pct:15},
+  /* v = valor cheio; a página mostra v riscado e o valor com o desconto de complemento (290 → 250).
+     bonus:true = já vem marcado, valor cheio riscado e sai por R$ 0 para quem fecha a fundação. */
   estrutura: [
-    {id:"perfil", n:"Perfil, capa e destaques das redes", d:"Foto de perfil, capas dos destaques do Instagram, capa do LinkedIn (se fizer sentido) e bio. Não são postagens.", v:590},
-    {id:"papelaria", n:"Kit papelaria", d:"Arquivos de cartão de visita, papel timbrado, assinatura de e-mail e capa de proposta. Impressão por fora.", v:420},
-    {id:"apresentacao", n:"Apresentação da empresa", d:"Slides com a marca e o conteúdo que vocês enviarem, em arquivo editável e PDF.", v:600},
-    {id:"obra", n:"Kit obra", d:"Artes de uniforme, placa de obra e adesivo de veículo para o fornecedor de produção. Fabricação por fora.", v:360},
+    {id:"perfil", n:"Perfil, capa e destaques das redes", d:"Foto de perfil, capas dos destaques do Instagram, capa do LinkedIn (se fizer sentido) e bio. Não são postagens.", v:590, bonus:true},
+    {id:"papelaria", n:"Kit papelaria", d:"Arquivos de cartão de visita, papel timbrado, assinatura de e-mail e capa de proposta. Impressão por fora.", v:290},
+    {id:"apresentacao", n:"Apresentação da empresa", d:"Slides com a marca e o conteúdo que vocês enviarem, em arquivo editável e PDF.", v:290},
+    {id:"obra", n:"Kit obra", d:"Artes de uniforme, placa de obra e adesivo de veículo para o fornecedor de produção. Fabricação por fora.", v:490},
     {id:"site", n:"Site", d:"Até 5 páginas com a identidade da fundação, funcionando bem no celular. Domínio e hospedagem por fora.", v:2190}
   ],
   /* gravação nas obras: fornecedor terceirizado em São Paulo. Fica no nível 2, sem desconto, fora das parcelas do nível 1. */
   diaria: {v:1200, padrao:0, min:0, max:4},
-  /* NÍVEL 3: referência, mensal, contrato separado (planos já apresentados à Real Polar) */
+  /* NÍVEL 3: referência, mensal, contrato separado. Valores podem ser ajustados de acordo com a necessidade. */
+  ajusteN3: "Valores de referência: podem ser ajustados de acordo com a necessidade.",
   constancia: [
     {id:"nenhum", n:"Decidir depois", d:"Escolhemos o plano quando marca e canais estiverem prontos.", v:0},
-    {id:"economico", n:"Econômico", d:"Presença organizada com operação enxuta.", v:1280,
-     inc:["Publicações do mês com o material que vocês enviam","Artes simples no padrão da marca","Anúncios em formato enxuto"]},
-    {id:"essencial", n:"Essencial", d:"Planejamento e produção recorrentes.", v:2100,
+    {id:"economico", n:"Econômico", quem:"Feito com IA", d:"Direto ao ponto: publicações com artes e imagens feitas com IA, no padrão da marca.", v:1280,
+     inc:["Publicações do mês com artes e imagens feitas com IA","Textos no jeito de falar da marca","Anúncios em formato enxuto"],
+     obs:"Imagem feita com IA não substitui foto de obra: não mostramos obra fictícia como se fosse real."},
+    {id:"essencial", n:"Essencial", quem:"Com profissional", d:"Um profissional cuida do planejamento e da produção todo mês.", v:2100,
      inc:["Planejamento do mês","Artes criadas pela equipe","Roteiro e edição dos vídeos previstos","Anúncios com testes e ajustes","Revisão do perfil da empresa no Google","Relatório do mês"]},
-    {id:"ampliado", n:"Presença ampliada", d:"A gestão mais completa.", v:3200,
+    {id:"ampliado", n:"Presença ampliada", quem:"Com profissional e gestão completa", d:"Profissional dedicado e a gestão mais completa.", v:3200,
      inc:["Tudo do Essencial","Gestão completa dos anúncios na Meta","Gestão do perfil da empresa no Google","Acompanhamento mais próximo das campanhas"]}
   ],
   /* sempre por fora dos valores acima, quando houver */

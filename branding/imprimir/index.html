@@ -169,7 +169,7 @@ td s{color:#9aaab6;font-weight:400;margin-right:1.5mm}
   <ol class="small chainp" id="chain"></ol>
   <p class="small" id="grav"></p>
   <h3 style="margin-top:3mm">Constância: valor mensal futuro</h3>
-  <p class="small">Operação futura, contratada à parte quando marca e canais estiverem prontos. Escopo, volume de peças e canais definimos depois.</p>
+  <p class="small">Não começa agora, mas os valores já ficam definidos. Escopo, volume de peças e canais definimos depois.</p>
   <div class="cyc" id="ciclo"></div>
   <table><thead><tr><th>Plano</th><th>O que entra</th><th>Por mês</th></tr></thead><tbody id="planos"></tbody></table>
   <p class="small">A verba dos anúncios é paga direto à Meta ou ao Google, fora do plano. Contatos e vendas dependem também de oferta, atendimento e mercado; não prometemos números.</p>
@@ -214,11 +214,11 @@ td s{color:#9aaab6;font-weight:400;margin-right:1.5mm}
   $("#docs").innerHTML=DOCS.map(function(d,i){var rec=d.anim==="ident"?"A: logo atual ajustado. B: 3 propostas e a escolhida ajustada. Em todas as versões.":d.recebe;return '<div><svg viewBox="0 0 46 38" aria-hidden="true">'+IC[d.anim]+'</svg><b>'+String(i+1).padStart(2,"0")+'. '+d.nome+'</b><p>'+d.oque+'</p><p><i>Recebem:</i> '+rec+'</p><p><i>Serve depois:</i> '+d.depois+'</p><p><i>Aprova:</i> '+d.aprova+'</p></div>'}).join("");
   $("#crono").innerHTML=CRONO.map(function(c){return '<tr><td>'+c.quando+'</td><td><b>'+c.t+'</b><br><span class="small">'+c.d+'</span></td><td>'+c.envia+'</td><td>'+c.recebe+'</td><td>'+c.aprova+'</td></tr>'}).join("");
   $("#cmp").textContent=P.complemento.pct+"%";
-  $("#estrut").innerHTML=P.estrutura.map(function(o){var sv=S[o.id];return '<tr><td><b>'+o.n+'</b></td><td>'+sv.recebe+'</td><td>'+sv.nao+'</td><td class="v"><s>'+brl(o.v)+'</s>'+brl(cmp(o.v))+'</td></tr>'}).join("");
+  $("#estrut").innerHTML=P.estrutura.map(function(o){var sv=S[o.id];return '<tr><td><b>'+o.n+'</b>'+(o.bonus?'<br><span class="tag now">bonificação</span>':'')+'</td><td>'+sv.recebe+'</td><td>'+sv.nao+'</td><td class="v"><s>'+brl(o.v)+'</s>'+(o.bonus?'R$ 0<br><span class="small">para quem fecha a fundação</span>':brl(cmp(o.v)))+'</td></tr>'}).join("");
   $("#chain").innerHTML=["Escolher as obras e obter a autorização de uso da imagem.","Definir a pauta: ambientes, equipamentos, processo e equipe.","Contratar fotógrafo ou videomaker local, por diária.","Receber o material na qualidade e no formato combinados.","Organizar e catalogar o acervo.","Escolher depois o que vai para site, apresentações e conteúdos."].map(function(x){return "<li>"+x+"</li>"}).join("");
   var g=S.imagens;$("#grav").textContent="Referência: "+brl(P.diaria.v)+" por diária em São Paulo, de 0 a "+P.diaria.max+" diárias, custo de fornecedor sem desconto. "+g.recebe+" Não inclui: "+g.nao;
-  $("#ciclo").innerHTML=CICLO.map(function(c){return '<div><b>'+c.n+'</b><span>'+c.feito+' Real Polar: '+c.rp+'</span></div>'}).join("");
-  $("#planos").innerHTML=P.constancia.filter(function(o){return o.v}).map(function(o){return '<tr><td><b>'+o.n+'</b><br><span class="small">'+o.d+'</span></td><td>'+o.inc.join("; ")+'</td><td class="v">'+brl(o.v)+'</td></tr>'}).join("");
+  $("#ciclo").innerHTML=CICLO.map(function(c){return '<div><b>'+c.n+'</b><span>'+c.feito+'</span></div>'}).join("");
+  $("#planos").innerHTML=P.constancia.filter(function(o){return o.v}).map(function(o){return '<tr><td><b>'+o.n+'</b><br><span class="tag">'+o.quem+'</span><br><span class="small">'+o.d+'</span></td><td>'+o.inc.join("; ")+(o.obs?'<br><span class="small">'+o.obs+'</span>':'')+'</td><td class="v">'+brl(o.v)+'</td></tr>'}).join("")+'<tr><td colspan="3" class="small">'+P.ajusteN3+'</td></tr>';
   $("#payTable").innerHTML=P.fundacao.map(function(o,k){var d=Math.round(o.v*P.avista.pct/100);return '<tr><td><b>'+(k?"B. ":"A. ")+o.n+'</b><br><span class="small">'+o.tag+'</span></td><td class="v">2x de '+brl(Math.round(o.v/2))+'<br><span class="small">total '+brl(o.v)+', na assinatura e em 30 dias</span></td><td class="v">'+brl(o.v-d)+'<br><span class="small">'+P.avista.pct+'% de desconto, na assinatura</span></td></tr>'}).join("");
   $("#fora").innerHTML=P.foraN1.map(function(x){return '<li>'+x+'</li>'}).join("");
   $("#ext").innerHTML=P.externos.map(function(x){return '<li>'+x+'</li>'}).join("");
