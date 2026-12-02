@@ -133,6 +133,12 @@ Visual sugerido: fluxo de nós conectados, cartões com rótulos curtos, linhas 
 
 ## 8. Histórico de alterações
 
+- **02/12/2026 | Revisão 12: refinamento final (Claude Code).**
+  - **Preloader refeito a pedido do responsável (mais sutil e mais lento):** a saída de ar de um split se desenha, acende um LED, a aleta abre e correntes finas de ar descem em leque (canvas próprio, sem depender do GSAP); "Real Polar" surge do desfoque; tudo se dissolve num fade sobre o hero. Começa a sair em ~3,2 s (fade de ~1,5 s); trava de CSS a partir de 4,1 s; continua só na 1ª visita da sessão, sem movimento reduzido nem impressão; `?pre` força.
+  - **"Uma parte puxa a outra" no celular:** três blocos empilhados (Fundação, Estrutura, Constância) com itens que quebram linha, fio de ar entre os blocos que acende quando a conexão passa, e explicação aberta dentro do bloco tocado. Desktop sem mudança.
+  - **Cronograma:** ícones de traço fino nos 5 passos (contrato, lupa, bússola, símbolo, pasta).
+  - **Testado:** contas inalteradas, 1440/390/320 px sem rolagem lateral, console sem erros, A4 8 folhas sem estouro; preloader com CDN e fontes bloqueadas, CDN lenta e fontes lentas.
+
 - **02/12/2026 | Revisão 11: bonificação, novos valores do nível 2 e planos mensais explicados (Claude Code).**
   - **Pedido do responsável e codado:** "Perfil, capa e destaques" vem marcado na montagem como **bonificação** para quem fecha a fundação (valor cheio riscado, sai por R$ 0; não pode ser desmarcado). Kit papelaria e Apresentação da empresa: **R$ 250** cada (cheio R$ 290 com os 15%). Kit obra aumentado para **R$ 420** (cheio R$ 490), valor escolhido nesta revisão, a confirmar.
   - **Nível 3:** Econômico = **feito com IA** (publicações com artes e imagens de IA, com aviso de que imagem de IA não substitui foto de obra); Essencial = **com profissional**; Presença ampliada = **com profissional e gestão completa**. Etiqueta "valores de referência, podem ser ajustados de acordo com a necessidade"; valores mensais inalterados.
