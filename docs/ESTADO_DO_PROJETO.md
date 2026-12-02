@@ -133,6 +133,11 @@ Visual sugerido: fluxo de nós conectados, cartões com rótulos curtos, linhas 
 
 ## 8. Histórico de alterações
 
+- **02/12/2026 | Revisão 13: caminho B sugerido e painel "Conhecer a Lokat" (Claude Code).**
+  - **Pedido do responsável:** o caminho B (identidade visual nova) vem marcado por padrão e com o selo "Recomendado para a Real Polar" e o motivo, na seção de caminhos, na montagem e no A4. A escolha continua livre; valores não mudaram.
+  - **Quem somos:** faixa discreta entre "Dois caminhos" e "Uma parte puxa a outra" e link no rodapé abrem um painel curto com as três frentes (Grupo Lokat, Lokat.REC, Lokat.TECH), o método (entender, estruturar, executar, validar, medir, aprender) e o que prometemos e não prometemos. Fonte: DNA Lokat 2026 (documento interno); textos em `LOKAT` no `precos.js`; sem nomes de clientes ou da equipe.
+  - **Testado:** abre com B marcado (R$ 2.290) em 1440 e 390 px; painel abre pela faixa e pelo rodapé e fecha com Esc; contas, larguras, console e A4 sem regressão.
+
 - **02/12/2026 | Revisão 12: refinamento final (Claude Code).**
   - **Preloader refeito a pedido do responsável (mais sutil e mais lento):** a saída de ar de um split se desenha, acende um LED, a aleta abre e correntes finas de ar descem em leque (canvas próprio, sem depender do GSAP); "Real Polar" surge do desfoque; tudo se dissolve num fade sobre o hero. Começa a sair em ~3,2 s (fade de ~1,5 s); trava de CSS a partir de 4,1 s; continua só na 1ª visita da sessão, sem movimento reduzido nem impressão; `?pre` força.
   - **"Uma parte puxa a outra" no celular:** três blocos empilhados (Fundação, Estrutura, Constância) com itens que quebram linha, fio de ar entre os blocos que acende quando a conexão passa, e explicação aberta dentro do bloco tocado. Desktop sem mudança.

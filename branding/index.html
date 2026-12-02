@@ -706,6 +706,38 @@ html.pre-out #pre .pc{opacity:0;transform:translate(-50%,calc(-50% - 22px))}
 .stp .dot .sic{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
 @media (max-width:640px){.stp .dot .sic{width:20px;height:20px}}
 @media (max-width:420px){.stp .dot .sic{width:17px;height:17px}}
+/* caminho recomendado */
+.pcard.rec .pill{position:relative}
+.pcard .why1{margin:8px 0 0;font-size:14.5px;color:#15707f;line-height:1.5}
+.pcard .ttag+.ttag{margin-top:6px}
+/* faixa e painel da Lokat */
+.lkband{background:#fff;border-top:1px solid var(--silver-200);border-bottom:1px solid var(--silver-200)}
+.lkb-in{display:flex;align-items:center;gap:16px;padding-top:18px;padding-bottom:18px}
+.lkb-in p{margin:0;flex:1;font-size:15.5px;color:var(--silver-600)}
+.lkb-in b{color:var(--navy-900)}
+.lkb-air{width:72px;flex:none}
+.lkb-air path{fill:none;stroke:var(--gelo);stroke-width:2;stroke-linecap:round;stroke-dasharray:4 7;animation:flow 1.6s linear infinite}
+@media (max-width:640px){.lkb-in{flex-wrap:wrap}.lkb-air{display:none}.lkb-in .btn{width:100%;justify-content:center}}
+.lnkbtn{border:0;background:none;color:#fff;cursor:pointer;padding:0;text-decoration:underline;text-underline-offset:3px;font-size:14px}
+dialog.lk{border:0;padding:0;border-radius:28px;max-width:940px;width:calc(100% - 32px);background:#fff;color:var(--ink);box-shadow:0 40px 100px rgba(7,24,38,.45);overflow:hidden}
+dialog.lk::backdrop{background:rgba(7,24,38,.62);backdrop-filter:blur(4px)}
+.lk .x{position:absolute;right:14px;top:14px;width:40px;height:40px;border-radius:50%;border:0;background:var(--silver-100);color:var(--navy-900);font-size:22px;cursor:pointer;z-index:3}
+.lk-in{display:grid;grid-template-columns:1fr 1.05fr}
+.lk-stage{background:radial-gradient(100% 100% at 30% 20%,#174563,var(--navy-900));display:grid;place-items:center;padding:24px}
+.lk-stage svg{width:100%;max-width:420px;height:auto}
+.lk-stage text{font-family:var(--sans);font-weight:600}
+.lk-txt{padding:32px 32px 28px;max-height:88vh;overflow:auto}
+.lk-name{margin:0 0 4px;font-size:13px;font-weight:700;color:#15707f;letter-spacing:.04em}
+.lk-txt h3{font-size:30px;margin-bottom:8px}
+.lk-txt .what{font-size:16px;color:var(--silver-600);margin-bottom:16px}
+.lk-met{list-style:none;margin:0 0 16px;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+.lk-met li{font-size:13px;font-weight:700;padding:6px 12px;border-radius:999px;background:var(--silver-100);color:var(--navy-900)}
+.lk-dl{margin:0 0 14px;display:grid;gap:10px}
+.lk-dl dt{font-size:12.5px;font-weight:700;color:var(--navy-500);margin-bottom:2px}
+.lk-dl dd{margin:0;font-size:15px}
+.lk-dl ul{margin:0;padding-left:18px}
+.lk-ponte{margin:0;background:var(--gelo-bg);border-radius:14px;padding:12px 14px;font-size:15px;color:#0e5966}
+@media (max-width:760px){dialog.lk{width:100%;max-width:none;margin:auto 0 0;border-radius:24px 24px 0 0;max-height:92vh;overflow:auto}.lk-in{grid-template-columns:1fr}.lk-stage{padding:16px}.lk-txt{padding:22px 20px 22px;max-height:none}.lk-txt h3{font-size:25px}}
 /* animação parada fora da tela */
 .idle *, .idle *::before, .idle *::after{animation-play-state:paused!important}
 
@@ -953,6 +985,14 @@ html.pre-out #pre .pc{opacity:0;transform:translate(-50%,calc(-50% - 22px))}
 </section>
 
 
+<aside class="lkband" aria-label="Quem conduz a proposta">
+  <div class="wrap lkb-in">
+    <svg class="lkb-air" viewBox="0 0 120 24" aria-hidden="true"><path d="M2 16 C 30 16, 40 6, 64 6 S 100 12, 118 10"/></svg>
+    <p>Quem conduz esta fundação: <b>Lokat</b>, grupo de marketing com marca entre as frentes que mais fazemos.</p>
+    <button type="button" class="btn btn-navy btn-sm" data-lk>Conhecer a Lokat</button>
+  </div>
+</aside>
+
 <section class="conn" id="conexoes" aria-labelledby="t-conn">
   <div class="wrap">
     <div class="head">
@@ -1158,6 +1198,21 @@ html.pre-out #pre .pc{opacity:0;transform:translate(-50%,calc(-50% - 22px))}
   </div>
 </dialog>
 
+<dialog class="lk" id="lk" aria-labelledby="lkT">
+  <button class="x" type="button" aria-label="Fechar" data-lkclose>×</button>
+  <div class="lk-in">
+    <div class="lk-stage" aria-hidden="true"><svg id="lkS" viewBox="0 0 420 300"></svg></div>
+    <div class="lk-txt">
+      <p class="lk-name">Lokat</p>
+      <h3 id="lkT"></h3>
+      <p class="what" id="lkL"></p>
+      <ol class="lk-met" id="lkM"></ol>
+      <dl class="lk-dl"><div><dt>O que prometemos</dt><dd><ul id="lkP"></ul></dd></div><div><dt>O que não prometemos</dt><dd id="lkN"></dd></div></dl>
+      <p class="lk-ponte" id="lkB"></p>
+    </div>
+  </div>
+</dialog>
+
 <div class="mbar" id="mbar" aria-hidden="true"><div><small id="mL">Implantação</small><b id="mT1">R$ 0</b></div><a href="#cart">Ver resumo</a></div>
 
 
@@ -1202,7 +1257,7 @@ html.pre-out #pre .pc{opacity:0;transform:translate(-50%,calc(-50% - 22px))}
 <footer class="end">
   <div class="wrap in">
     <span>Proposta da Lokat para a Real Polar. Valores válidos por 30 dias. Não é contrato.</span>
-    <a href="imprimir/">Versão em A4 para imprimir</a>
+    <span><button type="button" class="lnkbtn" data-lk>Quem é a Lokat</button> · <a href="imprimir/">Versão em A4 para imprimir</a></span>
   </div>
 </footer>
 
@@ -1476,7 +1531,7 @@ html.pre-out #pre .pc{opacity:0;transform:translate(-50%,calc(-50% - 22px))}
   setStep(0,true);
 
   /* MONTAGEM */
-  var S={f:"organizar",e:(function(){var e={};P.estrutura.forEach(function(o){if(o.bonus) e[o.id]=true});return e})(),c:"nenhum",cap:P.diaria.padrao,pay:"2x",touched:false,imp:true};
+  var S={f:PRECOS.sugerido||"organizar",e:(function(){var e={};P.estrutura.forEach(function(o){if(o.bonus) e[o.id]=true});return e})(),c:"nenhum",cap:P.diaria.padrao,pay:"2x",touched:false,imp:true};
   function cmp(v){return Math.round(v*(100-P.complemento.pct)/1000)*10}
   $("#cmpPct").textContent=P.complemento.pct+"%";
   $("#ajN3").textContent=P.ajusteN3;
@@ -1488,7 +1543,7 @@ html.pre-out #pre .pc{opacity:0;transform:translate(-50%,calc(-50% - 22px))}
     var inc=o.inc?'<span class="rec">Vocês recebem</span><ul class="inc">'+o.inc.map(function(x){return '<li>'+x+'</li>'}).join("")+'</ul>':"";
     var val=group==="e"?'<s>'+brl(o.v)+'</s>'+(o.bonus?"R$ 0":brl(cmp(o.v))):brl(o.v);
     var pr=o.v?val+'<small>'+(o.bonus?"bonificação":(o.prazo?o.prazo+", pago uma vez":(unit||"")))+'</small>':'<small>sem valor agora</small>';
-    var tg=o.bonus?'<span class="ttag bon">Bonificação para quem fecha a fundação</span>':((o.tag||o.quem)?'<span class="ttag'+(o.quem?" quem":"")+'">'+(o.tag||o.quem)+'</span>':'');
+    var tg=o.rec?'<span class="ttag bon">Recomendado para a Real Polar</span>':o.bonus?'<span class="ttag bon">Bonificação para quem fecha a fundação</span>':((o.tag||o.quem)?'<span class="ttag'+(o.quem?" quem":"")+'">'+(o.tag||o.quem)+'</span>':'');
     var btn='<button type="button" class="opt '+(type==="check"?"check":"")+(o.bonus?" bonus":"")+'" role="'+(type==="check"?"checkbox":"radio")+'" aria-checked="false"'+(o.bonus?' aria-disabled="true"':'')+' data-g="'+group+'" data-id="'+o.id+'">'+
       '<span class="mark">'+CHECK+'</span><span><b>'+o.n+'</b>'+tg+(o.fica?'':'<span class="d">'+o.d+'</span>')+inc+(o.nao?'<span class="nao">Não inclui: '+o.nao+'</span>':'')+(o.obs?'<span class="nao">'+o.obs+'</span>':'')+'</span><span class="pr">'+pr+'</span></button>';
     var k=XKEY[o.id];
@@ -1783,7 +1838,7 @@ html.pre-out #pre .pc{opacity:0;transform:translate(-50%,calc(-50% - 22px))}
   /* DOIS CAMINHOS: comparação antes do dinheiro */
   var PK={organizar:"refresh",nova:"rebranding"};
   $("#pgrid").innerHTML=P.fundacao.map(function(o,k){
-    return '<article class="pcard" data-p="'+o.id+'"><div class="pill il">'+ILL[PK[o.id]]+'</div><div class="pt2"><h3>'+(k?"B. ":"A. ")+o.n+'</h3><span class="ttag">'+o.tag+'</span>'+
+    return '<article class="pcard'+(o.rec?" rec":"")+'" data-p="'+o.id+'"><div class="pill il">'+ILL[PK[o.id]]+'</div><div class="pt2"><h3>'+(k?"B. ":"A. ")+o.n+'</h3><span class="ttag">'+o.tag+'</span>'+(o.rec?'<span class="ttag bon">Recomendado para a Real Polar</span><p class="why1">'+o.porque+'</p>':'')+
       '<dl><div><dt>Fica</dt><dd>'+o.fica+'</dd></div><div><dt>Muda</dt><dd>'+o.muda+'</dd></div><div><dt>Vocês recebem</dt><dd>'+o.inc.join("; ")+', mais tudo o que é comum aos dois caminhos.</dd></div><div><dt>Não inclui</dt><dd>'+o.nao+'</dd></div></dl>'+
       '<button type="button" class="chip sel" data-psel="'+o.id+'" aria-pressed="false">Seguir com este caminho</button></div></article>'}).join("");
   $("#pgrid").addEventListener("click",function(e){var t=e.target.closest("[data-psel]");if(!t) return;S.f=t.dataset.psel;syncOpts();render();pathChanged()});
@@ -1847,6 +1902,34 @@ html.pre-out #pre .pc{opacity:0;transform:translate(-50%,calc(-50% - 22px))}
   var nav=$("#topnav");
   function onScroll(){nav.classList.toggle("solid",window.scrollY>window.innerHeight*.85)}
   window.addEventListener("scroll",onScroll,{passive:true});onScroll();
+
+  /* QUEM SOMOS: painel curto da Lokat, aberto pela faixa ou pelo rodapé */
+  (function(){
+    var dlg=$("#lk"),L=LOKAT,sv=$("#lkS"),tl=null;
+    $("#lkT").textContent=L.titulo;$("#lkL").textContent=L.lead;
+    $("#lkM").innerHTML=L.metodo.map(function(m,i){return '<li>'+(i+1)+'. '+m+'</li>'}).join("");
+    $("#lkP").innerHTML=L.prometemos.map(function(x){return '<li>'+x+'</li>'}).join("");
+    $("#lkN").textContent=L.naoPrometemos;$("#lkB").textContent=L.ponte;
+    var F=L.frentes,pos=[[210,92],[96,214],[324,214]];
+    function node(i,r,fill,tc){var p=pos[i];return '<g class="lkn"><circle cx="'+p[0]+'" cy="'+p[1]+'" r="'+r+'" fill="'+fill+'" stroke="#4fbfd5" stroke-width="1.5"/><text x="'+p[0]+'" y="'+(p[1]+5)+'" text-anchor="middle" font-size="'+(i?13:14.5)+'" fill="'+tc+'">'+F[i][0]+'</text></g>'}
+    sv.innerHTML='<path class="lkl" d="M190 128 C 160 160, 130 175, 114 182" fill="none" stroke="#4fbfd5" stroke-width="2" stroke-dasharray="5 6"/><path class="lkl" d="M230 128 C 260 160, 290 175, 306 182" fill="none" stroke="#4fbfd5" stroke-width="2" stroke-dasharray="5 6"/><path class="lkl" d="M140 222 C 190 240, 230 240, 280 222" fill="none" stroke="#4fbfd5" stroke-width="2" stroke-dasharray="5 6"/>'+
+      '<circle class="lkr" cx="210" cy="170" r="132" fill="none" stroke="#3a6580" stroke-width="1.2" stroke-dasharray="2 8"/>'+
+      node(0,46,"#4fbfd5","#0b2132")+node(1,40,"#123a54","#fff")+node(2,40,"#123a54","#fff")+
+      '<circle class="lko" r="5" fill="#a6e4f0"><animateMotion dur="9s" repeatCount="indefinite" path="M210 38 a132 132 0 1 1 -0.1 0"/></circle>'+
+      '<text x="210" y="290" text-anchor="middle" font-size="12" fill="#8fb2c8">uma solução, três frentes</text>';
+    function play(){
+      if(!anim) return; if(tl) tl.kill();
+      tl=gsap.timeline();
+      tl.from($$(".lkn",sv),{scale:.4,autoAlpha:0,transformOrigin:"50% 50%",duration:.6,stagger:.15,ease:"back.out(1.8)"})
+        .from($$(".lkl",sv),{autoAlpha:0,duration:.5,stagger:.12},"-=.2")
+        .from($$(".lk-met li",dlg),{autoAlpha:0,x:-8,duration:.3,stagger:.08},"-=.3")
+        .from([$(".lk-dl",dlg),$(".lk-ponte",dlg)],{autoAlpha:0,y:8,duration:.4,stagger:.1},"-=.1");
+    }
+    function open(){if(dlg.showModal){if(!dlg.open) dlg.showModal()}else dlg.setAttribute("open","");play()}
+    function close(){if(dlg.close) dlg.close(); else dlg.removeAttribute("open")}
+    document.addEventListener("click",function(e){if(e.target.closest("[data-lk]")){e.preventDefault();open()}});
+    dlg.addEventListener("click",function(e){if(e.target===dlg||e.target.hasAttribute("data-lkclose")) close()});
+  })();
 
   /* a fundação da casa abre a segunda camada (núcleo) */
   $("#lvA").addEventListener("click",function(){$("#nucleo").scrollIntoView({behavior:anim?"smooth":"auto"})});

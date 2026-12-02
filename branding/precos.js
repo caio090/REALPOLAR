@@ -16,7 +16,8 @@ var PRECOS = {
     {id:"nova", n:"Criar uma identidade visual nova", tag:"Redesign de identidade visual", v:2290,
      fica:"nome e a estratégia definida na fundação", muda:"logo, cores, fontes e elementos visuais",
      inc:["3 propostas de logo novo","A escolhida ajustada, em todas as versões"],
-     nao:"Mudança de nome ou de mercado. Por isso não chamamos de rebranding."}
+     nao:"Mudança de nome ou de mercado. Por isso não chamamos de rebranding.",
+     rec:true, porque:"Indicamos este caminho: com uma identidade nova, site, perfis e obra já nascem no mesmo padrão, sem carregar ajustes do visual antigo."}
   ],
   /* entregas comuns aos dois caminhos (não são vendidas duas vezes) */
   comum: ["Leitura da marca","Posicionamento","Jeito de falar","Cores e fontes","Manual da marca","Arquivos finais organizados (SVG, PNG e PDF)"],
@@ -51,6 +52,18 @@ var PRECOS = {
   externos: ["Verba de anúncios, paga direto à Meta ou ao Google","Impressão e fabricação (papelaria, uniforme, placa, adesivo)","Domínio e hospedagem do site","Deslocamento fora de São Paulo","Licença de fonte paga, se a escolhida for paga (avisamos antes)"],
   /* fora do nível 1, salvo contrato próprio (página, regras e impresso) */
   foraN1: ["Site pronto","Posts, stories, Reels, artigos e anúncios do mês","Gestão de perfis e de mídia paga","LinkedIn como obrigação","Gravação de foto ou vídeo nas obras e edição","Impressão de uniformes, placas, brindes e papelaria","Registro da marca no INPI","Conversas de pesquisa com arquitetos e clientes","Modelos editáveis em Canva (não usamos a ferramenta)"]
+};
+/* caminho sugerido (já vem marcado; a escolha continua livre) */
+PRECOS.sugerido="nova";
+/* QUEM SOMOS (painel "Conhecer a Lokat"). Fonte: DNA Lokat 2026. Sem nomes de clientes ou equipe: repositório público. */
+var LOKAT={
+  titulo:"Estratégia, marca e tecnologia no mesmo lugar",
+  lead:"Somos um grupo de marketing que começa pelo problema, não pelo serviço. Marca é uma das frentes que mais fazemos: posicionamento, identidade e o padrão que sustenta tudo o que vem depois.",
+  frentes:[["Grupo Lokat","Diagnóstico, estratégia e crescimento"],["Lokat.REC","Posicionamento, branding, design, conteúdo e audiovisual"],["Lokat.TECH","Sites, CRM, automações e IA"]],
+  metodo:["Entender","Estruturar","Executar","Validar","Medir","Aprender"],
+  prometemos:["Clareza de objetivo e escopo","Execução com responsável e critério","Medição coerente com o objetivo","Cada entrega documentada"],
+  naoPrometemos:"Resultado garantido que depende do mercado, ou serviço sem limite de escopo.",
+  ponte:"É o que esta proposta faz: fundação primeiro, cada passo com dono, aprovação e entrega."
 };
 /* compatibilidade: cada caminho lê o prazo da fonte única */
 PRECOS.fundacao.forEach(function(o){o.prazo=PRECOS.prazo.n1});
